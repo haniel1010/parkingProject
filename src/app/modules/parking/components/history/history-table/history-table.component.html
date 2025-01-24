@@ -1,0 +1,47 @@
+<div class="relative overflow-x-auto bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg" dir="rtl">
+  <table class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400" id="carlist">
+    <thead class="bg-white text-xs text-gray-700 rtl:text-right dark:bg-gray-700 dark:text-gray-400">
+      <tr>
+        <th scope="col" class="px-6 py-3 rtl:text-right md:mr-20">ردیف</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">کد</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">پلاک</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">صاحب</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">نوع خودرو</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">رنگ</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">نوع قرارداد</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">اتاق /قرارداد</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right md:mr-20">ازتاریخ</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right md:mr-20">تاتاریخ</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right md:mr-20">مدت توقف</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right md:mr-20">مبلغ</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right md:mr-20"> توضیحات</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right md:mr-20"> ثبت کننده</th>
+      </tr>
+    </thead>
+    <tbody>
+      <script>
+        console.log("car",car);
+      </script>
+      <tr
+        *ngFor="let car of data; let i = index"
+        class="border-b odd:bg-white even:bg-gray-50 dark:border-gray-700 odd:dark:bg-gray-900 even:dark:bg-gray-800">
+        <td class="rtl:text-center md:mr-20 ">{{ i + 1 }}</td>
+        <td class="hidden rtl:text-center">{{ car.code }}</td>
+        <td class="hidden rtl:text-center">{{ concat(car.carPlaqueS1, car.carPlaqueS2,car.carPlaqueS3,car.plaqueS4) }}</td>
+
+        <td class="hidden rtl:text-center">{{ car.ownerName }}</td>
+        <td class="hidden rtl:text-center">{{ car.typeTitle }}</td>
+        <td class="hidden rtl:text-center">{{ car.colorTitle }}</td>
+        <td class="hidden rtl:text-center">{{ getPersonTypeTitle(car.contractTypeId) }}  </td>
+        <td class="hidden rtl:text-center">{{ car.contractTitle }}</td>
+        <!-- <td class="rtl:text-center md:mr-20">{{ car.fromDate ? convertToPersianDate(car.fromDate) : '' }}</td> -->
+        <!-- <td class="rtl:text-center md:mr-20">{{ car.toDate ? convertToPersianDate(car.toDate) : '' }}</td> -->
+        <td class="rtl:text-center md:mr-20">{{ car.fromDate ? convertToPersianDate(car.fromDate) : '' }}</td>
+        <td class="hidden rtl:text-center md:mr-20">{{ car.cost }}</td>
+        <td class="hidden rtl:text-center md:mr-20">{{ car.cost }}</td>
+        <td class="hidden rtl:text-center md:mr-20">{{ car.description }}</td>
+        <td class="hidden rtl:text-center md:mr-20">{{ car.cost }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

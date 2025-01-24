@@ -1,0 +1,22 @@
+.custom-select {
+    padding-left: 2.5rem; /* فضای کافی برای فلش کشویی در سمت چپ */
+    padding-right: 2.5rem; /* فضای کافی برای پدینگ راست */
+    background-color: transparent; /* حذف پس‌زمینه */
+    border: 1px solid #d1d5db; /* مرز به رنگ مناسب */
+    appearance: none; /* حذف فلش پیش‌فرض */
+    position: relative; /* موقعیت نسبی برای استفاده از ::before */
+    background: url('data:image/svg+xml;utf8,<svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5H7z" fill="black"/></svg>') no-repeat left 0.75rem center; /* فلش کشویی سمت چپ */
+    background-size: 1rem; /* اندازه آیکون */
+    
+  }
+  
+  /* برای پنهان کردن فلش پیش‌فرض در IE */
+  .custom-select::-ms-expand {
+    display: none;
+  }
+  .custom-select:focus {
+    outline:  solid #d6b3ff; /* ایجاد حاشیه با رنگ بنفش */
+    outline-offset: 2px; /* فاصله حاشیه از لبه‌ی باکس */
+}
+ 
+

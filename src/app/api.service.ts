@@ -1,0 +1,77 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../environments/environment'
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+  private baseUrl: string = environment.apiBaseUrl;
+
+  constructor(private http: HttpClient) { }
+
+  getCarTypes() {
+    const url = `${this.baseUrl}/BaseInfo/GetItems?EnumId=522`;
+    return this.http.get(url);
+  }
+  getColors(){
+    const url = `${this.baseUrl}/BaseInfo/GetItems?EnumId=521`;
+    return this.http.get(url);
+  }
+  getPeople(){
+    const url = `${this.baseUrl}/People`;
+    return this.http.get(url);
+  }
+  getContractors(){
+    const url = `${this.baseUrl}/Contractor`;
+    return this.http.get(url);
+  }
+  getRooms(){
+    const url = `${this.baseUrl}/Room`;
+    return this.http.get(url);
+  }
+  getCarList(){
+    const url = `${this.baseUrl}/Car`;
+    return this.http.get(url);
+  }
+  getCarById(carId: string){
+    const url = `${this.baseUrl}/Car/${carId}`;
+    return this.http.get(url);
+  }
+  getCarByPlaque(plaqueS1: string, plaqueS2: string, plaqueS3: string, plaqueS4: string){
+    const url = `${this.baseUrl}/Car/GetByPlaque?PlaqueS1=${plaqueS1}&PlaqueS2=${plaqueS2}&PlaqueS3=${plaqueS3}&PlaqueS4=${plaqueS4}`;
+    return this.http.get(url);
+  }
+  
+  getCarAllReport(){
+    const url = `${this.baseUrl}/Parking`;
+    return this.http.get(url);
+  }
+  getCarHistoryById(carId: string){
+    const url = `${this.baseUrl}/Parking/${carId}`;
+    return this.http.get(url);
+  }
+  updateCar(id: string, data: any) {
+    const url = `${this.baseUrl}/Car/Update?id=${id}`;
+    return this.http.post(url, data);
+  }
+
+  //api entry& exit form
+  sendRequest(data: any) {
+    const url = `${this.baseUrl}/Parking`;
+    return this.http.post(url, data);
+  }
+  submitCarRegistration(data: any) {
+    return this.http.post(`${this.baseUrl}/Car`, data);
+  }
+}
+
+
+
+
+
+
+
+
+

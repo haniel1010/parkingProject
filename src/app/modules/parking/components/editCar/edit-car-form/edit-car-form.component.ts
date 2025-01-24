@@ -1,0 +1,132 @@
+import { Component ,OnInit } from '@angular/core';
+import { ApiService } from 'src/app/api.service';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { Alphabet } from 'src/app/shared/enum/Alghabet.enum';
+import {FormBuilder, FormGroup,ReactiveFormsModule } from '@angular/forms';
+import { PersonType } from 'src/app/shared/enum/PersonType.enum';
+import { CarType } from '../../../models/CarType ';
+
+@Component({
+    selector: 'app-edit-car-form',
+    imports: [CommonModule, ReactiveFormsModule],
+    templateUrl: './edit-car-form.component.html',
+    styleUrl: './edit-car-form.component.scss'
+})
+export class EditCarFormComponent implements OnInit {
+  carTypes: CarType[] = [];
+  colors: { value: number; text: string }[] = [];
+  persones: { value: number; text: string }[] = [];
+  rooms: { value: number; text: number }[] = [];
+  contracts: { value: number; text: string }[] = [];
+  editCarForm:FormGroup;
+  alphabetOptions=Object.values(Alphabet)
+  personTypeOptions = Object.entries(PersonType).map(([key, value]) => ({ key, value }));
+  constructor(
+    private apiService: ApiService,
+    private fb: FormBuilder,
+     
+    private route: ActivatedRoute) {
+      this.editCarForm = this.fb.group({
+        codeInput: [''],
+        colorTitle: [''],
+        typeTitle: [''],
+        ownerName: [''],
+        contractTypeInput: [''],
+        contractorName:[''],
+        roomCode:[''],
+        description:[''],
+        plaqueS1: [''],
+        plaqueS2: [''],
+        plaqueS3: [''],
+        plaqueS4: ['']
+      });
+    }
+  ngOnInit():void {
+    this.apiService.getCarTypes().subscribe((data: any) => {
+      this.carTypes = data.data.map((item: CarType) => {
+        return {
+          value: item.id,
+          text: item.title
+        };
+      });
+    });
+
+    this.apiService.getColors().subscribe((data: any) => {
+      this.colors = data.data.map((item: any) => {
+        return {
+          value: item.id,
+          text: item.title
+        };
+      });
+    });
+
+    this.apiService.getPeople().subscribe((data: any) => {
+      this.persones = data.data.map((item: any) => {
+        return {
+          value: item.id,
+          text: item.name + " " + item.lastName
+        };
+      });
+    });
+
+    this.apiService.getContractors().subscribe((data: any) => {
+      this.contracts = data.data.map((item: any) => {
+        return {
+          value: item.id,
+          text: item.title
+        };
+      });
+    });
+
+    this.apiService.getRooms().subscribe((data: any) => {
+      this.rooms = data.data.map((item: any) => {
+        return {
+          value: item.roomTypeId,
+          text: item.code
+        };
+      });
+    });
+    this.route.queryParams.subscribe(params => {
+      const carData = JSON.parse(params['carData']);
+      // this.editCarForm.patchValue(carData.data);
+      this.editCarForm.patchValue({
+        codeInput: carData.data.code,
+        colorTitle: this.colors.find(colors => colors.text === carData.data.colorTitle)?.value || '',  // تطبیق مقدار دریافتی
+
+        typeTitle: this.carTypes.find(carType => carType.text === carData.data.typeTitle)?.value || '',  // تطبیق مقدار دریافتی
+        ownerName: this.persones.find(persones => persones.text === carData.data.ownerName)?.value || '',  // تطبیق مقدار دریافتی
+
+        contractTypeInput: carData.data.contractTypeId,
+       
+        contractorName: this.contracts.find(contracts => contracts.text === carData.data.contractorName)?.value || '',  // تطبیق مقدار دریافتی
+
+        roomCode: this.rooms.find(rooms => rooms.text === carData.data.roomCode)?.value || '',  // تطبیق مقدار دریافتی
+        description: carData.data.description,
+        plaqueS1: carData.data.plaqueS1,
+        plaqueS2: carData.data.plaqueS2,
+        plaqueS3: carData.data.plaqueS3,
+        plaqueS4: carData.data.plaqueS4
+      });
+      
+    });
+  }
+  onSubmit() {
+    if (this.editCarForm.valid) {
+      const carId = '7'; // یا ID را از یک متغیر دیگر بگیرید.
+      this.apiService.updateCar(carId, this.editCarForm.value).subscribe(
+        (response) => {
+          console.log('Car updated successfully:', response);
+          // نمایش پیام موفقیت یا تغییر مسیر به صفحه دیگر
+        },
+        (error) => {
+          console.error('Error updating car:', error);
+          // نمایش پیام خطا
+        }
+      );
+    }
+    }
+  // getDisplayText(value: string): string {
+  //   return PersonType[value as keyof typeof PersonType] || '';
+  // }
+}

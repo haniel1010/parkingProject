@@ -1,0 +1,257 @@
+<!-- component -->
+ <form [formGroup]="editCarForm" (ngSubmit)="onSubmit()">
+
+   <div class="my-2 mb-4 flex flex-col rounded bg-white p-10 pt-6 pb-8 shadow-md dark:bg-night-600">
+     <div class="w-4/5">
+       <div class="-mx-3 mb-6 md:flex">
+         <div class="mb-6 px-3 md:mb-0 md:w-1/2">
+           <label
+             class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+             for="grid-first-name">
+             کد
+           </label>
+           <input
+             class="bg-grey-lighter border-red mb-3 block w-full appearance-none rounded border py-3 px-4 dark:text-blue-600 md:w-1/4"
+             id="grid-first-name"
+             type="text"
+             formControlName="codeInput"
+             placeholder="کد" />
+         </div>
+       </div>
+   
+       <div class="mb-6 flex flex-col items-start">
+         <label
+           class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+           for="grid-first-name">
+           شماره پلاک
+         </label>
+   
+         <div class="space-x-2 md:flex">
+           <input
+             class="bg-grey-lighter border-red mb-3 block w-px w-1/5 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600 md:mr-2 md:flex-1"
+             id="grid-first-name"
+             type="text"
+             formControlName="plaqueS1"
+             placeholder="12" />
+   
+           <select
+             class="bg-grey-lighter border-red mb-3 block h-10 w-1/5 appearance-none rounded border py-1 px-4 text-center text-lg dark:text-blue-600 md:flex-1"
+             style="margin-right: 10px !important"
+             id="grid-dropdown"
+             formControlName="plaqueS2">
+             <option value="">انتخاب کنید</option>
+             <option *ngFor="let letter of alphabetOptions" [value]="letter">{{ letter }}</option>
+           </select>
+   
+           <input
+             class="bg-grey-lighter border-red mb-3 block w-1/5 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600 md:flex-1"
+             id="grid-first-name"
+             type="text"
+             formControlName="plaqueS3"
+             placeholder="365" />
+   
+           <input
+             class="bg-grey-lighter border-red mb-3 block w-1/5 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600 md:flex-1"
+             id="grid-first-name"
+             type="text"
+             formControlName="plaqueS4"
+             placeholder="ایران 74" />
+         </div>
+       </div>
+   
+       <div class="md:flex">
+         <!-- بخش نوع -->
+         
+         <div class="items-start px-3 md:w-1/3 lg:ml-10">
+          <label
+            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            for="grid-first-name">
+            نوع خودرو
+          </label>
+  
+          <div class="relative">
+            <select
+              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+              formControlName="typeTitle"
+              >
+              <option value=""  disabled selected>نوع خودرو را انتخاب کنید</option>
+              <option *ngFor="let carType of carTypes" [value]="carType.value">{{ carType.text }}</option>
+            </select>
+          </div>
+        </div>
+   
+         <!-- بخش رنگ -->
+       
+         <div class="items-start px-3 md:w-1/3 lg:ml-10">
+          <label
+            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            for="grid-first-name">
+            رنگ خودرو
+          </label>
+  
+          <div class="relative">
+            <select
+              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+              name="carType"
+              formControlName="colorTitle"
+
+              >
+              <option value=""  disabled selected>رنگ خوردرو را انتخاب کنید</option>
+              <option *ngFor="let color of colors" [value]="color.value">{{ color.text }}</option>
+            </select>
+          </div>
+        </div>
+       </div>
+   
+       <div class="mb-6 md:flex md:flex-wrap">
+         <!-- <div class="w-full px-3">
+           <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide" for="grid-password">
+             مالک خوردو
+           </label>
+           <input
+             class="bg-grey-lighter border-red mb-3 block w-3/4 appearance-none rounded border py-3 px-4 dark:text-blue-600 md:flex-1"
+             id="grid-first-name"
+             type="text"
+             formControlName="ownerName"
+             placeholder="مالک خوردو" />
+         </div> -->
+         <div class="items-start px-3 md:w-1/3 lg:ml-10">
+          <label
+            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            for="grid-first-name">
+            مالک خودرو
+          </label>
+  
+          <div class="relative">
+            <select
+              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+              name="carType"
+              formControlName="ownerName"
+
+              >
+              <option value=""  disabled selected>مالک خوردرو را انتخاب کنید</option>
+              <option *ngFor="let persone of persones" [value]="persone.value">{{ persone.text }}</option>
+            </select>
+          </div>
+        </div>
+       </div>
+   
+       <div class="space-x-20 md:flex">
+         <!-- بخش نوع قرارداد -->
+   
+         <div class="items-start px-3 md:w-1/3 lg:ml-10">
+           <label
+             class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+             for="grid-first-name">
+             نوع قرارداد
+           </label>
+   
+           <div class="relative">
+             <select
+             formControlName="contractTypeInput"
+               class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+               id="grid-state">
+               <option value="">انتخاب کنید</option>
+             <option *ngFor="let group of personTypeOptions" [value]="group.key">{{ group.value}}</option>
+             </select>
+           </div>
+         </div>
+   
+         <!-- بخش طرف قراداد -->
+         <!-- <div class="items-start px-3 md:w-1/3 lg:mr-10 ">
+           <label
+             class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+             for="grid-first-name">
+             طرف قرارداد
+           </label>
+   
+           <div class="">
+             <select
+             formControlName="contractorName"
+               class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+               id="grid-state">
+               <option>شخصی</option>
+               <option>مهمان</option>
+               <option>قراردادی</option>
+             </select>
+           </div>
+         </div> -->
+         <div class="items-start px-3 md:w-1/3 lg:mr-10">
+          <label
+            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            for="grid-first-name">
+            طرف قرارداد
+          </label>
+  
+          <div class="">
+            <select
+              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+              id="grid-state"
+              formControlName="contractorName"
+              >
+              <option value=""  disabled selected>انتخاب طرف قرارداد </option>
+              <option *ngFor="let contract of contracts" [value]="contract.value">{{ contract.text }}</option>
+            </select>
+          </div>
+        </div>
+       </div>
+       <!-- <div class="mb-6 flex flex-col items-start md:mt-10">
+         <label
+           class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+           for="grid-first-name">
+           شماره اتاق
+         </label>
+         <div class="md:flex">
+           <input
+             class="bg-grey-lighter border-red mb-3 block w-full appearance-none rounded border py-3 px-4 dark:text-blue-600 md:mr-2 md:flex-1"
+             id="grid-first-name"
+             type="text"
+             formControlName="roomCode"
+             placeholder="شماره اتاق" />
+         </div>
+       </div> -->
+       <div class="mb-6 flex flex-col items-start md:mt-10">
+        <div class="items-start px-3 md:w-1/3 lg:ml-10">
+          <label
+            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            for="grid-first-name"
+            >
+            شماره اتاق
+          </label>
+  
+          <div class="relative">
+            <select
+              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+              name="carType"
+              formControlName="roomCode"
+              >
+              <option value="" disabled selected>انتخاب شماره اتاق</option>
+              <option *ngFor="let room of rooms" [value]="room.value">{{ room.text }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+       <div class="mb-3 flex flex-col items-start md:flex-1">
+         <label for="message" class="my-1 mb-2 block text-sm font-medium text-gray-900 dark:text-white md:my-0"
+           >توضیحات</label
+         >
+         <textarea
+         formControlName="description"
+           id="message"
+           rows="4"
+           class="w-9/12 rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
+           placeholder="توضیحات"></textarea>
+       </div>
+   
+       <div class="-mx-3 mb-6 md:flex">
+         <div class="mb-6 px-3 md:mb-0 md:w-1/2">
+           <button
+             type="submit"
+             class="mt-8 w-full rounded-lg bg-blue-700 px-5 py-2.5 text-center text-sm font-medium text-white focus:outline-none focus:ring-4 focus:ring-blue-300 hover:bg-blue-800 dark:bg-blue-600 dark:focus:ring-blue-800 dark:hover:bg-blue-700 sm:w-auto">
+             ثبت
+           </button>
+         </div>
+       </div>
+     </div>
+   </div>
+ </form>

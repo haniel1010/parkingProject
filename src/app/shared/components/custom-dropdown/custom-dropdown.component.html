@@ -1,0 +1,14 @@
+<div class="dropdown-container custom-select" (click)="toggleDropdown()" tabindex="0">
+    <div class="selected-item text-gray-500 text-sm">{{ selectedOptionText || placeholder }}</div>
+    <div *ngIf="isOpen" class="dropdown-menu">
+      <input #searchInput type="text" [(ngModel)]="searchTerm" (keydown)="onKeydown($event)" class="bg-gray-100 border border-gray-300 rounded px-3 py-2 w-full" placeholder="جستجو کنید...">
+      <ul class="options-list">
+        <li *ngFor="let option of filteredOptions(); let i = index"
+            (click)="selectOption(option)"
+            [ngClass]="{'highlighted': i === highlightedIndex}"
+            class="px-4 py-2 hover:bg-gray-200 cursor-pointer">
+          {{ option.text }}
+        </li>
+      </ul>
+    </div>
+  </div>

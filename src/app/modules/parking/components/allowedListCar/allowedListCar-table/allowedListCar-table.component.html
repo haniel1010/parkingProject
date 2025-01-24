@@ -1,0 +1,81 @@
+<div class="relative overflow-x-auto bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg" dir="rtl">
+  <table class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400" id="carlist">
+    <thead class="bg-white text-xs text-gray-700 rtl:text-right dark:bg-gray-700 dark:text-gray-400">
+      <tr>
+        <th scope="col" class="px-6 py-3 rtl:text-right">ردیف</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">کد</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">وضعیت</th>
+        <th scope="col" class="hidden px-6 py-3 rtl:text-right">توضیحات</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">پلاک</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">صاحب</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">نوع خودرو</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">رنگ</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">نوع قرارداد</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">اتاق /قرارداد</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">آخرین ورود</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">آخرین خروج</th>
+        <!-- <th scope="col" class="px-6 py-3 rtl:text-right">ازتاریخ</th>
+        <th scope="col" class="px-6 py-3 rtl:text-right">تاتاریخ</th> -->
+        
+        <th scope="col" class="px-6 py-3 rtl:text-right"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let car of data; let i = index"
+        class="border-b odd:bg-white even:bg-gray-50 dark:border-gray-700 odd:dark:bg-gray-900 even:dark:bg-gray-800">
+        <td class="rtl:text-center">{{ i + 1 }}</td>
+        <td class="rtl:text-center">{{ car.code }}</td>
+        <td class="hidden rtl:text-center">{{ car.status }}</td>
+        <td class="hidden rtl:text-center">{{ car.description }}</td>
+        <td class="rtl:text-center">{{ concat(car.plaqueS1, car.plaqueS2,car.plaqueS3,car.plaqueS4) }}</td>
+
+        <td class="rtl:text-center">{{ car.ownerName }}</td>
+        <td class="rtl:text-center">{{ car.typeTitle }}</td>
+        <td class="rtl:text-center">{{ car.colorTitle }}</td>
+        <td class="rtl:text-center">{{ getPersonTypeTitle(car.contractTypeId) }}  </td>
+       
+        
+        <td class="rtl:text-center">{{ car.contractTitle }}</td>
+        <td class="rtl:text-center">{{ car.lastInputDate ? convertToPersianDate(car.lastInputDate) : '' }}</td>
+        <td class="rtl:text-center">{{ car.lastExitDate ? convertToPersianDate(car.lastExitDate) : '' }}</td>
+        <!-- <td class="rtl:text-center">{{ car.fromDate ? convertToPersianDate(car.fromDate) : '' }}</td>
+        <td class="rtl:text-center">{{ car.toDate ? convertToPersianDate(car.toDate) : '' }}</td> -->
+        <td class="rtl:text-left">
+          <div class="relative flex">
+            <a
+              routerLink="/parking/editCar"
+              class="ml-3 cursor-pointer truncate text-xs font-semibold tracking-wide text-gray-600 focus:outline-none hover:bg-gray-400 dark:text-night-100 dark:hover:bg-night-600">
+              <svg-icon
+                src="assets/icons/heroicons/outline/pencil.svg"
+                (click)="editCar(car.id)"
+                [svgClass]="'h-5 w-5 text-gray-400 dark:text-night-400'">
+              </svg-icon>
+            </a>
+
+            <a
+            *ngIf="car.status === 'Outside'"
+              routerLink="/parking/entryexit"
+              class="ml-3 cursor-pointer truncate text-xs font-semibold tracking-wide text-gray-600 focus:outline-none hover:bg-gray-100 dark:text-night-100 dark:hover:bg-night-600">
+              <svg-icon
+                src="assets/icons/heroicons/outline/enter.svg"
+                [svgClass]="'h-5 w-5 text-gray-400 dark:text-night-400'"
+                (click)="handleExitClick(car)">
+              </svg-icon>
+            </a>
+            <a
+            *ngIf="car.status === 'Inside'"
+              routerLink="/parking/entryexit"
+              class="ml-3 cursor-pointer truncate text-xs font-semibold tracking-wide text-gray-600 focus:outline-none hover:bg-gray-100 dark:text-night-100 dark:hover:bg-night-600">
+              <svg-icon
+                src="assets/icons/heroicons/outline/exit.svg"
+                [svgClass]="'h-5 w-5 text-gray-400 dark:text-night-400'"
+                (click)="handleExitClick(car)">
+              </svg-icon>
+            </a>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

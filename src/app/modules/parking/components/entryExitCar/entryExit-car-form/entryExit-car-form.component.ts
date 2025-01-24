@@ -1,0 +1,103 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute,Router } from '@angular/router';
+import { ApiService } from 'src/app/api.service';
+import { FormsModule } from '@angular/forms';
+
+
+@Component({
+    selector: 'app-entryExit-car-form',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './entryExit-car-form.component.html',
+    styleUrl: './entryExit-car-form.component.scss'
+})
+
+export class EntryExitCarFormComponent {
+  code: string = '';
+  plaqueS1: string = '';
+  plaqueS2: string = '';
+  plaqueS3: string = '';
+  plaqueS4: string = '';
+  description: string = '';
+  information: string = '';  // اضافه کردن فیلد information
+  status: string = ''
+  persianAlphabetArray: string[] = ['الف', 'ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'ژ', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ه', 'ی']; // این مقادیر به عنوان نمونه هستند.
+
+  constructor(private route: ActivatedRoute,private apiService: ApiService,private router: Router) {}
+  ngOnInit() {
+   
+
+      this.route.queryParams.subscribe(params => {
+        const carData = JSON.parse(params['carData']);
+        this.code = carData.data.code;
+        this.plaqueS1 = carData.data.plaqueS1;
+        this.plaqueS2 = carData.data.plaqueS2;
+        this.plaqueS3 = carData.data.plaqueS3;
+        this.plaqueS4 = carData.data.plaqueS4;
+        this.status = carData.data.status;
+      
+        
+        
+    const infoLines = carData.data.info.split(';');
+
+   
+    this.information = infoLines.join('\n');
+
+    
+    });
+  }
+  submitForm() {
+
+    
+    const requestBody = {
+      plaqueS1: this.plaqueS1,
+      plaqueS2: this.plaqueS2,
+      plaqueS3: this.plaqueS3,
+      plaqueS4: this.plaqueS4,
+      description: this.description,
+      id: 0
+    };
+    this.apiService.sendRequest(requestBody).subscribe({
+      next: (response) => {
+        console.log('موفقیت:', response);
+        this.status = this.status === 'Outside' ? 'Inside' : 'Outside';
+        // alert(`ثبت ${this.status === 'Outside' ? 'ورود' : 'خروج'} خودرو انجام شد`);
+        this.showModalSuccess();
+        // this.router.navigate(['/parking/allowedListCar']);
+        
+      }
+      ,
+      // this.status = this.status === 'outside' ? 'Inside' : 'outside';
+      error: (error) => console.error('خطا:', error),
+      complete: () => console.log('درخواست کامل شد')
+    }
+      
+      
+      );
+  }
+  getButtonClass() {
+  
+    
+    
+    return this.status === 'Outside' ? 'bg-green-700 hover:bg-green-800' : 'bg-red-700 hover:bg-red-800';
+  }
+
+  getButtonText() {
+    return this.status === 'Outside' ? 'ثبت ورود خودرو' : 'ثبت خروج خودرو';
+  }
+  showModalSuccess() {
+    const modal = document.getElementById('popup-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+       // اضافه کردن رویداد برای بستن مودال
+    modal.querySelectorAll('[data-modal-hide="popup-modal"]').forEach(element => {
+      element.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        this.router.navigate(['/parking/allowedListCar']); // تغییر مسیر بعد از بسته شدن مودال
+
+      });
+    });
+    }
+  }
+  
+}

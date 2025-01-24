@@ -1,0 +1,70 @@
+.custom-select {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem; 
+  background-color: transparent; 
+  border: 1px solid #d1d5db;
+  appearance: none; 
+  position: relative; 
+  background: url('data:image/svg+xml;utf8,<svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5H7z" fill="black"/></svg>') no-repeat left 0.75rem center; /* فلش کشویی سمت چپ */
+  background-size: 1rem; 
+  
+}
+
+
+.custom-select::-ms-expand {
+  display: none;
+}
+.custom-select:focus {
+  outline:  solid #d6b3ff; 
+  outline-offset: 2px; 
+}
+
+
+
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+  
+  .selected-item {
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 4px;
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .options-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .options-list li {
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  .options-list li.highlighted {
+    background-color: #f1f1f1;
+  }
+  
