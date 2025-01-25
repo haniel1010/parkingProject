@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass} from '@angular/common';
 import { AngularSvgIconModule } from 'angular-svg-icon';
 
 @Component({
@@ -14,7 +14,7 @@ import { AngularSvgIconModule } from 'angular-svg-icon';
         // RouterLink,
         AngularSvgIconModule,
         NgClass,
-        // NgIf,
+        
     ]
 })
 export class SignInComponent implements OnInit {
