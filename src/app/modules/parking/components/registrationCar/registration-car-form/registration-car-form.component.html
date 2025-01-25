@@ -1,59 +1,67 @@
 <div class="my-2 mb-4 flex flex-col rounded bg-white p-10 pt-6 pb-8 shadow-md dark:bg-night-600">
   <div class="w-full">
-    <div class=" space-x-20  mb-6 flex ">
-      <div class="mb-6 px-3 md:mb-0 ">
-        <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">کد</label>
-        <input class="bg-grey-lighter border-red mb-3 block w-full appearance-none rounded border py-3 px-4 dark:text-blue-600" [(ngModel)]="code" name="code" id="grid-first-name" type="text" placeholder="کد" />
+    <div class=" space-x-20  mb-3 flex ">
+      <div class="mb-1 px-3 md:mb-0 ">
+        <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">کد</label>
+        <input class="bg-grey-lighter border-red mb-3 block w-auto appearance-none rounded border py-3 px-4 dark:text-blue-600" [(ngModel)]="code" name="code" id="grid-first-name" type="text" placeholder="کد" />
       </div>
     </div>
-    <div class="space-x-20 mb-6 flex flex-col items-start">
-      <div class="mb-6 px-3 md:mb-0 ">
+    <div class="mb-5 md:flex items-start ">
+      <div class="items-start mb-2 px-3 md:w-auto lg:w-1/3 lg:ml-10">
       <label
-        class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+        class="items-center mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700mb-3"
         for="grid-first-name">
         شماره پلاک
       </label>
 
-      <div class="flex flex-row-reverse space-x-2 md:flex md:flex-row-reverse">
+      <div class="flex flex-row-reverse space-x-3 md:flex md:flex-row-reverse">
         <input
-          class="bg-grey-lighter border-red mb-3 block w-1/6 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600" id="grid-first-name" type="text" placeholder="12" [(ngModel)]="plaqueS1" name="plaqueS1"
+          class="bg-grey-lighter border-red mb-3 block w-20 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600" id="grid-first-name" type="text" placeholder="" [(ngModel)]="plaqueS1" name="plaqueS1"
           id="grid-first-name"
           type="text"
-          placeholder="12"
+          placeholder=""
           [(ngModel)]="plaqueS1" name="plaqueS1"  />
 
         <select
-          class=" custom-select bg-grey-lighter border-red mb-3 block h-10  appearance-none rounded border py-1 px-4 xs:p-0 text-center text-sm dark:text-blue-600 md:flex-1 xs:text-xs xs:w-30   md:w-38 lg:w-28" id="grid-dropdown" name="grid-dropdown" [(ngModel)]="plaqueS2"
+          class=" custom-select bg-grey-lighter border-red mb-3 block h-10  appearance-none rounded border py-1 px-4 xs:p-0 text-center text-sm dark:text-blue-600 md:flex-0  xs:flex-1 sm:flex-1  text-xs xs:w-auto sm:w-auto md:w-auto  " id="grid-dropdown" name="grid-dropdown" [(ngModel)]="plaqueS2"
           id="grid-dropdown"
           name="grid-dropdown"
           [(ngModel)]="plaqueS2" >
-          <option value="" disabled selected>انتخاب کنید</option>
+          <option value="" disabled selected> </option>
         
           <option *ngFor="let letter of alphabetOptions" [value]="letter">{{ letter }}</option>
 
         </select>
 
         <input
-          class="bg-grey-lighter border-red mb-3 block w-1/6 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600" id="grid-first-name" type="text" placeholder="365" [(ngModel)]="plaqueS3" name="plaqueS3"
+          class="bg-grey-lighter border-red mb-3 block w-10 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600" id="grid-first-name" type="text" placeholder="365" [(ngModel)]="plaqueS3" name="plaqueS3"
           id="grid-first-name"
           type="text"
-          placeholder="365" 
+          placeholder="" 
           [(ngModel)]="plaqueS3" name="plaqueS3"/>
 
         <input
-          class="bg-grey-lighter border-red mb-3 block w-1/6 appearance-none rounded border py-2 px-4 text-sm text-xs dark:text-blue-600"
+          class="bg-grey-lighter border-red mb-3 block w-10 appearance-none rounded border py-2 px-4 text-sm text-xs dark:text-blue-600"
           id="grid-first-name"
           type="text"
-          placeholder="ایران 74"
+          placeholder=""
           [(ngModel)]="plaqueS4" name="plaqueS4" />
       </div>
       </div>
+      <div class=" items-start px-3 lg:ml-10 md:w-auto lg:w-1/3 ">
+        <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">مالک خودرو</label>
+        <div class="relative " >
+          <input class="bg-grey-lighter border-grey-lighter text-grey-darker block w- appearance-none rounded border py-3 px-4 pr-8  " [(ngModel)]="selectedOwner" id="grid-first-name" type="text" placeholder="مالک خوردو را وارد نمایید" />
+        </div>
+      </div>
+
+
     </div>
 
    
-<div class="space-x-20 md:flex">
-  <div class="items-start px-3 md:w-106 lg:w-1/3 lg:ml-10">
-    <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">نوع خودرو</label>
+<div class="space-x-30 md:flex mb-4">
+  <div class="items-start px-3 md:w-106 lg:w-1/3 lg:ml-10 mb-6">
+    <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">نوع خودرو</label>
       <app-custom-dropdown
       [options]="carTypes"
       (selectionChange)="onCarTypeChange($event)"
@@ -67,7 +75,7 @@
 
  
   <div class="items-start px-3 md:w-106 lg:w-1/3 lg:ml-10">
-    <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">رنگ خودرو</label>
+    <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">رنگ خودرو</label>
 
     <app-custom-dropdown
     [options]="colors"
@@ -81,18 +89,18 @@
   </div>
 
 
-    <div class="mb-6 flex flex-col items-start mt-6">
+    <!-- <div class="mb-6 flex flex-col items-start mt-6">
       <div class="items-start px-3  w-full md:w-[calc(70%+10px)] lg:w-[calc(70%+10px)] lg:ml-10">
         <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">مالک خودرو</label>
         <div class="relative " >
           <input class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8  md:w-[calc(145%)] lg:w-[calc(101%+9px)]" [(ngModel)]="selectedOwner" id="grid-first-name" type="text" placeholder="مالک خوردو را وارد نمایید" />
         </div>
       </div>
-    </div>
+    </div> -->
 
-    <div class="space-x-20 md:flex">
-      <div class="items-start px-3  md:w-106 lg:w-1/3 lg:ml-10">
-        <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">نوع قرارداد</label>
+    <div class="space-x-30 md:flex mb-4">
+      <div class="items-start px-3 md:ml-5 md:w-106 lg:w-1/3 lg:ml-10 mb-5">
+        <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">نوع قرارداد</label>
         <div class="relative">
           <select class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8 md:w-106" id="grid-state" [(ngModel)]="selectedContractType">
             <option value="" disabled selected>نوع قرارداد را انتخاب کنید</option>
@@ -103,8 +111,8 @@
         </div>
       </div>
 
-      <div class="items-start px-3   md:w-106 lg:w-1/3 lg:mr-10" *ngIf="selectedContractType === 'Contract'" >
-        <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">طرف قرارداد</label>
+      <div class="items-start px-3 md:w-106 lg:w-1/3 lg:mr-10 mb-3" *ngIf="selectedContractType === 'Contract'" >
+        <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">طرف قرارداد</label>
        
         <app-custom-dropdown
         [options]="contracts"
@@ -112,8 +120,8 @@
         placeholder="طرف قرارداد را انتخاب کنید">
       </app-custom-dropdown>
       </div>
-      <div class="items-start px-3 md:w-106  lg:w-1/3 lg:ml-10"  *ngIf="selectedContractType === 'Guest'">
-        <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">شماره اتاق</label>
+      <div class="items-start px-3 md:w-106  lg:w-1/3 lg:ml-10 mb-5"  *ngIf="selectedContractType === 'Guest'">
+        <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">شماره اتاق</label>
        
         <app-custom-dropdown
       [options]="rooms"
@@ -124,8 +132,8 @@
     </div>
   <!-- date -->
     
-    <div class="mb-6 flex space-x-20 md:flex items-start md:mt-10">
-      <div class="items-start px-3 md:w-106 lg:w-1/3 lg:ml-10">
+    <div class="mb-6 flex space-x-30 md:flex items-start md:mt-10">
+      <div class="items-start px-3 md:w-106 lg:w-1/3 md:ml-15">
          <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="fromDate">از تاریخ</label>
          <div class="relative">
            <ng-persian-datepicker 
@@ -139,7 +147,7 @@
          </div>
        </div>
     
-       <div class="items-start px-3 md:w-106 lg:w-1/3 lg:ml-10">
+       <div class="items-start px-4 md:mr-10 md:w-106 lg:w-1/3 lg:ml-10">
          <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="toDate">تا تاریخ</label>
          <div class="relative">
            <ng-persian-datepicker>
