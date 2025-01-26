@@ -2,40 +2,41 @@
  <form [formGroup]="editCarForm" (ngSubmit)="onSubmit()">
 
    <div class="my-2 mb-4 flex flex-col rounded bg-white p-10 pt-6 pb-8 shadow-md dark:bg-night-600">
-     <div class="w-4/5">
-       <div class="-mx-3 mb-6 md:flex">
-         <div class="mb-6 px-3 md:mb-0 md:w-1/2">
+     <div class="w-full">
+       <div class=" mb-6 md:flex">
+         <div class="mb-6 px-3 md:mb-0 w-full">
            <label
              class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
              for="grid-first-name">
              کد
            </label>
            <input
-             class="bg-grey-lighter border-red mb-3 block w-full appearance-none rounded border py-3 px-4 dark:text-blue-600 md:w-1/4"
+             class="bg-grey-lighter border-red mb-3 block w-auto appearance-none rounded border py-3 px-4 dark:text-blue-600 md:w-1/4"
              id="grid-first-name"
              type="text"
              formControlName="codeInput"
              placeholder="کد" />
          </div>
        </div>
-   
-       <div class="mb-6 flex flex-col items-start">
+       
+       <div class="mb -5 md:flex items-start ">
+       <div class="items-start mb-2 px-3 md:w-1/2 lg:w-1/2 ">
          <label
-           class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+           class="items-start mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
            for="grid-first-name">
            شماره پلاک
          </label>
    
-         <div class="space-x-2 md:flex">
+         <div class="flex flex-row-reverse space-x-3 md:flex sm:flex-row-reverse">
            <input
-             class="bg-grey-lighter border-red mb-3 block w-px w-1/5 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600 md:mr-2 md:flex-1"
+             class="bg-grey-lighter border-red mb-3 block w-1/4 appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 text-center"
              id="grid-first-name"
              type="text"
              formControlName="plaqueS1"
              placeholder="12" />
    
            <select
-             class="bg-grey-lighter border-red mb-3 block h-10 w-1/5 appearance-none rounded border py-1 px-4 text-center text-lg dark:text-blue-600 md:flex-1"
+             class="bg-grey-lighter border-red mb-3 block h-10 w-1/5 mb-3 appearance-none text-center rounded border py-1 px-2 xs:p-0 text-center md:flex-0  xs:flex-1 sm:flex-1 text-lg dark:text-blue-600 xs:w-1/6 sm:w-1/6 md:w-1/6 "
              style="margin-right: 10px !important"
              id="grid-dropdown"
              formControlName="plaqueS2">
@@ -44,27 +45,41 @@
            </select>
    
            <input
-             class="bg-grey-lighter border-red mb-3 block w-1/5 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600 md:flex-1"
+             class="bg-grey-lighter border-red mb-3 block w-1/4 text-center rounded border py-2 px-0 text-sm dark:text-blue-600 md:flex-1"
              id="grid-first-name"
              type="text"
              formControlName="plaqueS3"
              placeholder="365" />
    
            <input
-             class="bg-grey-lighter border-red mb-3 block w-1/5 appearance-none rounded border py-2 px-4 text-sm dark:text-blue-600 md:flex-1"
+             class="bg-grey-lighter border-red mb-3 block text-center w-1/4 appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 md:flex-1"
              id="grid-first-name"
              type="text"
              formControlName="plaqueS4"
              placeholder="ایران 74" />
+             
          </div>
        </div>
+       <div class="items-start px-3 lg:ml-10 md:w-1/2 lg:w-1/2 xs:mb-3 md:mr-3 ">
+        <label
+          class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700 lg:mr-7 "
+          for="grid-first-name">
+          مالک خودرو
+        </label>
+
+        <div class="relative">
+          <input class="bg-grey-lighter border-grey-lighter text-grey-darker block w- appearance-none rounded border py-3 px-4 pr-8 lg:mr-7  " id="grid-first-name" type="text" placeholder="مالک خوردو را وارد نمایید" />
+        </div>
+      </div>
+
+       </div>
    
-       <div class="md:flex">
+       <div class="space-x-30 md:flex mb-3 sm:mt-2 mt-3 md:mt-1">
          <!-- بخش نوع -->
          
-         <div class="items-start px-3 md:w-1/3 lg:ml-10">
+         <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-3 md:ml-2">
           <label
-            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
             for="grid-first-name">
             نوع خودرو
           </label>
@@ -82,16 +97,16 @@
    
          <!-- بخش رنگ -->
        
-         <div class="items-start px-3 md:w-1/3 lg:ml-10">
+         <div class="items-start px-3 md:w-1/2 lg:w-1/2  xs:mr-0  md:mr-6">
           <label
-            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
             for="grid-first-name">
             رنگ خودرو
           </label>
   
           <div class="relative">
             <select
-              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
+              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-6 pr-8"
               name="carType"
               formControlName="colorTitle"
 
@@ -103,8 +118,8 @@
         </div>
        </div>
    
-       <div class="mb-6 md:flex md:flex-wrap">
-         <!-- <div class="w-full px-3">
+        <!-- <div class="mb-6 md:flex md:flex-wrap">
+         <div class="w-full px-3">
            <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide" for="grid-password">
              مالک خوردو
            </label>
@@ -115,7 +130,7 @@
              formControlName="ownerName"
              placeholder="مالک خوردو" />
          </div> -->
-         <div class="items-start px-3 md:w-1/3 lg:ml-10">
+         <!-- <div class="items-start px-3 md:w-1/3 lg:ml-10">
           <label
             class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
             for="grid-first-name">
@@ -133,30 +148,45 @@
               <option *ngFor="let persone of persones" [value]="persone.value">{{ persone.text }}</option>
             </select>
           </div>
-        </div>
-       </div>
-   
+        </div> 
+       </div> -->
+       <!-- بخش نوع قرارداد -->
        <div class="space-x-20 md:flex">
-         <!-- بخش نوع قرارداد -->
+         
    
-         <div class="items-start px-3 md:w-1/3 lg:ml-10">
-           <label
-             class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
-             for="grid-first-name">
-             نوع قرارداد
-           </label>
-   
-           <div class="relative">
-             <select
-             formControlName="contractTypeInput"
-               class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border py-3 px-4 pr-8"
-               id="grid-state">
-               <option value="">انتخاب کنید</option>
-             <option *ngFor="let group of personTypeOptions" [value]="group.key">{{ group.value}}</option>
-             </select>
-           </div>
-         </div>
-   
+        <!-- <div class="space-x-30 md:flex mb-2">
+          <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-5 ">
+            <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">نوع قرارداد</label>
+            
+            <div class="relative">
+              <select class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block md:w-full appearance-none rounded border py-3 px-4 " id="grid-state" [(ngModel)="selectedContractType">
+                <option value="" disabled selected>نوع قرارداد را انتخاب کنید</option>
+                <option value="Guest">مهمان</option>
+                <option value="Personel">پرسنل</option>
+                <option value="Contract">قراردادی</option>
+              </select>
+            </div>
+          </div>
+    
+          <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-3 md:mr-5  " *ngIf="selectedContractType === 'Contract'" >
+            <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700 " for="grid-first-name">طرف قرارداد</label>
+           
+            <app-custom-dropdown
+            [options]="contracts"
+            (selectionChange)="onContactChange($event)"
+            placeholder="انتخاب کنید">
+          </app-custom-dropdown>
+          </div>
+          <div class="items-start px-3 md:w-1/2  lg:w-1/2  mb-3 md:mr-2"  *ngIf="selectedContractType === 'Guest'">
+            <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">شماره اتاق</label>
+           
+            <app-custom-dropdown
+          [options]="rooms"
+          placeholder="انتخاب کنید">
+        </app-custom-dropdown>
+          </div>
+        </div>
+    -->
          <!-- بخش طرف قراداد -->
          <!-- <div class="items-start px-3 md:w-1/3 lg:mr-10 ">
            <label
@@ -176,9 +206,9 @@
              </select>
            </div>
          </div> -->
-         <div class="items-start px-3 md:w-1/3 lg:mr-10">
+         <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-3 md:mr-5">
           <label
-            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+            class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
             for="grid-first-name">
             طرف قرارداد
           </label>

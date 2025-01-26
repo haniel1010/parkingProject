@@ -6,19 +6,32 @@ import { Alphabet } from 'src/app/shared/enum/Alghabet.enum';
 import {FormBuilder, FormGroup,ReactiveFormsModule } from '@angular/forms';
 import { PersonType } from 'src/app/shared/enum/PersonType.enum';
 import { CarType } from '../../../models/CarType ';
+import { CustomDropdownComponent } from "../../../../../shared/components/custom-dropdown/custom-dropdown.component";
 
 @Component({
     selector: 'app-edit-car-form',
-    imports: [CommonModule, ReactiveFormsModule],
+    imports: [CommonModule, ReactiveFormsModule, CustomDropdownComponent],
     templateUrl: './edit-car-form.component.html',
     styleUrl: './edit-car-form.component.scss'
 })
 export class EditCarFormComponent implements OnInit {
+  [x: string]: any;
   carTypes: CarType[] = [];
+  
+  selectedCarTypeText: string = '';
+  selectedColorsText: string = '';
+  selectedRoomssText: string = '';
+  selectedContactsText: string = '';
+
+
   colors: { value: number; text: string }[] = [];
   persones: { value: number; text: string }[] = [];
   rooms: { value: number; text: number }[] = [];
   contracts: { value: number; text: string }[] = [];
+
+  selectedContractType: string | null = "Guest";
+  selectedContractor: number | null = null;
+
   editCarForm:FormGroup;
   alphabetOptions=Object.values(Alphabet)
   personTypeOptions = Object.entries(PersonType).map(([key, value]) => ({ key, value }));
@@ -125,8 +138,13 @@ export class EditCarFormComponent implements OnInit {
         }
       );
     }
-    }
+  }
+
+  onContactChange(contract: any) {
+    this.selectedContactsText = contract.text;
+    this.selectedContractor = contract.value; // افزودن این خط برای تنظیم مقدار selectedColor
+  }
   // getDisplayText(value: string): string {
   //   return PersonType[value as keyof typeof PersonType] || '';
   // }
-}
+  }
