@@ -5,7 +5,7 @@ import { RegistrationCarComponent } from './pages/registrationCar/registrationCa
 import { AllowedListCarComponent } from './pages/allowedListCar/allowedListCar.component';
 import { ReportComponent } from './pages/report/report.component';
 import { EntryExitCarComponent } from './pages/entryExitCar/entryExitCar.component';
-import { HistoryComponent } from './pages/history/history..component';
+import { HistoryComponent } from './pages/history/history.component';
 import { EditCarComponent } from './pages/editCar/editCar.component';
 
 const routes: Routes = [
