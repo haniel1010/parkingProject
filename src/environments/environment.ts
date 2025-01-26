@@ -4,9 +4,9 @@
 
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://94.183.155.95:1402/api/v1'
+  // apiBaseUrl: 'http://94.183.155.95:1402/api/v1'
   // apiBaseUrl: 'http://94.183.49.144:1402/api/v1'
-  // apiBaseUrl: 'http://192.168.88.112:1402/api/v1'
+  apiBaseUrl: 'http://192.168.88.112:1402/api/v1'
 };
 
 /*

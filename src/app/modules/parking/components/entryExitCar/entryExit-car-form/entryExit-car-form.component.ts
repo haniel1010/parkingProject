@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute,Router } from '@angular/router';
 import { ApiService } from 'src/app/api.service';
 import { FormsModule } from '@angular/forms';
+import { Alphabet } from 'src/app/shared/enum/Alghabet.enum';
 
 
 @Component({
@@ -13,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 })
 
 export class EntryExitCarFormComponent {
+  alphabetOptions = Object.values(Alphabet);
   code: string = '';
   plaqueS1: string = '';
   plaqueS2: string = '';
@@ -21,6 +23,7 @@ export class EntryExitCarFormComponent {
   description: string = '';
   information: string = '';  // اضافه کردن فیلد information
   status: string = ''
+  
   persianAlphabetArray: string[] = ['الف', 'ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'ژ', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ه', 'ی']; // این مقادیر به عنوان نمونه هستند.
 
   constructor(private route: ActivatedRoute,private apiService: ApiService,private router: Router) {}
