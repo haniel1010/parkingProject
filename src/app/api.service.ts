@@ -65,6 +65,11 @@ export class ApiService {
   submitCarRegistration(data: any) {
     return this.http.post(`${this.baseUrl}/Car`, data);
   }
+  //تاریخجه
+getHistoryList(carId: Number) {
+  const url = `${this.baseUrl}/Parking/GetHistoryList?CarId=${carId}`;
+  return this.http.get(url);
+}
 }
 
 

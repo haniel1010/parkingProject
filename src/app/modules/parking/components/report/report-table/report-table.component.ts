@@ -100,7 +100,9 @@ convertToPersianDate(dateTime: string): string {
 displayHistoryCar(carId: string): void {
   this.apiService.getCarHistoryById(carId).subscribe(
       (response: any) => {
-        this.router.navigate(['/parking/history'], { queryParams: { carData: JSON.stringify(response) } });
+        this.router.navigate(['/parking/history'], { queryParams: { carData: JSON.stringify(response.data) } });
+        console.log("data",response.data);
+        
       },
       (error) => {
         console.error('Error fetching car data:', error);
