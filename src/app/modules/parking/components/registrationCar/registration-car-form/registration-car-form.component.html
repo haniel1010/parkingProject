@@ -18,12 +18,15 @@
         <input
           class="bg-grey-lighter border-red mb-3 block w-1/4 md:w-1/6 appearance-none rounded border py-2 text-sm dark:text-blue-600 text-center" id="grid-first-name" type="text" placeholder="" [(ngModel)]="plaqueS1" name="plaqueS1"
           id="grid-first-name"
-          type="text"
+          type="number"
           placeholder=""
-          [(ngModel)]="plaqueS1" name="plaqueS1"  />
+          [(ngModel)]="plaqueS1"
+          (input)="onInputChange($event)"
+          (blur)="validateInput1()"
+          (ngModelChange)="onModelChange1()" name="plaqueS1"  />
 
         <select
-          class="bg-grey-lighter border-red mb-3 block h-10  appearance-none rounded border py-2 px-0 xs:p-0  text-center text-sm
+          class="bg-grey-lighter border-red mb-3 block h-10 appearance-none rounded border py-2 px-0 xs:p-0  text-center text-sm w-1/6
          dark:text-blue-600 md:flex-0 xs:flex-1 sm:flex-1  text-xs xs:w-1/6 sm:w-1/6 md:w-1/6   " id="grid-dropdown" name="grid-dropdown" [(ngModel)]="plaqueS2"
           id="grid-dropdown"
           name="grid-dropdown"
@@ -36,18 +39,24 @@
 
         <input
           class="bg-grey-lighter border-red mb-3 block w-1/4 appearance-none rounded border py-2 px-0 text-sm
-          text-center w-1/2 md:w-1/4 dark:text-blue-600" id="grid-first-name" type="text" placeholder="365" [(ngModel)]="plaqueS3" name="plaqueS3"
+          text-center md:w-1/4 dark:text-blue-600" id="grid-first-name" type="text" placeholder="365" [(ngModel)]="plaqueS3" name="plaqueS3"
           id="grid-first-name"
           type="text"
           placeholder="" 
-          [(ngModel)]="plaqueS3" name="plaqueS3"/>
+          [(ngModel)]="plaqueS3"
+          (input)="onInputChange2($event)"
+          (blur)="validateInput2()"
+          (ngModelChange)="onModelChange2()"  name="plaqueS3"/>
 
         <input
-          class="bg-grey-lighter border-red mb-3 block w-1/3 md:w-1/6 appearance-none rounded border py-2 px-0 text-sm text-center dark:text-blue-600"
+          class="bg-grey-lighter border-red mb-3 block w-1/4 md:w-1/6 appearance-none rounded border py-2 px-0 text-sm text-center dark:text-blue-600"
           id="grid-first-name"
           type="text"
           placeholder=""
-          [(ngModel)]="plaqueS4" name="plaqueS4" />
+          [(ngModel)]="plaqueS4"
+          (input)="onInputChange($event)"
+          (blur)="validateInput1()"
+          (ngModelChange)="onModelChange3()" name="plaqueS4" />
       </div>
       </div>
       <div class=" items-start px-3 lg:ml-10 md:w-1/2 lg:w-1/2 xs:mb-3 md:mr-2 ">

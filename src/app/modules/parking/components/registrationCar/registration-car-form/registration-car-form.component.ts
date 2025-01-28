@@ -24,6 +24,7 @@ export class RegistrationCarFormComponent implements OnInit {
   selectedColorsText: string = '';
   selectedRoomssText: string = '';
   selectedContactsText: string = '';
+  inputValue: string='';
  
   colors: { value: number; text: string }[] = [];
   persones: { value: number; text: string }[] = [];
@@ -174,6 +175,64 @@ export class RegistrationCarFormComponent implements OnInit {
     // this.fromDate = null;
     
   }
+
+  onInputChange(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 2){
+      value = value.slice(0,2)
+    }
+    input.value = value;
+    this.inputValue = value;
+  }
+
+  onInputChange2(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 3){
+      value = value.slice(0,3)
+    }
+    input.value = value;
+    this.inputValue = value;
+  }
+
+  validateInput1():void{
+    if (this.inputValue.length < 2){
+      alert('لطفا دو عدد وارد کنید')
+    }
+  }
+  validateInput2():void{
+    if (this.inputValue.length < 3){
+      alert('لطفا سه عدد وارد کنید')
+    }
+  }
+
+  onModelChange1(){
+    this.data.plaqueS1=this.data.inputValue
+  }
+  data={
+    plaqueS1:'',
+    inputValue:''
+  }
+
+
+  onModelChange2(){
+    this.data2.plaqueS3=this.data2.inputValue
+  }
+  data2={
+    plaqueS3:'',
+    inputValue:''
+  }
+
+  onModelChange3(){
+    this.data3.plaqueS3=this.data3.inputValue
+  }
+  data3={
+    plaqueS3:'',
+    inputValue:''
+  }
   
   // @HostListener('document:click', ['$event'])
   // closeDropdown(event: MouseEvent) {
@@ -199,6 +258,8 @@ export class RegistrationCarFormComponent implements OnInit {
     this.selectedContactsText = contract.text;
     this.selectedContractor = contract.value; // افزودن این خط برای تنظیم مقدار selectedColor
   }
+
+
   }
   
 

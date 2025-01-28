@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute,Router } from '@angular/router';
 import { ApiService } from 'src/app/api.service';
@@ -22,7 +22,8 @@ export class EntryExitCarFormComponent {
   plaqueS4: string = '';
   description: string = '';
   information: string = '';  // اضافه کردن فیلد information
-  status: string = ''
+  status: string = '';
+  inputValue: string='';
   
   persianAlphabetArray: string[] = ['الف', 'ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'ژ', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ه', 'ی']; // این مقادیر به عنوان نمونه هستند.
 
@@ -101,6 +102,64 @@ export class EntryExitCarFormComponent {
       });
     });
     }
+  }
+
+  onInputChange(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 2){
+      value = value.slice(0,2)
+    }
+    input.value = value;
+    this.inputValue = value;
+  }
+
+  onInputChange2(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 3){
+      value = value.slice(0,3)
+    }
+    input.value = value;
+    this.inputValue = value;
+  }
+
+  validateInput1():void{
+    if (this.inputValue.length < 2){
+      alert('لطفا دو عدد وارد کنید')
+    }
+  }
+  validateInput2():void{
+    if (this.inputValue.length < 3){
+      alert('لطفا سه عدد وارد کنید')
+    }
+  }
+
+  onModelChange1(){
+    this.data.plaqueS1=this.data.inputValue
+  }
+  data={
+    plaqueS1:'',
+    inputValue:''
+  }
+
+
+  onModelChange2(){
+    this.data2.plaqueS3=this.data2.inputValue
+  }
+  data2={
+    plaqueS3:'',
+    inputValue:''
+  }
+
+  onModelChange3(){
+    this.data3.plaqueS3=this.data3.inputValue
+  }
+  data3={
+    plaqueS3:'',
+    inputValue:''
   }
   
 }

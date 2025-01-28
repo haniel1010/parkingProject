@@ -12,7 +12,7 @@
         <input
           class="bg-grey-lighter border-red block w-full appearance-none rounded border py-3 px-4 dark:text-blue-600 md:w-1/3"
           id="grid-first-name"
-          type="text"
+          type="number"
           placeholder="کد" 
           [(ngModel)]="code"
           name="codeInput"
@@ -31,9 +31,14 @@
         <input
           class="bg-grey-lighter border-red mb-3 block w-px w-1/6 appearance-none rounded border py-2 px-0 text-center text-sm dark:text-blue-600 flex-1"
           id="grid-first-name"
-          type="text"
+          type="number"
+          maxlength="3"
           placeholder=""
-          [(ngModel)]="plaqueS1" name="plaqueS1"  />
+          [(ngModel)]="plaqueS1"
+          (input)="onInputChange($event)"
+          (blur)="validateInput1()"
+          (ngModelChange)="onModelChange1()" name="plaqueS1"  />
+
 
         <select
           class="bg-grey-lighter border-red mb-3 block h-10 w-1/6 appearance-none rounded border py-1 px-0 text-center text-md dark:text-blue-600 flex-1"
@@ -50,16 +55,22 @@
         <input
           class="bg-grey-lighter border-red mb-3 block w-1/6 text-center appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 flex-1"
           id="grid-first-name"
-          type="text"
+          type="number"
           placeholder="" 
-          [(ngModel)]="plaqueS3" name="plaqueS3"/>
+          [(ngModel)]="plaqueS3"
+          (input)="onInputChange2($event)"
+          (blur)="validateInput2()"
+          (ngModelChange)="onModelChange2()"  name="plaqueS3"/>
 
         <input
           class="bg-grey-lighter text-center border-red mb-3 block w-1/6 appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 flex-1"
           id="grid-first-name"
-          type="text"
+          type="number"
           placeholder=""
-          [(ngModel)]="plaqueS4" name="plaqueS4" />
+          [(ngModel)]="plaqueS4" 
+          (input)="onInputChange($event)"
+          (blur)="validateInput1()"
+          (ngModelChange)="onModelChange3()" name="plaqueS4" />
       </div>
       </div>
      
