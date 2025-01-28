@@ -109,9 +109,12 @@ export class EditCarFormComponent implements OnInit {
         colorTitle: this.colors.find(colors => colors.text === carData.data.colorTitle)?.value || '',  // تطبیق مقدار دریافتی
 
         typeTitle: this.carTypes.find(carType => carType.text === carData.data.typeTitle)?.value || '',  // تطبیق مقدار دریافتی
-        ownerName: this.persones.find(persones => persones.text === carData.data.ownerName)?.value || '',  // تطبیق مقدار دریافتی
+        ownerName: carData.data.ownerName, 
+       
+        
+         // تطبیق مقدار دریافتی
 
-        contractTypeInput: carData.data.contractTypeId,
+        
        
         contractorName: this.contracts.find(contracts => contracts.text === carData.data.contractorName)?.value || '',  // تطبیق مقدار دریافتی
 
@@ -157,4 +160,11 @@ export class EditCarFormComponent implements OnInit {
   // getDisplayText(value: string): string {
   //   return PersonType[value as keyof typeof PersonType] || '';
   // }
+  onContractTypeChange(event: Event): void {
+    const target = event.target as HTMLSelectElement; // تبدیل به HTMLSelectElement
+    const value = target.value; // دسترسی به مقدار
+    console.log(value);
+    this.selectedContractType = value; // ذخیره مقدار در متغیر
   }
+  }
+
