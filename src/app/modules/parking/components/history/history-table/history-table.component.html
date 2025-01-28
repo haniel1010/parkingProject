@@ -15,10 +15,29 @@
       <td mat-cell *matCellDef="let car">{{ car.carId}}</td>
     </ng-container>
 
+ 
     <ng-container matColumnDef="carPlaque">
       <th mat-header-cell *matHeaderCellDef>پلاک</th>
-      <td mat-cell *matCellDef="let car">{{ concat(car.carPlaqueS1, car.carPlaqueS2, car.carPlaqueS3, car.carPlaqueS4) }}</td>
+      <td mat-cell *matCellDef="let car">
+        <div class="plate">
+          <div class="plate-part">
+            <div class="plate-header">ایران</div>
+            <div class="plate-section">{{ car.carPlaqueS1 }}</div>
+          </div>
+          <div class="plate-divider"></div>
+          
+          <div class="plate-section">{{ car.carPlaqueS4 }}</div>
+
+          <div class="plate-section">{{ car.carPlaqueS2 }}</div>
+          
+          <div class="plate-section">{{ car.carPlaqueS3 }}</div>
+
+        </div>
+      </td>
     </ng-container>
+    
+    
+    
 
     <ng-container matColumnDef="owner">
       <th mat-header-cell *matHeaderCellDef>صاحب</th>

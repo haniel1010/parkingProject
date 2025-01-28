@@ -18,6 +18,7 @@ import { MatTableDataSource } from '@angular/material/table';
     selector: '[history-table]',
     standalone: true,
     templateUrl: './history-table.component.html',
+    styleUrls: ['./history-table.component.scss'],
     imports: [CommonModule, RouterOutlet, DataTablesModule, AngularSvgIconModule, RouterLink,  CommonModule,
       MatTableModule,
       MatProgressSpinnerModule,
