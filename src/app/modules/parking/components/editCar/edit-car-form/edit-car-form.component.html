@@ -151,10 +151,9 @@
         </div> 
        </div> -->
        <!-- بخش نوع قرارداد -->
-       <div class="space-x-20 md:flex">
-         
+       <!--<div class="space-x-20 md:flex">
    
-        <!-- <div class="space-x-30 md:flex mb-2">
+         <div class="space-x-30 md:flex mb-2">
           <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-5 ">
             <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">نوع قرارداد</label>
             
@@ -205,7 +204,7 @@
                <option>قراردادی</option>
              </select>
            </div>
-         </div> -->
+         </div>
          <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-3 md:mr-5">
           <label
             class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
@@ -224,7 +223,7 @@
             </select>
           </div>
         </div>
-       </div>
+       </div> -->
        <!-- <div class="mb-6 flex flex-col items-start md:mt-10">
          <label
            class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
@@ -240,7 +239,7 @@
              placeholder="شماره اتاق" />
          </div>
        </div> -->
-       <div class="mb-6 flex flex-col items-start md:mt-10">
+       <!-- <div class="mb-6 flex flex-col items-start md:mt-10">
         <div class="items-start px-3 md:w-1/3 lg:ml-10">
           <label
             class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700"
@@ -260,8 +259,51 @@
             </select>
           </div>
         </div>
+      </div> -->
+       
+      <div class="space-x-30 md:flex mb-2">
+        <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-5 ">
+          <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">نوع قرارداد</label>
+          
+          <div class="relative">
+            <select class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block md:w-full appearance-none rounded border py-3 px-4 " id="grid-state" [(ngModel)="selectedContractType">
+              <option value="" disabled selected>نوع قرارداد را انتخاب کنید</option>
+              <option value="Guest">مهمان</option>
+              <option value="Personel">پرسنل</option>
+              <option value="Contract">قراردادی</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-3 md:mr-5  " *ngIf="selectedContractType === 'Contract'" >
+          <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700 " for="grid-first-name">طرف قرارداد</label>
+         
+          <app-custom-dropdown
+          [options]="contracts"
+          (selectionChange)="onContactChange($event)"
+          placeholder="انتخاب کنید">
+        </app-custom-dropdown>
+        </div>
+        <div class="items-start px-3 md:w-1/2  lg:w-1/2  mb-3 md:mr-2"  *ngIf="selectedContractType === 'Guest'">
+          <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">شماره اتاق</label>
+         
+          <app-custom-dropdown
+        [options]="rooms"
+        (selectionChange)="onRoomChange($event)"
+        placeholder="انتخاب کنید">
+      </app-custom-dropdown>
+        </div>
       </div>
-       <div class="mb-3 flex flex-col items-start md:flex-1">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="mb-3 flex flex-col items-start md:flex-1">
          <label for="message" class="my-1 mb-2 block text-sm font-medium text-gray-900 dark:text-white md:my-0"
            >توضیحات</label
          >

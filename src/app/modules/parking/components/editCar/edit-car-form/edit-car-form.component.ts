@@ -31,6 +31,7 @@ export class EditCarFormComponent implements OnInit {
 
   selectedContractType: string | null = "Guest";
   selectedContractor: number | null = null;
+  selectedRoomNumber: number | null = null;
 
   editCarForm:FormGroup;
   alphabetOptions=Object.values(Alphabet)
@@ -138,6 +139,15 @@ export class EditCarFormComponent implements OnInit {
         }
       );
     }
+
+    const formData = {
+      roomId: this.selectedRoomNumber
+    }
+  }
+
+  onRoomChange(selectedRoom: any) {
+    this.selectedColorsText = selectedRoom.text;
+    this.selectedRoomNumber = selectedRoom.value;
   }
 
   onContactChange(contract: any) {
