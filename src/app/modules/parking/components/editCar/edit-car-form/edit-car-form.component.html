@@ -269,7 +269,7 @@
           <div class="relative">
             <select class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block md:w-full appearance-none rounded border py-3 px-4 " 
             id="contractType"
-            formControlName="contractorName"
+            formControlName="typeTitle"
             (change)="onContractTypeChange($event)"
             >
               <option value="" disabled selected>نوع قرارداد را انتخاب کنید</option>
@@ -295,7 +295,8 @@
           <app-custom-dropdown
         [options]="rooms"
         (selectionChange)="onRoomChange($event)"
-        placeholder="انتخاب کنید">
+        placeholder="انتخاب کنید"
+        formControlName="roomCode">
       </app-custom-dropdown>
         </div>
       </div>
