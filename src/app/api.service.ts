@@ -8,6 +8,8 @@ import { environment } from '../environments/environment'
 })
 export class ApiService {
   private baseUrl: string = environment.apiBaseUrl;
+  private carData: any; // متغیر برای ذخیره داده‌ها
+
 
   constructor(private http: HttpClient) { }
 
@@ -69,6 +71,15 @@ export class ApiService {
 getHistoryList(carId: Number) {
   const url = `${this.baseUrl}/Parking/GetHistoryList?CarId=${carId}`;
   return this.http.get(url);
+}
+ // متد برای ذخیره کردن داده‌ها
+ setCarData(data: any): void {
+  this.carData = data;
+}
+
+// متد برای گرفتن داده‌ها
+getCarData(): any {
+  return this.carData;
 }
 }
 

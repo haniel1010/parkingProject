@@ -86,17 +86,25 @@
     }
   
     // تبدیل ngOnInit به async و بارگذاری داده‌ها به صورت Promise
-    async ngOnInit(): Promise<void> {
-      await this.loadInitialData();
-      this.route.queryParams.subscribe(params => {
-        if (params['carData']) {
-          const carData = JSON.parse(params['carData']);
-          this.populateFormData(carData);
-          console.log("carData",carData);
+    // async ngOnInit(): Promise<void> {
+    //   await this.loadInitialData();
+    //   this.route.queryParams.subscribe(params => {
+    //     if (params['carData']) {
+    //       const carData = JSON.parse(params['carData']);
+    //       this.populateFormData(carData);
+    //       console.log("carData",carData);
           
-        }
-      });
-    }
+    //     }
+    //   });
+    // }
+
+async ngOnInit(): Promise<void> {
+  await this.loadInitialData();
+  const carData = this.apiService.getCarData(); // دریافت داده‌ها از سرویس
+  if (carData) {
+    this.populateFormData(carData);
+  }
+}
   
     // بارگذاری داده‌ها به صورت Promise
     private async loadInitialData(): Promise<void> {
