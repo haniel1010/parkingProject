@@ -107,7 +107,52 @@ export class EntryExitCarFormComponent {
     });
     }
   }
-
+  
+  checkAndFetchCarData() {
+    console.log('checkAndFetchCarData اجرا شد');
+    console.log('plaqueS1:', this.plaqueS1);
+    console.log('plaqueS2:', this.plaqueS2);
+    console.log('plaqueS3:', this.plaqueS3);
+    console.log('plaqueS4:', this.plaqueS4);
+  
+    if (this.plaqueS1 && this.plaqueS2 && this.plaqueS3 && this.plaqueS4) {
+      this.apiService.getCarByPlaque(this.plaqueS1, this.plaqueS2, this.plaqueS3, this.plaqueS4)
+        .subscribe({
+          next: (response: any) => {
+            console.log('داده‌های دریافت شده:', response);
+            if (response && response.data) {
+              this.code = response.data.code;
+              this.plaqueS1 = response.data.plaqueS1;
+              this.plaqueS2 = response.data.plaqueS2;
+              this.plaqueS3 = response.data.plaqueS3;
+              this.plaqueS4 = response.data.plaqueS4;
+              this.status = response.data.status;
+              this.information = response.data.info ? response.data.info.split(';').join('\n') : '';
+              this.isReadOnly = true;
+            }
+          },
+          error: (error) => {
+            console.error('خطا در دریافت اطلاعات خودرو:', error);
+            this.showErrorModal();
+          }
+        });
+    } else {
+      console.log('مقادیر پلاک ناقص است.');
+    }
+  }
+  
+  showErrorModal() {
+    const modal = document.getElementById('error-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.querySelectorAll('[data-modal-hide="error-modal"]').forEach(element => {
+        element.addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+      });
+    }
+  }
+  
   onInputChange(event:Event):void{
     const input=event.target as HTMLInputElement;
 

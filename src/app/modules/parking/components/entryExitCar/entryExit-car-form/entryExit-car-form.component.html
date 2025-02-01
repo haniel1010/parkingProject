@@ -76,7 +76,9 @@
           (input)="onInputChange($event)"
           (blur)="validateInput1()"
           [readonly]="isReadOnly"
-          (ngModelChange)="onModelChange3()" name="plaqueS4" />
+          (ngModelChange)="checkAndFetchCarData()" 
+          (blur)="checkAndFetchCarData()"
+          name="plaqueS4" />
       </div>
       </div>
      
