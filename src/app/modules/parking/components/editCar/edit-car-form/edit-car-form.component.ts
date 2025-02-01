@@ -1,212 +1,201 @@
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from 'src/app/api.service';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { Alphabet } from 'src/app/shared/enum/Alghabet.enum';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { PersonType } from 'src/app/shared/enum/PersonType.enum';
+import { CustomDropdownComponent } from "../../../../../shared/components/custom-dropdown/custom-dropdown.component";
+import { forkJoin } from 'rxjs';
 
-  import { Component, OnInit } from '@angular/core';
-  import { ApiService } from 'src/app/api.service';
-  import { CommonModule } from '@angular/common';
-  import { ActivatedRoute } from '@angular/router';
-  import { Alphabet } from 'src/app/shared/enum/Alghabet.enum';
-  import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-  import { PersonType } from 'src/app/shared/enum/PersonType.enum';
-  import { CarType } from '../../../models/CarType ';
-  import { CustomDropdownComponent } from "../../../../../shared/components/custom-dropdown/custom-dropdown.component";
-  import { forkJoin } from 'rxjs';
-  
-  interface ApiResponse<T> {
-    data: T;
+// تعریف اینترفیس‌های داده‌ها
+interface ApiResponse<T> {
+  data: T;
+}
+interface LocalCarType {
+  id: number;
+  title: string;
+}
+interface Color {
+  id: number;
+  title: string;
+}
+interface Contractor {
+  id: number;
+  title: string;
+}
+interface Room {
+  roomTypeId: number;
+  code: number;
+}
+
+@Component({
+  selector: 'app-edit-car-form',
+  imports: [CommonModule, ReactiveFormsModule, CustomDropdownComponent],
+  templateUrl: './edit-car-form.component.html',
+  styleUrls: ['./edit-car-form.component.scss']
+})
+export class EditCarFormComponent implements OnInit {
+  // داده‌های فرم
+  carTypes: { value: number; text: string }[] = [];
+  colors: { value: number; text: string }[] = [];
+  contracts: { value: number; text: string }[] = [];
+  rooms: { value: number; text: number }[] = [];
+
+  // متغیرهای انتخاب شده
+  selectedCarTypeText: string = '';
+  selectedColorsText: string = '';
+  selectedContactsText: string = '';
+  selectedContractType: string | null = 'Guest';
+  selectedContractor: number | null = null;
+  selectedRoomNumber: number | null = null;
+
+  editCarForm: FormGroup;
+  alphabetOptions = Object.values(Alphabet);
+  personTypeOptions = Object.entries(PersonType).map(([key, value]) => ({ key, value }));
+
+  constructor(
+    private apiService: ApiService,
+    private fb: FormBuilder,
+    private route: ActivatedRoute
+  ) {
+    this.editCarForm = this.fb.group({
+      codeInput: [''],
+      colorTitle: [''],
+      typeTitle: [''],
+      ownerName: [''],
+      contractTypeInput: [''],
+      contractorName: [''],
+      roomCode: [''],
+      description: [''],
+      plaqueS1: [''],
+      plaqueS2: [''],
+      plaqueS3: [''],
+      plaqueS4: ['']
+    });
   }
-  
-  interface LocalCarType {
-    id: number;
-    title: string;
+
+  // اجرای متدهای مورد نیاز هنگام لود شدن کامپوننت
+  async ngOnInit(): Promise<void> {
+    await this.loadInitialData();
+    const carData = this.apiService.getCarData();
+    if (carData) {
+      this.populateFormData(carData);
+    }
   }
-  
-  interface Color {
-    id: number;
-    title: string;
+
+  // دریافت داده‌های اولیه
+  private async loadInitialData(): Promise<void> {
+    try {
+      const { carTypes, colors, contractors, rooms } = await forkJoin({
+        carTypes: this.apiService.getCarTypes(),
+        colors: this.apiService.getColors(),
+        contractors: this.apiService.getContractors(),
+        rooms: this.apiService.getRooms()
+      }).toPromise() as any;
+
+      console.log('Loaded data:', { carTypes, colors, contractors, rooms });
+
+      // تبدیل داده‌ها به فرمت مناسب فرم
+      this.carTypes = (carTypes as ApiResponse<LocalCarType[]>).data.map((item: LocalCarType) => ({
+        value: item.id,
+        text: item.title
+      }));
+
+      this.colors = (colors as ApiResponse<Color[]>).data.map((item: Color) => ({
+        value: item.id,
+        text: item.title
+      }));
+
+      this.contracts = (contractors as ApiResponse<Contractor[]>).data.map((item: Contractor) => ({
+        value: item.id,
+        text: item.title
+      }));
+
+      this.rooms = (rooms as ApiResponse<Room[]>).data.map((item: Room) => ({
+        value: item.roomTypeId,
+        text: item.code
+      }));
+
+      console.log("Rooms data after processing:", this.rooms);
+    } catch (err) {
+      console.error('Error loading data:', err);
+    }
   }
-  
-  interface Person {
-    id: number;
-    name: string;
-    lastName: string;
+
+  // مقداردهی فرم با داده‌های دریافت‌شده
+  private populateFormData(carData: any): void {
+    console.log("Rooms list:", this.rooms);
+
+    const colorTitle = this.colors.find(color => color.text === carData.data.colorTitle);
+    const typeTitle = this.carTypes.find(carType => carType.text === carData.data.typeTitle);
+    const contractTypeId = this.contracts.find(contract => contract.text === carData.data.contractTypeId);
+    const contractTitleRoom = this.rooms.find(room => room.text === Number(carData.data.contractTitle));
+
+    console.log("Room matched:", contractTitleRoom);
+
+    this.editCarForm.patchValue({
+      codeInput: carData.data.code,
+      colorTitle: colorTitle?.value || '',
+      typeTitle: typeTitle?.value || '',
+      contractorName: this.selectedContractType,
+      roomCode: contractTitleRoom?.value || '',
+      ownerName: carData.data.ownerName,
+      description: carData.data.description,
+      plaqueS1: carData.data.plaqueS1,
+      plaqueS2: carData.data.plaqueS2,
+      plaqueS3: carData.data.plaqueS3,
+      plaqueS4: carData.data.plaqueS4
+    });
+
+    this.selectedColorsText = colorTitle?.text || '';
+    this.selectedCarTypeText = typeTitle?.text || '';
+    this.selectedContactsText = contractTypeId?.text || '';
+    this.selectedRoomNumber = contractTitleRoom?.value || null;
+
+    console.log("roomCode after form patch:", this.editCarForm.get('roomCode')?.value);
+
+    if (this.selectedContractType === 'Contract') {
+      this.selectedContractor = contractTypeId?.value || null;
+    } else if (this.selectedContractType === 'Guest') {
+      this.selectedRoomNumber = contractTitleRoom?.value || null;
+    }
   }
-  
-  interface Contractor {
-    id: number;
-    title: string;
+
+  // تغییر اتاق انتخاب شده
+  onRoomChange(selectedRoom: any): void {
+    console.log("Selected Room:", selectedRoom);
+    this.selectedRoomNumber = selectedRoom.value;
+    this.editCarForm.patchValue({
+      roomCode: selectedRoom.value
+    });
+    console.log("roomCode after room change:", this.editCarForm.get('roomCode')?.value);
   }
-  
-  interface Room {
-    roomTypeId: number;
-    code: number;
+
+  // تغییر طرف قرارداد
+  onContactChange(contract: any): void {
+    this.selectedContactsText = contract.text;
+    this.selectedContractor = contract.value;
   }
-  
-  @Component({
-    selector: 'app-edit-car-form',
-    imports: [CommonModule, ReactiveFormsModule, CustomDropdownComponent],
-    templateUrl: './edit-car-form.component.html',
-    styleUrls: ['./edit-car-form.component.scss']
-  })
-  export class EditCarFormComponent implements OnInit {
-    carTypes: { value: number; text: string }[] = [];
-    colors: { value: number; text: string }[] = [];
-    persones: { value: number; text: string }[] = [];
-    rooms: { value: number; text: number }[] = [];
-    contracts: { value: number; text: string }[] = [];
-  
-    selectedCarTypeText: string = '';
-    selectedColorsText: string = '';
-    selectedContactsText: string = '';
-    selectedContractType: string | null = 'Guest';
-    selectedContractor: number | null = null;
-    selectedRoomNumber: number | null = null;
-  
-    editCarForm: FormGroup;
-    alphabetOptions = Object.values(Alphabet);
-    personTypeOptions = Object.entries(PersonType).map(([key, value]) => ({ key, value }));
-  
-    constructor(
-      private apiService: ApiService,
-      private fb: FormBuilder,
-      private route: ActivatedRoute
-    ) {
-      this.editCarForm = this.fb.group({
-        codeInput: [''],
-        colorTitle: [''],
-        typeTitle: [''],
-        ownerName: [''],
-        contractTypeInput: [''],
-        contractorName: [''],
-        roomCode: [''],
-        description: [''],
-        plaqueS1: [''],
-        plaqueS2: [''],
-        plaqueS3: [''],
-        plaqueS4: ['']
+
+  // تغییر نوع قرارداد
+  onContractTypeChange(event: Event): void {
+    const target = event.target as HTMLSelectElement;
+    this.selectedContractType = target.value;
+  }
+
+  // ارسال فرم
+  onSubmit(): void {
+    if (this.editCarForm.valid) {
+      const carId = '7';
+      this.apiService.updateCar(carId, this.editCarForm.value).subscribe({
+        next: (response) => {
+          console.log('Car updated successfully:', response);
+        },
+        error: (error) => {
+          console.error('Error updating car:', error);
+        }
       });
     }
-  
-    // تبدیل ngOnInit به async و بارگذاری داده‌ها به صورت Promise
-    // async ngOnInit(): Promise<void> {
-    //   await this.loadInitialData();
-    //   this.route.queryParams.subscribe(params => {
-    //     if (params['carData']) {
-    //       const carData = JSON.parse(params['carData']);
-    //       this.populateFormData(carData);
-    //       console.log("carData",carData);
-          
-    //     }
-    //   });
-    // }
-
-async ngOnInit(): Promise<void> {
-  await this.loadInitialData();
-  const carData = this.apiService.getCarData(); // دریافت داده‌ها از سرویس
-  if (carData) {
-    this.populateFormData(carData);
   }
 }
-  
-    // بارگذاری داده‌ها به صورت Promise
-    private async loadInitialData(): Promise<void> {
-      try {
-        const { carTypes, colors, people, contractors, rooms } = await forkJoin({
-          carTypes: this.apiService.getCarTypes(),
-          colors: this.apiService.getColors(),
-          // people: this.apiService.getPeople(),
-          contractors: this.apiService.getContractors(),
-          rooms: this.apiService.getRooms()
-        }).toPromise() as any;
-  
-        console.log('Loaded data:', { carTypes, colors, people, contractors, rooms });
-  
-        // تبدیل داده‌ها به فرمت قابل استفاده در فرم
-        this.carTypes = (carTypes as ApiResponse<LocalCarType[]>).data.map((item: LocalCarType) => ({
-          value: item.id,
-          text: item.title
-        }));
-  
-        this.colors = (colors as ApiResponse<Color[]>).data.map((item: Color) => ({
-          value: item.id,
-          text: item.title
-        }));
-  
-        // this.persones = (people as ApiResponse<Person[]>).data.map((item: Person) => ({
-        //   value: item.id,
-        //   text: `${item.name} ${item.lastName}`
-        // }));
-  
-        this.contracts = (contractors as ApiResponse<Contractor[]>).data.map((item: Contractor) => ({
-          value: item.id,
-          text: item.title
-        }));
-  
-        this.rooms = (rooms as ApiResponse<Room[]>).data.map((item: Room) => ({
-          value: item.roomTypeId,
-          text: item.code
-        }));
-  
-        console.log("this.colors after loading:", this.colors);
-      } catch (err) {
-        console.error('Error loading data:', err);
-      }
-    }
-  
-    // پر کردن فرم با داده‌های ماشین
-    private populateFormData(carData: any): void {
-      console.log("this.roomst", this.rooms);
-  
-      const colorMatch = this.colors.find(color => color.text === carData.data.colorTitle);
-      const carTypeMatch = this.carTypes.find(carType => carType.text === carData.data.contractTypeId);
-      const contractMatch = this.contracts.find(contract => contract.text === carData.data.contractorName);
-      const roomMatch = this.rooms.find(room => room.text === carData.data.contractTitle);
-  
-      this.editCarForm.patchValue({
-        codeInput: carData.data.code,
-        colorTitle: colorMatch?.value || '',
-        typeTitle: carTypeMatch?.value || '',
-        contractorName: contractMatch?.value || '',
-        roomCode: roomMatch?.value || '',
-        ownerName: carData.data.ownerName,
-        description: carData.data.description,
-        plaqueS1: carData.data.plaqueS1,
-        plaqueS2: carData.data.plaqueS2,
-        plaqueS3: carData.data.plaqueS3,
-        plaqueS4: carData.data.plaqueS4
-      });
-  
-      this.selectedColorsText = colorMatch?.text || '';
-      this.selectedCarTypeText = carTypeMatch?.text || '';
-      this.selectedContactsText = contractMatch?.text || '';
-    }
-  
-    // ارسال فرم
-    onSubmit(): void {
-      if (this.editCarForm.valid) {
-        const carId = '7'; // یا مقدار ID را به صورت پویا بگیرید
-        this.apiService.updateCar(carId, this.editCarForm.value).subscribe({
-          next: (response) => {
-            console.log('Car updated successfully:', response);
-          },
-          error: (error) => {
-            console.error('Error updating car:', error);
-          }
-        });
-      }
-    }
-  
-    onRoomChange(selectedRoom: any): void {
-      this.selectedColorsText = selectedRoom.text;
-      this.selectedRoomNumber = selectedRoom.value;
-    }
-  
-    onContactChange(contract: any): void {
-      this.selectedContactsText = contract.text;
-      this.selectedContractor = contract.value;
-    }
-  
-    onContractTypeChange(event: Event): void {
-      const target = event.target as HTMLSelectElement;
-      this.selectedContractType = target.value;
-    }
-  }
-  
