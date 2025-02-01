@@ -26,12 +26,13 @@ export class EntryExitCarFormComponent {
   inputValue: string='';
   
   persianAlphabetArray: string[] = ['الف', 'ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'ژ', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ه', 'ی']; // این مقادیر به عنوان نمونه هستند.
-
+  isReadOnly: boolean = false;  // متغیر کنترلی برای readonly بودن توضیحات
   constructor(private route: ActivatedRoute,private apiService: ApiService,private router: Router) {}
   ngOnInit() {
    
 
       this.route.queryParams.subscribe(params => {
+        if (params['carData']) {
         const carData = JSON.parse(params['carData']);
         this.code = carData.data.code;
         this.plaqueS1 = carData.data.plaqueS1;
@@ -47,7 +48,10 @@ export class EntryExitCarFormComponent {
    
     this.information = infoLines.join('\n');
 
-    
+    this.isReadOnly = true;
+      } else {
+        this.isReadOnly = false;
+      }
     });
   }
   submitForm() {

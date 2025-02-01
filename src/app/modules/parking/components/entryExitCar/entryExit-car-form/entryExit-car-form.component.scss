@@ -1,0 +1,8 @@
+input[readonly], textarea[readonly], select[disabled] {
+    background-color: #f0f0f0;  
+    cursor: not-allowed;  
+  }
+  
+  input[readonly]:focus, textarea[readonly]:focus ,select[disabled]:focus{
+    border-color: #ccc; 
+  }

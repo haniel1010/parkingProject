@@ -16,6 +16,7 @@
           placeholder="کد" 
           [(ngModel)]="code"
           name="codeInput"
+          [readonly]="isReadOnly"
           />
       </div>
     </div>
@@ -37,6 +38,7 @@
           [(ngModel)]="plaqueS1"
           (input)="onInputChange($event)"
           (blur)="validateInput1()"
+          [readonly]="isReadOnly"
           (ngModelChange)="onModelChange1()" name="plaqueS1"  />
 
 
@@ -45,7 +47,9 @@
           style="margin-right: 0px !important"
           id="grid-dropdown"
           name="grid-dropdown"
-          [(ngModel)]="plaqueS2" >
+          [(ngModel)]="plaqueS2" 
+          [disabled]="isReadOnly" 
+          [ngClass]="{'bg-gray-300': isReadOnly}">
           <option value="" disabled selected> </option>
         
           <option *ngFor="let letter of alphabetOptions" [value]="letter">{{ letter }}</option>
@@ -60,6 +64,7 @@
           [(ngModel)]="plaqueS3"
           (input)="onInputChange2($event)"
           (blur)="validateInput2()"
+          [readonly]="isReadOnly"
           (ngModelChange)="onModelChange2()"  name="plaqueS3"/>
 
         <input
@@ -70,6 +75,7 @@
           [(ngModel)]="plaqueS4" 
           (input)="onInputChange($event)"
           (blur)="validateInput1()"
+          [readonly]="isReadOnly"
           (ngModelChange)="onModelChange3()" name="plaqueS4" />
       </div>
       </div>
@@ -88,6 +94,7 @@
         class="md:w-4/5 rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
         placeholder="اطلاعات"
         [(ngModel)]="information"
+        [readonly]="isReadOnly"
         name="information"
         >
       </textarea>
@@ -101,6 +108,7 @@
         id="message"
         rows="3"
         [(ngModel)]="description"
+        
         class="md:w-4/5 rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
         placeholder="توضیحات"></textarea>
     </div>
