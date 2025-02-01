@@ -198,16 +198,16 @@ export class RegistrationCarFormComponent implements OnInit {
     this.inputValue = value;
   }
 
-  validateInput1():void{
-    if (this.inputValue.length < 2){
-      alert('لطفا دو عدد وارد کنید')
-    }
-  }
-  validateInput2():void{
-    if (this.inputValue.length < 3){
-      alert('لطفا سه عدد وارد کنید')
-    }
-  }
+  // validateInput1():void{
+  //   if (this.inputValue.length < 2){
+  //     alert('لطفا دو عدد وارد کنید')
+  //   }
+  // }
+  // validateInput2():void{
+  //   if (this.inputValue.length < 3){
+  //     alert('لطفا سه عدد وارد کنید')
+  //   }
+  // }
 
   onModelChange1(){
     this.data.plaqueS1=this.data.inputValue
