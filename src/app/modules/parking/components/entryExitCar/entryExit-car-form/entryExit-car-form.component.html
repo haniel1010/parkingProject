@@ -32,7 +32,7 @@
         <input
           class="bg-grey-lighter border-red mb-3 block w-px w-1/6 appearance-none rounded border py-2 px-0 text-center text-sm dark:text-blue-600 flex-1"
           id="grid-first-name"
-          type="number"
+          type="text"
           maxlength="3"
           placeholder=""
           [(ngModel)]="plaqueS1"
@@ -59,7 +59,7 @@
         <input
           class="bg-grey-lighter border-red mb-3 block w-1/6 text-center appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 flex-1"
           id="grid-first-name"
-          type="number"
+          type="text"
           placeholder="" 
           [(ngModel)]="plaqueS3"
           (input)="onInputChange2($event)"
@@ -70,7 +70,7 @@
         <input
           class="bg-grey-lighter text-center border-red mb-3 block w-1/6 appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 flex-1"
           id="grid-first-name"
-          type="number"
+          type="text"
           placeholder=""
           [(ngModel)]="plaqueS4" 
           (input)="onInputChange($event)"
@@ -79,6 +79,7 @@
           (ngModelChange)="checkAndFetchCarData()" 
           (blur)="checkAndFetchCarData()"
           name="plaqueS4" />
+          (ngModelChange)="onModelChange3()" name="plaqueS4" />
       </div>
       </div>
      
@@ -101,7 +102,7 @@
         >
       </textarea>
     </div>
-    <div class="flex flex-col items-start md:flex-1 ">
+    <div class="flex flex-col items-start md:flex-1">
       <label for="message" class="my-1 mb-2 block text-sm font-medium text-gray-900 dark:text-white md:my-0 "
         >توضیحات</label
       >
