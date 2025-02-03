@@ -44,10 +44,10 @@ export class ApiService {
     return this.http.get(url);
   }
   
-  getCarAllReport(){
-    const url = `${this.baseUrl}/Parking`;
-    return this.http.get(url);
-  }
+  // getCarAllReport(){
+  //   const url = `${this.baseUrl}/Parking`;
+  //   return this.http.get(url);
+  // }
   getCarHistoryById(carId: string){
     const url = `${this.baseUrl}/Parking/${carId}`;
     return this.http.get(url);
@@ -70,6 +70,16 @@ getHistoryList(carId: Number) {
   const url = `${this.baseUrl}/Parking/GetHistoryList?CarId=${carId}`;
   return this.http.get(url);
 }
+
+getCarByHistory(fromDate: string, toDate: string, Filter:string, Allow: boolean, DissAllow: boolean, InParking: boolean, OutParking: boolean){
+  const url = `${this.baseUrl}/Car/GetReport?FromDate=${fromDate}&ToDate=${toDate}&Filter=${Filter}&Allow=${Allow}&DissAllow=${DissAllow}&InParking=${InParking}&OutParking=${OutParking}`;
+  return this.http.get(url);
+}
+
+
+
+
+
 }
 
 

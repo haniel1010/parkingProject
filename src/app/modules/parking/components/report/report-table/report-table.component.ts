@@ -38,11 +38,11 @@ export class reportTableComponent   implements OnInit {
   //get request from web api
 
   ngOnInit(): void {
-  
-    this.apiService.getCarAllReport().subscribe((response: any) => {
+    console.log("This should always work!");
+    this.apiService.getCarByHistory( "2025-01-03", "2025-02-03", "همه", true, true, true, true).subscribe((response: any) => {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
+      
     
-
     this.data = response.data ;
   setTimeout(()=>{   
      $('#carlist').DataTable( {
@@ -51,7 +51,7 @@ export class reportTableComponent   implements OnInit {
       processing: true,
       lengthMenu : [5, 10, 25],
   } );
-  console.log("data=>",this.data);
+    console.log("data=>",this.data);
 const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
 .appendTo('#carlist_wrapper .dataTables_length');
 
@@ -109,5 +109,20 @@ displayHistoryCar(carId: string): void {
         // Handle error and display a user-friendly message
       }
     );
+
+
 }
+// this.apiService.getCarByHistory('1403-10-14', '1403-11-14', '', true, true, true, true)
+// .subscribe(
+//     (response:any) => {
+//       console.log(response);
+//       },
+//     (error) => {
+//      console.error(error);
+//     }
+//   );
+
+
 }
+
+
