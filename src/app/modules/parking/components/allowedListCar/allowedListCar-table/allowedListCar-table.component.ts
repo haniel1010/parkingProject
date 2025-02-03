@@ -113,7 +113,9 @@ convertToPersianDate(dateTime: string): string {
 editCar(carId: string): void {
   this.apiService.getCarById(carId).subscribe(
       (response: any) => {
-        this.router.navigate(['/parking/editCar'], { queryParams: { carData: JSON.stringify(response) } });
+        // this.router.navigate(['/parking/editCar'], { queryParams: { carData: JSON.stringify(response) } });
+        this.apiService.setCarData(response); // ذخیره داده‌ها در سرویس
+        this.router.navigate(['/parking/editCar']); // ریدایرکت به صفحه ویرایش
       },
       (error) => {
         console.error('Error fetching car data:', error);

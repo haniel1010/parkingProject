@@ -8,6 +8,8 @@ import { environment } from '../environments/environment'
 })
 export class ApiService {
   private baseUrl: string = environment.apiBaseUrl;
+  private carData: any; // متغیر برای ذخیره داده‌ها
+
 
   constructor(private http: HttpClient) { }
 
@@ -70,6 +72,7 @@ getHistoryList(carId: Number) {
   const url = `${this.baseUrl}/Parking/GetHistoryList?CarId=${carId}`;
   return this.http.get(url);
 }
+<<<<<<< HEAD
 
 getCarByHistory(fromDate: string, toDate: string, Filter:string, Allow: boolean, DissAllow: boolean, InParking: boolean, OutParking: boolean){
   const url = `${this.baseUrl}/Car/GetReport?FromDate=${fromDate}&ToDate=${toDate}&Filter=${Filter}&Allow=${Allow}&DissAllow=${DissAllow}&InParking=${InParking}&OutParking=${OutParking}`;
@@ -80,6 +83,17 @@ getCarByHistory(fromDate: string, toDate: string, Filter:string, Allow: boolean,
 
 
 
+=======
+ // متد برای ذخیره کردن داده‌ها
+ setCarData(data: any): void {
+  this.carData = data;
+}
+
+// متد برای گرفتن داده‌ها
+getCarData(): any {
+  return this.carData;
+}
+>>>>>>> 21c73e581af9854768d2b2f7ae9fad20b17449a2
 }
 
 

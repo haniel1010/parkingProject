@@ -26,12 +26,13 @@ export class EntryExitCarFormComponent {
   inputValue: string='';
   
   persianAlphabetArray: string[] = ['الف', 'ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'ژ', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ه', 'ی']; // این مقادیر به عنوان نمونه هستند.
-
+  isReadOnly: boolean = false;  // متغیر کنترلی برای readonly بودن توضیحات
   constructor(private route: ActivatedRoute,private apiService: ApiService,private router: Router) {}
   ngOnInit() {
    
 
       this.route.queryParams.subscribe(params => {
+        if (params['carData']) {
         const carData = JSON.parse(params['carData']);
         this.code = carData.data.code;
         this.plaqueS1 = carData.data.plaqueS1;
@@ -47,7 +48,10 @@ export class EntryExitCarFormComponent {
    
     this.information = infoLines.join('\n');
 
-    
+    this.isReadOnly = true;
+      } else {
+        this.isReadOnly = false;
+      }
     });
   }
   submitForm() {
@@ -103,7 +107,52 @@ export class EntryExitCarFormComponent {
     });
     }
   }
-
+  
+  checkAndFetchCarData() {
+    console.log('checkAndFetchCarData اجرا شد');
+    console.log('plaqueS1:', this.plaqueS1);
+    console.log('plaqueS2:', this.plaqueS2);
+    console.log('plaqueS3:', this.plaqueS3);
+    console.log('plaqueS4:', this.plaqueS4);
+  
+    if (this.plaqueS1 && this.plaqueS2 && this.plaqueS3 && this.plaqueS4) {
+      this.apiService.getCarByPlaque(this.plaqueS1, this.plaqueS2, this.plaqueS3, this.plaqueS4)
+        .subscribe({
+          next: (response: any) => {
+            console.log('داده‌های دریافت شده:', response);
+            if (response && response.data) {
+              this.code = response.data.code;
+              this.plaqueS1 = response.data.plaqueS1;
+              this.plaqueS2 = response.data.plaqueS2;
+              this.plaqueS3 = response.data.plaqueS3;
+              this.plaqueS4 = response.data.plaqueS4;
+              this.status = response.data.status;
+              this.information = response.data.info ? response.data.info.split(';').join('\n') : '';
+              this.isReadOnly = true;
+            }
+          },
+          error: (error) => {
+            console.error('خطا در دریافت اطلاعات خودرو:', error);
+            this.showErrorModal();
+          }
+        });
+    } else {
+      console.log('مقادیر پلاک ناقص است.');
+    }
+  }
+  
+  showErrorModal() {
+    const modal = document.getElementById('error-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.querySelectorAll('[data-modal-hide="error-modal"]').forEach(element => {
+        element.addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+      });
+    }
+  }
+  
   onInputChange(event:Event):void{
     const input=event.target as HTMLInputElement;
 
