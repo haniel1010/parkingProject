@@ -41,6 +41,7 @@ export class EditCarFormComponent implements OnInit {
   colors: { value: number; text: string }[] = [];
   contracts: { value: number; text: string }[] = [];
   rooms: { value: number; text: number }[] = [];
+  
 
   // متغیرهای انتخاب شده
   selectedCarTypeText: string = '';
@@ -49,7 +50,7 @@ export class EditCarFormComponent implements OnInit {
   selectedContractType: string | null = 'Guest';
   selectedContractor: number | null = null;
   selectedRoomNumber: number | null = null;
-
+  inputValue: string='';
   editCarForm: FormGroup;
   alphabetOptions = Object.values(Alphabet);
   personTypeOptions = Object.entries(PersonType).map(([key, value]) => ({ key, value }));
@@ -198,4 +199,27 @@ export class EditCarFormComponent implements OnInit {
       });
     }
   }
+  onInputChange(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 2){
+      value = value.slice(0,2)
+    }
+    input.value = value;
+    this.inputValue = value;
+  }
+
+  onInputChange2(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 3){
+      value = value.slice(0,3)
+    }
+    input.value = value;
+    this.inputValue = value;
+  }
+
+
 }

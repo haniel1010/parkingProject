@@ -37,9 +37,10 @@
           placeholder=""
           [(ngModel)]="plaqueS1"
           (input)="onInputChange($event)"
-          (blur)="validateInput1()"
           [readonly]="isReadOnly"
-          (ngModelChange)="onModelChange1()" name="plaqueS1"  />
+          (ngModelChange)="onModelChange1()" 
+          name="plaqueS1" 
+          />
 
 
         <select
@@ -63,7 +64,6 @@
           placeholder="" 
           [(ngModel)]="plaqueS3"
           (input)="onInputChange2($event)"
-          (blur)="validateInput2()"
           [readonly]="isReadOnly"
           (ngModelChange)="onModelChange2()"  name="plaqueS3"/>
 
@@ -74,12 +74,10 @@
           placeholder=""
           [(ngModel)]="plaqueS4" 
           (input)="onInputChange($event)"
-          (blur)="validateInput1()"
           [readonly]="isReadOnly"
           (ngModelChange)="checkAndFetchCarData()" 
           (blur)="checkAndFetchCarData()"
           name="plaqueS4" />
-          (ngModelChange)="onModelChange3()" name="plaqueS4" />
       </div>
       </div>
      
