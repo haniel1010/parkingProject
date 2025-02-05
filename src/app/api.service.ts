@@ -73,8 +73,8 @@ getHistoryList(carId: Number) {
   return this.http.get(url);
 }
 
-getCarByHistory(fromDate: string, toDate: string, Filter:string, Allow: boolean, DissAllow: boolean, InParking: boolean, OutParking: boolean){
-  const url = `${this.baseUrl}/Car/GetReport?FromDate=${fromDate}&ToDate=${toDate}&Filter=${Filter}&Allow=${Allow}&DissAllow=${DissAllow}&InParking=${InParking}&OutParking=${OutParking}`;
+getCarByHistory(fromDate: string, toDate: string, Allow: boolean, DissAllow: boolean, InParking: boolean, OutParking: boolean, pageNumber: number, pageSize: number){
+  const url = `${this.baseUrl}/Car/GetReport?FromDate=${fromDate}&ToDate=${toDate}&Allow=${Allow}&DissAllow=${DissAllow}&InParking=${InParking}&OutParking=${OutParking}&pageNumber=${pageNumber}&pageSize=${pageSize}`;
   return this.http.get(url);
 }
 

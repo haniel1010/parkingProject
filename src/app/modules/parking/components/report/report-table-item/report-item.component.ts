@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { AuthorizedCar } from '../../../models/AuthorizedCar';
+import {  } from '../../../models/';
 import { CurrencyPipe } from '@angular/common';
 import { AngularSvgIconModule } from 'angular-svg-icon';
 
@@ -9,7 +9,7 @@ import { AngularSvgIconModule } from 'angular-svg-icon';
     imports: [AngularSvgIconModule, CurrencyPipe]
 })
 export class ReportTableItemComponent implements OnInit {
-  @Input() auction = <AuthorizedCar>{};
+  @Input() auction = <>{};
 
   constructor() {}
 
