@@ -18,7 +18,10 @@
         </ng-persian-datepicker>
       </div>
     </div>
+       
 
+ 
+    
     <div class="flex items-center px-3 md:w-1/3 lg:ml-10">
       <label
         class="text-grey-darker text-xs font-bold uppercase tracking-wide dark:text-primary-700"
@@ -36,7 +39,7 @@
     </div>
   </div>
 
-  <table class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400 mt-10 mb-10" id="carlist">
+  <!-- <table class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400 mt-10 mb-10" id="carlist">
  
     <thead class="bg-white text-xs text-gray-700 rtl:text-right dark:bg-gray-700 dark:text-gray-400">
       <tr>
@@ -101,6 +104,130 @@
       </tr>
   
     </tbody>
+  </table> -->
+  <mat-form-field >
+      <mat-label class="font-size: 14px
+  width: 100%">Filter</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+  </mat-form-field>
+
+  <div class="mat-elevation-z8">
+  <table
+    mat-table
+    [dataSource]="dataSource"
+    class="w-full mat-table text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400"
+  >
+    <ng-container matColumnDef="index">
+      <th mat-header-cell *matHeaderCellDef>ردیف</th>
+      <td mat-cell *matCellDef="let car; let i = index">{{ i + 1 }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="code">
+      <th mat-header-cell *matHeaderCellDef>کد</th>
+      <td mat-cell *matCellDef="let car">{{ car.carId}}</td>
+    </ng-container>
+
+ 
+    <ng-container matColumnDef="Plaque">
+      <th mat-header-cell *matHeaderCellDef>پلاک</th>
+      <td mat-cell *matCellDef="let car">
+        <div class="plate">
+          <div class="plate-part">
+            <div class="plate-header">ایران</div>
+            <div class="plate-section">{{ car.plaqueS1 }}</div>
+          </div>
+          <div class="plate-divider"></div>
+          
+          <div class="plate-section">{{ car.plaqueS4 }}</div>
+
+          <div class="plate-section">{{ car.plaqueS2 }}</div>
+          
+          <div class="plate-section">{{ car.plaqueS3 }}</div>
+
+        </div>
+      </td>
+    </ng-container>
+    
+    
+    
+
+    <ng-container matColumnDef="ownerName">
+      <th mat-header-cell *matHeaderCellDef>صاحب</th>
+      <td mat-cell *matCellDef="let car">{{ car.ownerName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="fromDate">
+      <th mat-header-cell *matHeaderCellDef>از تاریخ</th>
+      <td mat-cell *matCellDef="let car">{{ convertToPersianDate(car.fromDate) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="toDate">
+      <th mat-header-cell *matHeaderCellDef>تا تاریخ</th>
+      <td mat-cell *matCellDef="let car">{{ convertToPersianDate(car.toDate) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="parkingUseTime">
+      <th mat-header-cell *matHeaderCellDef>مدت توقف</th>
+      <td mat-cell *matCellDef="let car">{{ car.parkingUseTime}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="cost">
+      <th mat-header-cell *matHeaderCellDef>مبلغ</th>
+      <td mat-cell *matCellDef="let car">{{ car.cost | number }}</td>
+    </ng-container>
+
+
+    
+    <ng-container matColumnDef="typeTitle">
+      <th mat-header-cell *matHeaderCellDef>نوع خودرو</th>
+      <td mat-cell *matCellDef="let car">{{ car.typeTitle}}</td>
+    </ng-container>
+
+
+    
+    <ng-container matColumnDef="colorTitle">
+      <th mat-header-cell *matHeaderCellDef>رنگ خودرو</th>
+      <td mat-cell *matCellDef="let car">{{ car.colorTitle}}</td>
+    </ng-container>
+
+
+    
+    <ng-container matColumnDef="contractTypeId">
+      <th mat-header-cell *matHeaderCellDef>نوع قرارداد</th>
+      <td mat-cell *matCellDef="let car">{{ car.contractTypeId}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="roomCode">
+      <th mat-header-cell *matHeaderCellDef>اتاق/ قرارداد</th>
+      <td mat-cell *matCellDef="let car">{{ car.roomCode}}</td>
+    </ng-container>
+
+
+    <ng-container matColumnDef="parkingUseCount">
+      <th mat-header-cell *matHeaderCellDef>تعداد تردد</th>
+      <td mat-cell *matCellDef="let car">{{ car.parkingUseCount}}</td>
+    </ng-container>
+
+
+    <ng-container matColumnDef="lastInputDate">
+      <th mat-header-cell *matHeaderCellDef>آخرین ورود</th>
+      <td mat-cell *matCellDef="let car">{{ car.lastInputDate}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="lastExitDate">
+      <th mat-header-cell *matHeaderCellDef>آخرین خروج</th>
+      <td mat-cell *matCellDef="let car">{{ car.lastExitDate}}</td>
+    </ng-container>
+
+
+ <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
   </table>
+
+  </div>
+
 </div>
+
+
 

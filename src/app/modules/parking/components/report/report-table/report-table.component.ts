@@ -7,20 +7,34 @@ import {} from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 import { format } from 'date-fns';
 import { NgPersianDatepickerModule } from 'ng-persian-datepicker';
+import moment from 'jalali-moment';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormControl } from '@angular/forms';
 import { ApiService } from 'src/app/api.service';
 import { AngularSvgIconModule } from 'angular-svg-icon';
 import { Router } from '@angular/router';
+import { MatTableModule } from '@angular/material/table';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
 @Component({
     selector: '[report-table]',
     imports: [CommonModule, RouterOutlet, DataTablesModule, NgPersianDatepickerModule, AngularSvgIconModule,
-        ReactiveFormsModule,],
+        ReactiveFormsModule,
+        MatTableModule,
+        MatProgressSpinnerModule,
+        MatPaginatorModule,
+        MatSortModule,
+        MatFormFieldModule,
+        MatInputModule],
     templateUrl: '././report-table.component.html'
 })
 export class reportTableComponent   implements OnInit {
   title = 'angular17';
-  data:any;
+  data:Array<any>=[];
   selectedFilter: string | null = null;
   dateFromValue = new FormControl();
   dateToValue = new FormControl();
@@ -30,6 +44,8 @@ export class reportTableComponent   implements OnInit {
     plaqueS3: '',
     plaqueS4: ''
   };
+  displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','lastInputDate','lastExitDate']
+  dataSource = new MatTableDataSource<any>();
 
   
   @ViewChild('filterSelect') filterSelect!: ElementRef;
@@ -111,6 +127,8 @@ displayHistoryCar(carId: string): void {
     );
 
 
+
+
 }
 // this.apiService.getCarByHistory('1403-10-14', '1403-11-14', '', true, true, true, true)
 // .subscribe(
@@ -121,8 +139,32 @@ displayHistoryCar(carId: string): void {
 //      console.error(error);
 //     }
 //   );
+calculateDuration(fromDate: string, toDate: string): number {
+  const from = moment(fromDate);
+  const to = moment(toDate);
+  //اختلاف روزها
+  return to.diff(from, 'days'); 
+}
 
 
+applyFilter(event: Event) {
+  const filterValue = (event.target as HTMLInputElement).value;
+  this.dataSource.filter = filterValue.trim().toLowerCase();
+}
+
+
+getPersonTypeTitle(contractType: string): string {
+  switch (contractType) {
+    case "Guest":
+      return 'مهمان';
+    case "Personel":
+      return 'پرسنل';
+    case "Contract":
+      return 'قراردادی';
+    default:
+      return '';
+  }
+}
 }
 
 
