@@ -30,7 +30,9 @@ import {MatInputModule} from '@angular/material/input';
         MatSortModule,
         MatFormFieldModule,
         MatInputModule],
-    templateUrl: '././report-table.component.html'
+    templateUrl: '././report-table.component.html',
+    styleUrls: ['./report-table.component.scss'],
+
 })
 export class reportTableComponent   implements OnInit {
   title = 'angular17';
@@ -44,7 +46,7 @@ export class reportTableComponent   implements OnInit {
     plaqueS3: '',
     plaqueS4: ''
   };
-  displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','lastInputDate','lastExitDate']
+  displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','lastInputDate','lastExitDate','actions']
   dataSource = new MatTableDataSource<any>();
 
   
@@ -58,7 +60,7 @@ export class reportTableComponent   implements OnInit {
     this.apiService.getCarByHistory( "2025-01-05", "2025-02-05", true, true, true, true,1,10).subscribe((response: any) => {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
     
-    this.data = response.data;
+    this.dataSource.data = response;
   setTimeout(()=>{   
      $('#carlist').DataTable( {
       pagingType: 'full_numbers',
@@ -66,9 +68,7 @@ export class reportTableComponent   implements OnInit {
       processing: true,
       lengthMenu : [5, 10, 25],
   } );
-    console.log("This should always work!");
-    console.log("data=>",this.data);  
-const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
+    const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
 .appendTo('#carlist_wrapper .dataTables_length');
 
 // Add custom filter dropdown

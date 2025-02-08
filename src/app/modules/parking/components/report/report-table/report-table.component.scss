@@ -1,0 +1,45 @@
+
+  
+.plate {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: #fff; /* پس‌زمینه سفید */
+    border: 2px solid #000; /* خط دور */
+    border-radius: 8px; /* گوشه‌های گرد */
+    padding: 4px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: #000; /* رنگ متن */
+    width: 160px; /* عرض پلاک */
+    height: 40px; /* ارتفاع پلاک */
+    text-align: center;
+  }
+  
+  .plate-part {
+    display: flex;
+    flex-direction: column; /* ترتیب عمودی */
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+  
+  .plate-header {
+    font-size: 0.7rem; /* اندازه متن "ایران" */
+    color: #000;
+    margin-bottom: 2px; /* فاصله بین "ایران" و عدد زیر آن */
+  }
+  
+  .plate-section {
+    flex: none;
+    padding: 2px;
+    text-align: center;
+  }
+  
+  .plate-divider {
+    width: 1px;
+    background-color: #000; /* رنگ خط جداکننده */
+    height: 100%;
+    margin: 0 4px; /* فاصله خط از بخش‌ها */
+  }
+  
