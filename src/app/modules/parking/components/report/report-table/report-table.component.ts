@@ -20,9 +20,10 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon'
 @Component({
     selector: '[report-table]',
-    imports: [CommonModule, RouterOutlet, DataTablesModule, NgPersianDatepickerModule, AngularSvgIconModule,
+    imports: [CommonModule, RouterOutlet, DataTablesModule, NgPersianDatepickerModule, AngularSvgIconModule,MatIconModule,
         ReactiveFormsModule,
         MatTableModule,
         MatProgressSpinnerModule,

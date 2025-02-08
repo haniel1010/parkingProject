@@ -9,7 +9,7 @@
         for="grid-first-name">
         از تاریخ
       </label>
-      <div class="relative mr-3">
+      <div class="relative mr-4">
         <ng-persian-datepicker>
           <input
             type="text"
@@ -20,13 +20,13 @@
       </div>
        
        
-    <div class="flex mb-1 items-center px-3">
+    <div class="flex mb-1  items-center px-3">
       <label
-        class="text-grey-darker text-xs font-bold uppercase tracking-wide dark:text-primary-700"
+        class="text-grey-darker  text-xs font-bold uppercase tracking-wide dark:text-primary-700"
         for="grid-first-name">
         تا تاریخ
       </label>
-      <div class="relative mr-2">
+      <div class="relative mr-3">
         <ng-persian-datepicker>
           <input
             type="text"
@@ -39,13 +39,15 @@
    
      </div>
 
-    <div class="flex mr-3 items-center">
+
+    <div class="flex gap-x-2  mb-3 mt-3 items-center w-full ">
+    <div class="flex mr-2  items-center">
     <label class="  it-center text-grey-darker text-sm  uppercase tracking-wide dark:text-primary-700 ">
       وضعیت
     </label>
       <select
-      class="mr-3 bg-grey-lighter border-red mb-3 block h-10 mt-2 appearance-none rounded border py-2 px-0 xs:p-0  text-center text-sm w-1/3
-     dark:text-blue-600" id="grid-dropdown" name="grid-dropdown"
+      class="mr-3 w-32 bg-grey-lighter border-red mb-3 block h-8 mt-2 appearance-none rounded border py-2 px-0 xs:p-0  text-center text-sm 
+     dark:text-blue-600 bg-gray-50 border-gray-400" id="grid-dropdown" name="grid-dropdown"
       id="grid-dropdown"
       name="grid-dropdown" >
       <option class="" value="" selected>همه </option>
@@ -53,17 +55,17 @@
       <option class="" value="" >خارج پارکینگ </option>
     </select>
     </div>
-    
+  
 
 
-    <div class=" mr-4 w-44 ">
-   
-      <label class="font-size:4px   ">Filter</label>
-      <input matInput (keyup)="applyFilter($event)" placeholder="جستجو..." >
+    <div class="flex items-center w-44 px-3 ">
+      <mat-label class="font-size:4px   it-center text-grey-darker text-sm  uppercase tracking-wide dark:text-primary-700   ">جستجو</mat-label>
+      <input class="mr-3 bg-grey-lighter border-red mb-3 block h-8 mt-2 appearance-none rounded border py-2 px-0 xs:p-0  text-center text-sm w-32 border-gray-400
+      dark:text-blue-600 bg-gray-50" (keyup)="applyFilter($event)" placeholder="" >
 
     </div>
 
-   
+   </div>
     
 
 
