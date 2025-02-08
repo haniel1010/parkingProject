@@ -58,7 +58,7 @@ export class reportTableComponent   implements OnInit {
     this.apiService.getCarByHistory( "2025-01-05", "2025-02-05", true, true, true, true,1,10).subscribe((response: any) => {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
     
-    this.data = response.data;
+    this.dataSource.data = response;
   setTimeout(()=>{   
      $('#carlist').DataTable( {
       pagingType: 'full_numbers',
@@ -66,9 +66,7 @@ export class reportTableComponent   implements OnInit {
       processing: true,
       lengthMenu : [5, 10, 25],
   } );
-    console.log("This should always work!");
-    console.log("data=>",this.data);  
-const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
+    const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
 .appendTo('#carlist_wrapper .dataTables_length');
 
 // Add custom filter dropdown

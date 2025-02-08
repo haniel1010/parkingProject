@@ -56,11 +56,8 @@ export class HistoryTableComponent implements OnInit {
       // this.data = carData.data;
       // this.dataSource.data = this.data;
       // this.isLoading = false;
-      console.log("caparams['carData']rData",params['carData']);
       
       this.dataSource.data = carDataArray;
-      console.log("dataSource",this.dataSource.data);
-      console.log("Array.isArray(carData",Array.isArray(carDataArray));
       
 
     
