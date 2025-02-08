@@ -211,12 +211,12 @@
 
     <ng-container matColumnDef="lastInputDate">
       <th mat-header-cell *matHeaderCellDef>آخرین ورود</th>
-      <td mat-cell *matCellDef="let car">{{ car.lastInputDate}}</td>
+      <td mat-cell *matCellDef="let car">{{ convertToPersianDate(car.lastInputDate)}}</td>
     </ng-container>
 
     <ng-container matColumnDef="lastExitDate">
       <th mat-header-cell *matHeaderCellDef>آخرین خروج</th>
-      <td mat-cell *matCellDef="let car">{{ car.lastExitDate}}</td>
+      <td mat-cell *matCellDef="let car">{{ convertToPersianDate(car.lastExitDate)}}</td>
     </ng-container>
 
 

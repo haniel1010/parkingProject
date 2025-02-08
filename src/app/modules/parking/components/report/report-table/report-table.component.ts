@@ -30,7 +30,9 @@ import {MatInputModule} from '@angular/material/input';
         MatSortModule,
         MatFormFieldModule,
         MatInputModule],
-    templateUrl: '././report-table.component.html'
+    templateUrl: '././report-table.component.html',
+    styleUrls: ['./report-table.component.scss'],
+
 })
 export class reportTableComponent   implements OnInit {
   title = 'angular17';
