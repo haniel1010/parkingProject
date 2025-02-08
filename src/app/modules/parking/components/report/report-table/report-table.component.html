@@ -1,28 +1,26 @@
 <div
-  class="relative overflow-x-auto bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg"
+  class="relative bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg"
   
   dir="rtl">
-  <div class="mb-6  mt-2 md:flex">
-    <div class="flex items-center px-3 md:w-1/3 lg:ml-10">
+  <div class=" mb-3 mt-3 items-center flex w-full">
+    <div class="flex items-center px-3 ">
       <label
         class="text-grey-darker text-xs font-bold uppercase tracking-wide dark:text-primary-700"
         for="grid-first-name">
         از تاریخ
       </label>
-      <div class="relative mr-2">
+      <div class="relative mr-3">
         <ng-persian-datepicker>
           <input
             type="text"
             [formControl]="dateFromValue"
-            class="h-6 w-32 rounded-none border border-solid border-gray-400 bg-gray-50" />
+            class="h-6 w-32 rounded-none border border-solid border-gray-400 bg-gray-50"/>
         </ng-persian-datepicker>
       </div>
-    </div>
+      </div>
        
-
- 
-    
-    <div class="flex items-center px-3 md:w-1/3 lg:ml-10">
+       
+    <div class="flex mb-1 items-center px-3">
       <label
         class="text-grey-darker text-xs font-bold uppercase tracking-wide dark:text-primary-700"
         for="grid-first-name">
@@ -37,7 +35,38 @@
         </ng-persian-datepicker>
       </div>
     </div>
-  </div>
+
+   
+     </div>
+
+    <div class="flex mr-3 items-center">
+    <label class="  it-center text-grey-darker text-sm  uppercase tracking-wide dark:text-primary-700 ">
+      وضعیت
+    </label>
+      <select
+      class="mr-3 bg-grey-lighter border-red mb-3 block h-10 mt-2 appearance-none rounded border py-2 px-0 xs:p-0  text-center text-sm w-1/3
+     dark:text-blue-600" id="grid-dropdown" name="grid-dropdown"
+      id="grid-dropdown"
+      name="grid-dropdown" >
+      <option class="" value="" selected>همه </option>
+      <option class="" value="">داخل پارکینگ </option>
+      <option class="" value="" >خارج پارکینگ </option>
+    </select>
+    </div>
+    
+
+
+    <div class=" mr-4 w-44 ">
+   
+      <label class="font-size:4px   ">Filter</label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="جستجو..." >
+
+    </div>
+
+   
+    
+
+
 
   <!-- <table class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400 mt-10 mb-10" id="carlist">
  
@@ -105,13 +134,9 @@
   
     </tbody>
   </table> -->
-  <mat-form-field >
-      <mat-label class="font-size: 14px
-  width: 100%">Filter</mat-label>
-      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
-  </mat-form-field>
 
-  <div class="mat-elevation-z8">
+    
+  <div class="overflow-x-auto mat-elevation-z8">
   <table
     mat-table
     [dataSource]="dataSource"
@@ -227,7 +252,7 @@
 
   </div>
 
-</div>
+  </div>
 
 
 
