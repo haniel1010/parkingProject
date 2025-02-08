@@ -218,7 +218,23 @@
       <th mat-header-cell *matHeaderCellDef>آخرین خروج</th>
       <td mat-cell *matCellDef="let car">{{ convertToPersianDate(car.lastExitDate)}}</td>
     </ng-container>
-
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>عملیات</th>
+      <td mat-cell *matCellDef="let car">
+        <div class="relative flex">
+          <a
+            routerLink="/parking/entryexit"
+            class="ml-3 cursor-pointer truncate text-xs font-semibold tracking-wide text-gray-600 focus:outline-none hover:bg-gray-100 dark:text-night-100 dark:hover:bg-night-600"
+          >
+            <svg-icon
+              src="assets/icons/heroicons/outline/history_14.svg"
+              [svgClass]="'h-5 w-5 text-gray-400 dark:text-night-400'"
+              (click)="displayHistoryCar(car.id)"
+            ></svg-icon>
+          </a>
+        </div>
+      </td>
+    </ng-container>
 
  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 

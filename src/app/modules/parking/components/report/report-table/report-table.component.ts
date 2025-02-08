@@ -46,7 +46,7 @@ export class reportTableComponent   implements OnInit {
     plaqueS3: '',
     plaqueS4: ''
   };
-  displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','lastInputDate','lastExitDate']
+  displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','lastInputDate','lastExitDate','actions']
   dataSource = new MatTableDataSource<any>();
 
   
