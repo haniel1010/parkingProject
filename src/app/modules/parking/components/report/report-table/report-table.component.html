@@ -13,6 +13,7 @@
         <ng-persian-datepicker>
           <input
             type="text"
+            (change)="filterData()"
             [formControl]="dateFromValue"
             class="h-6 w-32 rounded-none border border-solid border-gray-400 bg-gray-50"/>
         </ng-persian-datepicker>
@@ -30,6 +31,7 @@
         <ng-persian-datepicker>
           <input
             type="text"
+            (change)="filterData()"
             [formControl]="dateToValue"
             class="h-6 w-32 rounded-none border border-solid border-gray-400 bg-gray-50" />
         </ng-persian-datepicker>
@@ -267,10 +269,19 @@
 
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
   </table>
+  
 
-  </div>
+  
 
-  </div>
+  <mat-paginator [length]="100"
+  [pageSize]="10"
+  [pageSizeOptions]="[5, 10, 25, 100]"
+  aria-label="Select page" >
+  </mat-paginator>
+</div>
+  
 
+  
+</div>
 
 

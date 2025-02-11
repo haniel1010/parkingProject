@@ -1,5 +1,5 @@
 
-import { Component  ,OnInit, ViewChild,ElementRef} from '@angular/core';
+import { Component,AfterViewInit  ,OnInit, ViewChild,ElementRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import {DataTablesModule} from 'angular-datatables';
@@ -15,29 +15,36 @@ import { AngularSvgIconModule } from 'angular-svg-icon';
 import { Router } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatSortModule } from '@angular/material/sort';
+import { MatPaginator,MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort,MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon'
+
 @Component({
     selector: '[report-table]',
     imports: [CommonModule, RouterOutlet, DataTablesModule, NgPersianDatepickerModule, AngularSvgIconModule,MatIconModule,
         ReactiveFormsModule,
         MatTableModule,
+        MatPaginator,
         MatProgressSpinnerModule,
         MatPaginatorModule,
         MatSortModule,
+        MatSort,
         MatFormFieldModule,
         MatInputModule],
     templateUrl: '././report-table.component.html',
     styleUrls: ['./report-table.component.scss'],
 
 })
+
+
 export class reportTableComponent   implements OnInit {
   title = 'angular17';
   data:Array<any>=[];
+  startDate!: string;
+  endDate!: string;
   selectedFilter: string | null = null;
   dateFromValue = new FormControl();
   dateToValue = new FormControl();
@@ -57,8 +64,24 @@ export class reportTableComponent   implements OnInit {
   //get request from web api
 
   ngOnInit(): void {
-    
-    this.apiService.getCarByHistory( "2025-01-05", "2025-02-05", true, true, true, true,1,10).subscribe((response: any) => {
+    const today = moment(); // Current date
+    const lastMonth = moment().subtract(30, 'day'); // Last month
+   
+    // const fromDate = this.dateFromValue.value;
+    // const toDate = this.dateToValue.value;
+     
+    const fromDateInEnglish = moment.from(lastMonth.format('jYYYY/jMM/jDD'), 'fa', 'jYYYY/jMM/jDD').format('YYYY-MM-DD');
+    const toDateInEnglish = moment.from(today.format('jYYYY/jMM/jDD'), 'fa', 'jYYYY/jMM/jDD').format('YYYY-MM-DD');
+
+    this.dateFromValue.setValue(lastMonth.format('jYYYY/jMM/jDD')); // Set last month's date
+    this.dateToValue.setValue(today.format('jYYYY/jMM/jDD')); // Set today's date
+
+    // this.fetchData(); // Fetch data on init
+
+
+ 
+
+    this.apiService.getCarByHistory( fromDateInEnglish, toDateInEnglish, true, true, true, true,1,10).subscribe((response: any) => {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
     
     this.dataSource.data = response;
@@ -102,7 +125,50 @@ $('#carlist').DataTable().draw();
       });
   }, 1);
         }, error => console.error(error));
+ 
+
+ this.filterData()
 }
+
+
+
+
+filterData() {
+  console.log('filterData() function triggered!');
+  const fromDate = this.dateFromValue.value;
+  const toDate = this.dateToValue.value;
+   
+  console.log('Converted Start Date:', fromDate);
+  console.log('Converted End Date:', toDate);
+
+ if (!fromDate || !toDate) {
+    console.log('Start date or end date is missing.');
+    return;
+  }
+
+  const fromDateInEnglish = moment(fromDate, 'jYYYY/jMM/jDD').format('YYYY-MM-DD');
+  const toDateInEnglish = moment(toDate, 'jYYYY/jMM/jDD').format('YYYY-MM-DD');
+  console.log('Converted Start Date:', fromDateInEnglish);
+  console.log('Converted End Date:', toDateInEnglish);
+
+
+
+  // this.fetchData(); // Fetch data on init
+
+
+
+  // API call with converted Gregorian dates
+  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, true, true, true, true, 1, 10).subscribe(
+    (response: any) => {
+      console.log('API Response:', response);
+      this.dataSource.data = response;
+    },
+    (error) => {
+      console.error('Error fetching data:', error);
+    }
+  );
+}
+
 concat(str1: number, str2: string,str3: string,str4: string): string {
   return str1 +str2+str3+str4; // Add space between strings
 }
