@@ -21,6 +21,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon'
+import { event } from 'jquery';
 
 @Component({
     selector: '[report-table]',
@@ -48,6 +49,7 @@ export class reportTableComponent   implements OnInit {
   selectedFilter: string | null = null;
   dateFromValue = new FormControl();
   dateToValue = new FormControl();
+
   car: any = {
     plaqueS1: 1,
     plaqueS2: '',
@@ -56,7 +58,10 @@ export class reportTableComponent   implements OnInit {
   };
   displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','lastInputDate','lastExitDate','actions']
   dataSource = new MatTableDataSource<any>();
-
+  pageNumber: number = 1; // Default page number
+  totalRecords: number = 1000; // Example total record count
+  pageSizeOptions = [5, 10, 25, 100];
+  pageSize: number = 10;
   
   @ViewChild('filterSelect') filterSelect!: ElementRef;
   
@@ -66,9 +71,17 @@ export class reportTableComponent   implements OnInit {
   ngOnInit(): void {
     const today = moment(); // Current date
     const lastMonth = moment().subtract(30, 'day'); // Last month
+    const pageNumber = this.pageNumber;
+    const selectedPageSize = this.pageSizeOptions.find(size => size === this.pageSize);
+    console.log('this is it',selectedPageSize);
+    
+    this.dateFromValue.valueChanges.subscribe(() => this.filterData(event));
+    this.dateToValue.valueChanges.subscribe(() => this.filterData(event));
+    
    
     // const fromDate = this.dateFromValue.value;
     // const toDate = this.dateToValue.value;
+
      
     const fromDateInEnglish = moment.from(lastMonth.format('jYYYY/jMM/jDD'), 'fa', 'jYYYY/jMM/jDD').format('YYYY-MM-DD');
     const toDateInEnglish = moment.from(today.format('jYYYY/jMM/jDD'), 'fa', 'jYYYY/jMM/jDD').format('YYYY-MM-DD');
@@ -77,11 +90,12 @@ export class reportTableComponent   implements OnInit {
     this.dateToValue.setValue(today.format('jYYYY/jMM/jDD')); // Set today's date
 
     // this.fetchData(); // Fetch data on init
-
+  
 
  
+ 
 
-    this.apiService.getCarByHistory( fromDateInEnglish, toDateInEnglish, true, true, true, true,1,10).subscribe((response: any) => {
+    this.apiService.getCarByHistory( fromDateInEnglish, toDateInEnglish, true, true, true, true,pageNumber,10).subscribe((response: any) => {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
     
     this.dataSource.data = response;
@@ -124,22 +138,30 @@ $('#carlist').DataTable().draw();
         return false;
       });
   }, 1);
-        }, error => console.error(error));
- 
-
- this.filterData()
+  
+}, error => console.error(error));
 }
 
 
 
 
-filterData() {
+filterData(event:any) {
   console.log('filterData() function triggered!');
+ 
   const fromDate = this.dateFromValue.value;
   const toDate = this.dateToValue.value;
-   
+  
+  const pageNumber = this.pageNumber;
+
+  const selectedPageSize = this.pageSizeOptions.find(size => size === this.pageSize);
+  console.log('this is it', selectedPageSize);
+
+  console.log('this is it',selectedPageSize);
+
   console.log('Converted Start Date:', fromDate);
   console.log('Converted End Date:', toDate);
+  console.log('Converted number:', pageNumber);
+ 
 
  if (!fromDate || !toDate) {
     console.log('Start date or end date is missing.');
@@ -152,13 +174,12 @@ filterData() {
   console.log('Converted End Date:', toDateInEnglish);
 
 
-
-  // this.fetchData(); // Fetch data on init
-
+  
 
 
+ console.log('Converted size:', selectedPageSize);
   // API call with converted Gregorian dates
-  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, true, true, true, true, 1, 10).subscribe(
+  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, true, true, true, true, pageNumber, 10).subscribe(
     (response: any) => {
       console.log('API Response:', response);
       this.dataSource.data = response;
@@ -168,6 +189,15 @@ filterData() {
     }
   );
 }
+
+onPageChange(event: any): void {
+  const pageNumber = event.pageIndex; // Get new page index
+  const selectedPageSize = this.pageSizeOptions.find(size => size === this.pageSize);
+  console.log('Page changed:', pageNumber, selectedPageSize);
+  this.filterData(selectedPageSize); // Trigger data filtering with updated pagination
+}
+
+
 
 concat(str1: number, str2: string,str3: string,str4: string): string {
   return str1 +str2+str3+str4; // Add space between strings
