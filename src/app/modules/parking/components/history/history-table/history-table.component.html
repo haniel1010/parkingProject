@@ -7,44 +7,7 @@
     [dataSource]="dataSource"
     class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400"
   >
-    <ng-container matColumnDef="index">
-      <th mat-header-cell *matHeaderCellDef>ردیف</th>
-      <td mat-cell *matCellDef="let car; let i = index">{{ i + 1 }}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="code">
-      <th mat-header-cell *matHeaderCellDef>کد</th>
-      <td mat-cell *matCellDef="let car">{{ car.carId}}</td>
-    </ng-container>
-
- 
-    <ng-container matColumnDef="carPlaque">
-      <th mat-header-cell *matHeaderCellDef>پلاک</th>
-      <td mat-cell *matCellDef="let car">
-        <div class="plate">
-          <div class="plate-part">
-            <div class="plate-header">ایران</div>
-            <div class="plate-section">{{ car.carPlaqueS1 }}</div>
-          </div>
-          <div class="plate-divider"></div>
-          
-          <div class="plate-section">{{ car.carPlaqueS4 }}</div>
-
-          <div class="plate-section">{{ car.carPlaqueS2 }}</div>
-          
-          <div class="plate-section">{{ car.carPlaqueS3 }}</div>
-
-        </div>
-      </td>
-    </ng-container>
     
-    
-    
-
-    <ng-container matColumnDef="owner">
-      <th mat-header-cell *matHeaderCellDef>صاحب</th>
-      <td mat-cell *matCellDef="let car">{{ car.carOwnerName }}</td>
-    </ng-container>
 
     <ng-container matColumnDef="fromDate">
       <th mat-header-cell *matHeaderCellDef>از تاریخ</th>
@@ -58,7 +21,7 @@
 
     <ng-container matColumnDef="duration">
       <th mat-header-cell *matHeaderCellDef>مدت توقف</th>
-      <td mat-cell *matCellDef="let car"> {{ calculateDuration(car.fromDate, car.toDate) }}</td>
+      <td mat-cell *matCellDef="let car"> {{ car.duration}}</td>
     </ng-container>
 
     <ng-container matColumnDef="cost">

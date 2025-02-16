@@ -29,7 +29,7 @@ export class HistoryTableComponent implements OnInit {
 
   data: Array<any> = [];
   isLoading: boolean=false ;
-  displayedColumns: string[] = ['index', 'code', 'carPlaque', 'owner', 'fromDate', 'toDate', 'duration', 'cost', 'description']
+  displayedColumns: string[] = ['fromDate', 'toDate', 'duration', 'cost', 'description']
   dataSource = new MatTableDataSource<any>(); // اضافه کردن dataSource
 
   selectedFilter: string | null = null;
@@ -46,10 +46,27 @@ export class HistoryTableComponent implements OnInit {
 
   constructor(private apiService: ApiService,private route: ActivatedRoute) {}
   ngOnInit() {
-   
+    
     this.route.queryParams.subscribe(params => {
-      const carData = params['carData'] ? JSON.parse(params['carData']) : [];
-            const carDataArray = Array.isArray(carData) ? carData : [carData];
+      if (params['carData']) {
+        try {
+          // Decode and parse the base64-encoded string
+          const decodedData = JSON.parse(decodeURIComponent(escape(atob(params['carData']))));
+    
+          // Ensure it's an array
+          this.dataSource.data = Array.isArray(decodedData) ? decodedData : [decodedData];
+          console.log("Parsed history data:", this.dataSource.data);
+        
+        } catch (e) {
+          console.error("Error decoding carData:", e);
+          this.dataSource.data = []; // Set to empty if parsing fails
+        }
+      } else {
+        console.warn("No carData found in queryParams");
+        this.dataSource.data = [];
+      }
+      // const carData = params['carData'] ? JSON.parse(params['carData']) : [];
+      //       const carDataArray = Array.isArray(carData) ? carData : [carData];
       // if (carData){
       //   this.fetchHistoryList(carData);
       // }
@@ -57,7 +74,7 @@ export class HistoryTableComponent implements OnInit {
       // this.dataSource.data = this.data;
       // this.isLoading = false;
       
-      this.dataSource.data = carDataArray;
+      // this.dataSource.data = carDataArray;
       
 
     

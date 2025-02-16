@@ -50,7 +50,7 @@ export class ApiService {
   //   const url = `${this.baseUrl}/Parking`;
   //   return this.http.get(url);
   // }
-  getCarHistoryById(carId: string){
+  getCarHistoryById(carId: number){
     const url = `${this.baseUrl}/Parking/${carId}`;
     return this.http.get(url);
   }
@@ -69,7 +69,7 @@ export class ApiService {
   }
   //تاریخجه
 getHistoryList(carId: Number) {
-  const url = `${this.baseUrl}/Parking/GetHistoryList?CarId=${carId}`;
+  const url = `${this.baseUrl}/Car/GetHistoryList?CarId=${carId}`;
   return this.http.get(url);
 }
 

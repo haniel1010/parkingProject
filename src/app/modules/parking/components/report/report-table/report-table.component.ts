@@ -210,10 +210,14 @@ convertToPersianDate(dateTime: string): string {
   return persianDate;
 }
 
-displayHistoryCar(carId: string): void {
-  this.apiService.getCarHistoryById(carId).subscribe(
+displayHistoryCar(carId: number): void {
+  console.log("carId",carId);
+  this.apiService.getHistoryList(carId).subscribe(
+    
+    
       (response: any) => {
-        this.router.navigate(['/parking/history'], { queryParams: { carData: JSON.stringify(response.data) } });
+        
+        this.router.navigate(['/parking/history'], { queryParams: { carData: btoa(unescape(encodeURIComponent(JSON.stringify(response)))) } });
         console.log("data",response.data);
         
       },
