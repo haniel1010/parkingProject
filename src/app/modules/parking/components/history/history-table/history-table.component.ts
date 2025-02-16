@@ -48,54 +48,37 @@ export class HistoryTableComponent implements OnInit {
   ngOnInit() {
     
     this.route.queryParams.subscribe(params => {
-      if (params['carData']) {
-        try {
-          // Decode and parse the base64-encoded string
-          const decodedData = JSON.parse(decodeURIComponent(escape(atob(params['carData']))));
-    
-          // Ensure it's an array
-          this.dataSource.data = Array.isArray(decodedData) ? decodedData : [decodedData];
-          console.log("Parsed history data:", this.dataSource.data);
-        
-        } catch (e) {
-          console.error("Error decoding carData:", e);
-          this.dataSource.data = []; // Set to empty if parsing fails
-        }
-      } else {
-        console.warn("No carData found in queryParams");
-        this.dataSource.data = [];
+      
+      
+      if (params['carData']) { 
+      const carData = params['carData'] ? JSON.parse(params['carData']) : [];
+            const carDataArray = Array.isArray(carData) ? carData : [carData];
+      if (carData){
+        this.fetchHistoryList(carData);
       }
-      // const carData = params['carData'] ? JSON.parse(params['carData']) : [];
-      //       const carDataArray = Array.isArray(carData) ? carData : [carData];
-      // if (carData){
-      //   this.fetchHistoryList(carData);
-      // }
-      // this.data = carData.data;
-      // this.dataSource.data = this.data;
-      // this.isLoading = false;
-      
-      // this.dataSource.data = carDataArray;
-      
+      this.dataSource.data = carData;
 
     
-    });
-  }
-  // fetchHistoryList(carData: Number) {
-  //   this.isLoading = true;
-  //   this.apiService.getHistoryList(carData).subscribe(
-  //     (response: any) => {
-  //       this.data = response.data || []; // اگر response.data وجود نداشت، یک آرایه خالی قرار دهید
-  //       this.dataSource.data = this.data;
-  //     },
-  //     (error) => {
-  //       console.error('Error fetching history list:', error);
-  //     },
-  //     () => {
-  //       this.isLoading = false; // در هر شرایطی لودینگ غیرفعال می‌شود
-  //     }
+    }});
 
-  //   );
-  // }
+  }
+  fetchHistoryList(carId: Number) {
+    this.isLoading = true;
+    this.apiService.getHistoryList(carId).subscribe(
+      (response: any) => {
+        this.data = response.data || []; // اگر response.data وجود نداشت، یک آرایه خالی قرار دهید
+        this.dataSource.data = this.data;
+        console.log("fatch",this.data,this.dataSource,this.dataSource.data)
+      },
+      (error) => {
+        console.error('Error fetching history list:', error);
+      },
+      () => {
+        this.isLoading = false; // در هر شرایطی لودینگ غیرفعال می‌شود
+      }
+
+    );
+  }
   concat(str1: number, str2: string, str3: string, str4: string): string {
     return str1 + str2 + str3 + str4; // Add space between strings
   }

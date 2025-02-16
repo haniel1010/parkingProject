@@ -217,7 +217,7 @@ displayHistoryCar(carId: number): void {
     
       (response: any) => {
         
-        this.router.navigate(['/parking/history'], { queryParams: { carData: btoa(unescape(encodeURIComponent(JSON.stringify(response)))) } });
+        this.router.navigate(['/parking/history'], { queryParams: { carData:JSON.stringify(response.data) } });
         console.log("data",response.data);
         
       },
