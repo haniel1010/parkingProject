@@ -228,6 +228,22 @@ displayHistoryCar(carId: number): void {
     );
 
 
+    this.apiService.getHistoryByPlaque( this.car.plaqueS1, this.car.plaqueS2, this.car.plaqueS3, this.car.plaqueS4).subscribe(
+    
+      
+      (response: any) => {
+        console.log(this.car.plaqueS4)
+        this.router.navigate(['/parking/history'], { queryParams: { carData:JSON.stringify(response.data) } });
+        console.log("data",response.data);
+        
+      },
+      (error) => {
+        console.error('Error fetching car data:', error);
+        // Handle error and display a user-friendly message
+      }
+    );
+
+
 
 
 }

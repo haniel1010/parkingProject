@@ -89,6 +89,11 @@ getCarByHistory(fromDate: string, toDate: string, Allow: boolean, DissAllow: boo
 getCarData(): any {
   return this.carData;
 }
+
+getHistoryByPlaque(PlaqueS1:string,PlaqueS2:string,PlaqueS3:string,PlaqueS4:string){
+  const url=`${this.baseUrl}/Car/GetHistoryListByPlaque?PlaqueS1=${PlaqueS1}&PlaqueS2=${PlaqueS2}&PlaqueS3=${PlaqueS3}&PlaqueS4=${PlaqueS4}`;
+  return this.http.get(url);
+}
 }
 
 

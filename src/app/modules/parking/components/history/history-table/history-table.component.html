@@ -1,11 +1,87 @@
 
-<div class="relative overflow-x-auto bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg" dir="rtl">
+<div class="relative  bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg" dir="rtl">
 
-   
+  <div class=" md:flex  w-full md:gap-x-5 ">
+  <div class="mb-2 w-full md:mt-1 md:w-1/2 flex flex-col items-start">
+    <label
+      class="items-center mb-1 md:mb-2.5 block text-xs font-bold uppercase tracking-wide dark:text-primary-700mb-2"
+      for="grid-first-name">
+      شماره پلاک
+    </label>
+
+    <div class="space-x-2 flex flex-row-reverse w-full">
+      <input
+        class="bg-grey-lighter border-red mb-3 block w-px w-1/6 appearance-none rounded border py-2 px-0 text-center text-sm dark:text-blue-600 flex-1"
+        id="grid-first-name"
+        type="text"
+        maxlength="3"
+        placeholder=""
+        [(ngModel)]="plaqueS1"
+        (input)="onInputChange($event)"
+        [readonly]="isReadOnly"
+        (ngModelChange)="onModelChange1()" 
+        name="plaqueS1" 
+        />
+
+
+      <select
+        class="bg-grey-lighter border-red mb-3 block h-10 w-1/6 appearance-none rounded border py-1 px-0 text-center text-md dark:text-blue-600 flex-1"
+        style="margin-right: 0px !important"
+        id="grid-dropdown"
+        name="grid-dropdown"
+        [(ngModel)]="plaqueS2" 
+        [disabled]="isReadOnly" 
+        [ngClass]="{'bg-gray-300': isReadOnly}">
+        <option value="" disabled selected> </option>
+      
+        <option *ngFor="let letter of alphabetOptions" [value]="letter">{{ letter }}</option>
+
+      </select>
+
+      <input
+        class="bg-grey-lighter border-red mb-3 block w-1/6 text-center appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 flex-1"
+        id="grid-first-name"
+        type="text"
+        placeholder="" 
+        [(ngModel)]="plaqueS3"
+        (input)="onInputChange2($event)"
+        [readonly]="isReadOnly"
+        (ngModelChange)="onModelChange2()"  name="plaqueS3"/>
+
+      <input
+        class="bg-grey-lighter text-center border-red mb-3 block w-1/6 appearance-none rounded border py-2 px-0 text-sm dark:text-blue-600 flex-1"
+        id="grid-first-name"
+        type="text"
+        placeholder=""
+        [(ngModel)]="plaqueS4" 
+        (input)="onInputChange($event)"
+        [readonly]="isReadOnly"
+        (ngModelChange)="checkAndFetchCarData()" 
+        (blur)="checkAndFetchCarData()"
+        name="plaqueS4" />
+    </div>
+    </div>
+    <div class=" w-full md:w-1/2   flex-col mb-6 md:mb-3 ">
+      <label for="message" class="my-1 mb-0 md:mb-0  block text-sm font-medium text-gray-900 dark:text-white md:my-0 "
+        >اطلاعات</label
+      >
+      <textarea
+        id="message"
+        rows="3"
+        placeholder="اطلاعات"
+        [(ngModel)]="information"
+        [readonly]="isReadOnly"
+        name="information"
+        class="md:w-full rounded-lg border border-gray-300 mt-1 md:mt-2 md:h-11  bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
+        ></textarea>
+    </div>
+    </div>
+  
+    <div class="overflow-x-auto">
   <table
     mat-table
     [dataSource]="dataSource"
-    class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400"
+    class="w-full  text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400"
   >
     
 
@@ -38,5 +114,6 @@
 
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
   </table>
+</div>
 </div>
 
