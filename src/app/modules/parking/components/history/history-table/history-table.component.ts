@@ -16,6 +16,7 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 
+
 @Component({
     selector: '[history-table]',
     standalone: true,
@@ -69,24 +70,44 @@ export class HistoryTableComponent implements OnInit {
 
             const carDataArray = Array.isArray(carData) ? carData : [carData];
       if (carData){
-        this.fetchHistoryList(carData);
+        console.log("dd",carData.plaqueS1)
+        this.fetchHistoryList(carData.plaqueS1,carData.plaqueS2,carData.plaqueS3,carData.plaqueS4);
+
+       
+        this.dataSource.data = carData;
+        
+        console.log("dd",carData)
+        console.log("bb",carData.Car.id)
       }
       this.dataSource.data = carData;
       this.plaqueS1 = carData.data.plaqueS1;
+      console.log("1",this.plaqueS1 )
       this.plaqueS2 = carData.data.plaqueS2;
+      console.log("2",this.plaqueS2 )
       this.plaqueS3 = carData.data.plaqueS3;
+      console.log("3",this.plaqueS3 )
       this.plaqueS4 = carData.data.plaqueS4;
-    
+      console.log("4",this.plaqueS4 )
     }});
 
   }
-  fetchHistoryList(carId: Number) {
+  fetchHistoryList( plaqueS1:string, plaqueS2:string, plaqueS3:string, plaqueS4:string) {
     this.isLoading = true;
-    this.apiService.getHistoryList(carId).subscribe(
+    this.apiService.getHistoryByPlaque( plaqueS1, plaqueS2,plaqueS3, plaqueS4).subscribe(
       (response: any) => {
         this.data = response.data || []; // اگر response.data وجود نداشت، یک آرایه خالی قرار دهید
-        this.dataSource.data = this.data;
+      
         console.log("fatch",this.data,this.dataSource,this.dataSource.data)
+        this.plaqueS1 = response.data.plaqueS1;
+        console.log("1",this.plaqueS1 )
+        this.plaqueS2 = response.data.plaqueS2;
+        console.log("2",this.plaqueS2 )
+        this.plaqueS3 = response.data.plaqueS3;
+        console.log("3",this.plaqueS3 )
+        this.plaqueS4 = response.data.plaqueS4;
+        console.log("4",this.plaqueS4 )
+        this.information = response.data.info ? response.data.info.split(';').join('\n') : '';
+        this.dataSource.data=response.data.history
       },
       (error) => {
         console.error('Error fetching history list:', error);
@@ -96,6 +117,8 @@ export class HistoryTableComponent implements OnInit {
       }
 
     );
+
+    
   }
 
   checkAndFetchCarData() {

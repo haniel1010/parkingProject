@@ -23,6 +23,7 @@ import {MatInputModule} from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon'
 import { event } from 'jquery';
 
+
 @Component({
     selector: '[report-table]',
     imports: [CommonModule, RouterOutlet, DataTablesModule, NgPersianDatepickerModule, AngularSvgIconModule,MatIconModule,
@@ -210,29 +211,17 @@ convertToPersianDate(dateTime: string): string {
   return persianDate;
 }
 
-displayHistoryCar(carId: number): void {
-  console.log("carId",carId);
-  this.apiService.getHistoryList(carId).subscribe(
-    
-    
-      (response: any) => {
-        
-        this.router.navigate(['/parking/history'], { queryParams: { carData:JSON.stringify(response.data) } });
-        console.log("data",response.data);
-        
-      },
-      (error) => {
-        console.error('Error fetching car data:', error);
-        // Handle error and display a user-friendly message
-      }
-    );
+displayHistoryCar( plaqueS1:string, plaqueS2:string, plaqueS3:string, plaqueS4:string): void {
+  
 
-
-    this.apiService.getHistoryByPlaque( this.car.plaqueS1, this.car.plaqueS2, this.car.plaqueS3, this.car.plaqueS4).subscribe(
+    this.apiService.getHistoryByPlaque( plaqueS1, plaqueS2,plaqueS3, plaqueS4).subscribe(
     
       
       (response: any) => {
-        console.log(this.car.plaqueS4)
+        console.log("1",plaqueS1)
+        console.log("2",plaqueS2)
+        console.log("3",plaqueS3)
+        console.log("4",plaqueS4)
         this.router.navigate(['/parking/history'], { queryParams: { carData:JSON.stringify(response.data) } });
         console.log("data",response.data);
         
