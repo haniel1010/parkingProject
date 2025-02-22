@@ -50,7 +50,7 @@
           name="grid-dropdown"
           [(ngModel)]="plaqueS2" 
           [disabled]="isReadOnly" 
-          [ngClass]="{'bg-gray-300': isReadOnly}">
+          [ngClass]="{'bg-gray-300 cursor-not-allowed': isReadOnly}">
           <option value="" disabled selected> </option>
         
           <option *ngFor="let letter of alphabetOptions" [value]="letter">{{ letter }}</option>

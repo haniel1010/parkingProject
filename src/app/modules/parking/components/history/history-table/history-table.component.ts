@@ -172,7 +172,7 @@ export class HistoryTableComponent implements OnInit {
   
 convertToPersianDate(dateTime: string): string {
   const momentObj = moment(dateTime, 'YYYY-MM-DDTHH:mm:ss.SSS');
-  const persianDate = momentObj.locale('fa').format('YYYY-MM-DD HH:mm:ss');
+  const persianDate = momentObj.locale('fa').format('YYYY-MM-DD');
   return persianDate;
 }
 calculateDuration(fromDate: string, toDate: string): number {

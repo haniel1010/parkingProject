@@ -100,6 +100,7 @@ export class reportTableComponent   implements OnInit {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
     
     this.dataSource.data = response;
+
   setTimeout(()=>{   
      $('#carlist').DataTable( {
       pagingType: 'full_numbers',
@@ -107,11 +108,11 @@ export class reportTableComponent   implements OnInit {
       processing: true,
       lengthMenu : [5, 10, 25],
   } );
-    const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
+const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
 .appendTo('#carlist_wrapper .dataTables_length');
 
 // Add custom filter dropdown
-const select = $('<select id="filterSelect" class="customDropdown  "></select>')
+const select = $('<select id="filterSelect" class="customDropdown"></select>')
 .appendTo('#carlist_wrapper .dataTables_length');
 select.append('<option value="">همه</option>');
 
@@ -205,9 +206,11 @@ concat(str1: number, str2: string,str3: string,str4: string): string {
 }
 
 convertToPersianDate(dateTime: string): string {
+  if (!dateTime) return '';
   const dateObj = new Date(dateTime);
+  if (isNaN(dateObj.getTime())) return 'نامعتبر';
   const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'numeric', day: 'numeric' };
-  const persianDate = dateObj.toLocaleDateString('fa-IR', options) + ' ' + dateObj.toLocaleTimeString('fa-IR');
+  const persianDate = dateObj.toLocaleDateString('fa-IR', options);
   return persianDate;
 }
 
