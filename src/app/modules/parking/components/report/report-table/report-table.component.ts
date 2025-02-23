@@ -9,7 +9,7 @@ import { format } from 'date-fns';
 import { NgPersianDatepickerModule } from 'ng-persian-datepicker';
 import moment from 'jalali-moment';
 import { ReactiveFormsModule } from '@angular/forms';
-import { FormControl } from '@angular/forms';
+import { FormControl,FormsModule } from '@angular/forms';
 import { ApiService } from 'src/app/api.service';
 import { AngularSvgIconModule } from 'angular-svg-icon';
 import { Router } from '@angular/router';
@@ -19,6 +19,7 @@ import { MatPaginator,MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort,MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatSelectModule} from '@angular/material/select';
 import {MatInputModule} from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon'
 import { event } from 'jquery';
@@ -27,9 +28,10 @@ import { event } from 'jquery';
 @Component({
     selector: '[report-table]',
     imports: [CommonModule, RouterOutlet, DataTablesModule, NgPersianDatepickerModule, AngularSvgIconModule,MatIconModule,
-        ReactiveFormsModule,
+        ReactiveFormsModule,FormsModule,
         MatTableModule,
         MatPaginator,
+        MatSelectModule,
         MatProgressSpinnerModule,
         MatPaginatorModule,
         MatSortModule,
@@ -50,6 +52,16 @@ export class reportTableComponent   implements OnInit {
   selectedFilter: string | null = null;
   dateFromValue = new FormControl();
   dateToValue = new FormControl();
+  toppings = new FormControl<string[]>([]);;
+  toppingList: { value: string, label: string }[] = [
+    { label: 'داخل پارکینگ', value: 'InParking' },
+    { label: 'خارج پارکینگ', value: 'OutParking' },
+    { label: 'مجاز', value: 'Allow' },
+    { label: 'غیر مجاز', value: 'DissAllow' }
+  ];  
+  topping1list:string[]=['InParking','OutParking','Allow','DissAllow']
+
+
 
   car: any = {
     plaqueS1: 1,
@@ -153,9 +165,25 @@ filterData(event:any) {
   const fromDate = this.dateFromValue.value;
   const toDate = this.dateToValue.value;
   
+  const selectedValues = this.toppings.value || []; // Get selected values
+  console.log('Selected Data:', selectedValues);
+  const booleanMapping: { [key: string]: boolean } = this.toppingList.reduce<{ [key: string]: boolean }>((acc, item) => {
+    acc[item.value] = selectedValues.includes(item.value);  // true if selected, false if unselected
+    return acc;
+  }, {});
+  console.log("aa",booleanMapping['InParking'])
+  console.log("aa",booleanMapping['OutParking'])
+  console.log("aa",booleanMapping['Allow'])
+  console.log("aa",booleanMapping['DissAllow'])
+
+  console.log('Boolean Mapping:', booleanMapping);
+  
+  
   const pageNumber = this.pageNumber;
 
   const selectedPageSize = this.pageSizeOptions.find(size => size === this.pageSize);
+
+  
   console.log('this is it', selectedPageSize);
 
   console.log('this is it',selectedPageSize);
@@ -163,6 +191,7 @@ filterData(event:any) {
   console.log('Converted Start Date:', fromDate);
   console.log('Converted End Date:', toDate);
   console.log('Converted number:', pageNumber);
+
  
 
  if (!fromDate || !toDate) {
@@ -181,7 +210,7 @@ filterData(event:any) {
 
  console.log('Converted size:', selectedPageSize);
   // API call with converted Gregorian dates
-  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, true, true, true, true, pageNumber, 10).subscribe(
+  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, booleanMapping['InParking'], booleanMapping['OutParking'], booleanMapping['Allow'], booleanMapping['DissAllow'], pageNumber, 10).subscribe(
     (response: any) => {
       console.log('API Response:', response);
       this.dataSource.data = response;
