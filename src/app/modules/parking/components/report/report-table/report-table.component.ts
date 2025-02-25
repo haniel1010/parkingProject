@@ -72,10 +72,9 @@ export class reportTableComponent   implements OnInit {
   displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','status','lastInputDate','lastExitDate','actions']
   dataSource = new MatTableDataSource<any>();
   pageNumber: number = 1; // Default page number
-  totalRecords: number = 1000; // Example total record count
-  pageSizeOptions = [5, 10, 25, 100];
-  pageSize: number = 10;
-  
+  totalRecords = 0;// Example total record count
+ 
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild('filterSelect') filterSelect!: ElementRef;
   
   constructor(private apiService: ApiService,private router: Router){}
@@ -85,11 +84,11 @@ export class reportTableComponent   implements OnInit {
     const today = moment(); // Current date
     const lastMonth = moment().subtract(30, 'day'); // Last month
     const pageNumber = this.pageNumber;
-    const selectedPageSize = this.pageSizeOptions.find(size => size === this.pageSize);
-    console.log('this is it',selectedPageSize);
+   
+  
     
-    this.dateFromValue.valueChanges.subscribe(() => this.filterData(event));
-    this.dateToValue.valueChanges.subscribe(() => this.filterData(event));
+    this.dateFromValue.valueChanges.subscribe(() => this.filterData());
+    this.dateToValue.valueChanges.subscribe(() => this.filterData());
     
    
     // const fromDate = this.dateFromValue.value;
@@ -159,7 +158,7 @@ $('#carlist').DataTable().draw();
 
 
 
-filterData(event:any) {
+filterData(pageNumber: number = 0, pageSize: number = 10) {
   console.log('filterData() function triggered!');
  
   const fromDate = this.dateFromValue.value;
@@ -179,18 +178,13 @@ filterData(event:any) {
   console.log('Boolean Mapping:', booleanMapping);
   
   
-  const pageNumber = this.pageNumber;
-
-  const selectedPageSize = this.pageSizeOptions.find(size => size === this.pageSize);
+ 
 
   
-  console.log('this is it', selectedPageSize);
-
-  console.log('this is it',selectedPageSize);
 
   console.log('Converted Start Date:', fromDate);
   console.log('Converted End Date:', toDate);
-  console.log('Converted number:', pageNumber);
+
 
  
 
@@ -208,12 +202,13 @@ filterData(event:any) {
   
 
 
- console.log('Converted size:', selectedPageSize);
+ 
   // API call with converted Gregorian dates
-  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, booleanMapping['InParking'], booleanMapping['OutParking'], booleanMapping['Allow'], booleanMapping['DissAllow'], pageNumber, 100).subscribe(
+  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, booleanMapping['InParking'], booleanMapping['OutParking'], booleanMapping['Allow'], booleanMapping['DissAllow'], pageNumber + 1, pageSize).subscribe(
     (response: any) => {
       console.log('API Response:', response);
       this.dataSource.data = response;
+      this.totalRecords = response.totalRecords;
     },
     (error) => {
       console.error('Error fetching data:', error);
@@ -222,10 +217,9 @@ filterData(event:any) {
 }
 
 onPageChange(event: any): void {
-  const pageNumber = event.pageIndex; // Get new page index
-  const selectedPageSize = this.pageSizeOptions.find(size => size === this.pageSize);
-  console.log('Page changed:', pageNumber, selectedPageSize);
-  this.filterData(selectedPageSize); // Trigger data filtering with updated pagination
+  const pageNumber = event.pageIndex; // Zero-based index
+  const pageSize = event.pageSize;
+  this.filterData(pageNumber, pageSize);
 }
 
 

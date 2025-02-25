@@ -1,3 +1,5 @@
+
+
 <div
   class="relative bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg"
   
@@ -13,7 +15,7 @@
         <ng-persian-datepicker>
           <input
             type="text"
-            (change)="filterData($event)"
+            (change)="filterData()"
             [formControl]="dateFromValue"
             class="h-6 w-32 rounded-none border border-solid border-gray-400 bg-gray-50"/>
         </ng-persian-datepicker>
@@ -31,7 +33,7 @@
         <ng-persian-datepicker>
           <input
             type="text"
-            (change)="filterData($event)"
+            (change)="filterData()"
             [formControl]="dateToValue"
             class="h-6 w-32 rounded-none border border-solid border-gray-400 bg-gray-50" />
         </ng-persian-datepicker>
@@ -57,7 +59,7 @@
     <div class="flex mr-2 w-1/4 px-5  items-center">
     <label class="text-sm">وضعیت</label>
     <mat-select class="mr-3 mr-3  bg-grey-lighter border-red mb-3 block h-8 mt-2 appearance-none rounded border py-2  pt-1 text-center text-sm 
-    dark:text-blue-600 bg-gray-50 border-gray-400" (selectionChange)="filterData($event)" [formControl]="toppings" multiple>
+    dark:text-blue-600 bg-gray-50 border-gray-400" (selectionChange)="filterData()" [formControl]="toppings" multiple>
     <mat-option class="text-xs" *ngFor="let topping of toppingList"  [value]="topping.value">{{topping.label}}</mat-option>
     
   </mat-select>
@@ -207,6 +209,13 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
   </table>
   
+  <mat-paginator
+  [length]="totalRecords"
+  [pageSize]="10"
+  [pageSizeOptions]="[5, 10, 25]"
+  aria-label="صفحه"
+  (page)="onPageChange($event)">
+</mat-paginator>
 
   
 

@@ -73,7 +73,6 @@ export class HistoryTableComponent implements OnInit {
         console.log("dd",carData.plaqueS1)
         this.fetchHistoryList(carData.plaqueS1,carData.plaqueS2,carData.plaqueS3,carData.plaqueS4);
 
-       
         this.dataSource.data = carData;
         
         console.log("dd",carData)
@@ -88,7 +87,15 @@ export class HistoryTableComponent implements OnInit {
       console.log("3",this.plaqueS3 )
       this.plaqueS4 = carData.data.plaqueS4;
       console.log("4",this.plaqueS4 )
-    }});
+    
+      this.isReadOnly = true;
+    }else {
+      this.isReadOnly = false;
+    }
+    
+  });
+
+    
 
   }
   fetchHistoryList( plaqueS1:string, plaqueS2:string, plaqueS3:string, plaqueS4:string) {
@@ -108,6 +115,7 @@ export class HistoryTableComponent implements OnInit {
         console.log("4",this.plaqueS4 )
         this.information = response.data.info ? response.data.info.split(';').join('\n') : '';
         this.dataSource.data=response.data.history
+        this.isReadOnly = true;
       },
       (error) => {
         console.error('Error fetching history list:', error);
@@ -140,8 +148,10 @@ export class HistoryTableComponent implements OnInit {
               this.plaqueS4 = response.data.plaqueS4;
               this.information = response.data.info ? response.data.info.split(';').join('\n') : '';
               this.dataSource.data = response.data.history;
+             
               this.isReadOnly = true;
             }
+            
           },
           error: (error) => {
             console.error('خطا در دریافت اطلاعات خودرو:', error);
