@@ -69,7 +69,7 @@ export class reportTableComponent   implements OnInit {
     plaqueS3: '',
     plaqueS4: ''
   };
-  displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','lastInputDate','lastExitDate','actions']
+  displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','status','lastInputDate','lastExitDate','actions']
   dataSource = new MatTableDataSource<any>();
   pageNumber: number = 1; // Default page number
   totalRecords: number = 1000; // Example total record count
@@ -210,7 +210,7 @@ filterData(event:any) {
 
  console.log('Converted size:', selectedPageSize);
   // API call with converted Gregorian dates
-  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, booleanMapping['InParking'], booleanMapping['OutParking'], booleanMapping['Allow'], booleanMapping['DissAllow'], pageNumber, 10).subscribe(
+  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, booleanMapping['InParking'], booleanMapping['OutParking'], booleanMapping['Allow'], booleanMapping['DissAllow'], pageNumber, 100).subscribe(
     (response: any) => {
       console.log('API Response:', response);
       this.dataSource.data = response;
@@ -299,6 +299,22 @@ getPersonTypeTitle(contractType: string): string {
       return 'پرسنل';
     case "Contract":
       return 'قراردادی';
+    default:
+      return '';
+  }
+}
+
+
+getStatusTypeTitle(statusType: string): string {
+  switch (statusType) {
+    case "Outside":
+      return 'خارج پارکینگ';
+    case "Inside":
+      return 'داخل پارکینگ';
+    case "Allow":
+      return 'مجاز';
+    case "DissAllow":
+      return 'غیر مجاز';
     default:
       return '';
   }

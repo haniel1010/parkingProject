@@ -54,9 +54,9 @@
 
     </div>
 
-    <div class="flex mr-7 w-full  items-center">
+    <div class="flex mr-2 w-1/4 px-5  items-center">
     <label class="text-sm">وضعیت</label>
-    <mat-select class="mr-3 w-10 bg-grey-lighter border-red mb-3 block h-8 mt-2 appearance-none rounded border py-2 px-0 xs:p-0  text-center text-sm 
+    <mat-select class="mr-3 mr-3  bg-grey-lighter border-red mb-3 block h-8 mt-2 appearance-none rounded border py-2  pt-1 text-center text-sm 
     dark:text-blue-600 bg-gray-50 border-gray-400" (selectionChange)="filterData($event)" [formControl]="toppings" multiple>
     <mat-option class="text-xs" *ngFor="let topping of toppingList"  [value]="topping.value">{{topping.label}}</mat-option>
     
@@ -155,7 +155,7 @@
     
     <ng-container matColumnDef="contractTypeId">
       <th mat-header-cell *matHeaderCellDef>نوع قرارداد</th>
-      <td mat-cell *matCellDef="let car">{{ car.contractTypeId}}</td>
+      <td mat-cell *matCellDef="let car">{{ getPersonTypeTitle(car.contractTypeId)}}</td>
     </ng-container>
 
     <ng-container matColumnDef="roomCode">
@@ -167,6 +167,11 @@
     <ng-container matColumnDef="parkingUseCount">
       <th mat-header-cell *matHeaderCellDef>تعداد تردد</th>
       <td mat-cell *matCellDef="let car">{{ car.parkingUseCount}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>وضعیت</th>
+      <td mat-cell *matCellDef="let car">{{ getStatusTypeTitle(car.status) }}</td>
     </ng-container>
 
 
