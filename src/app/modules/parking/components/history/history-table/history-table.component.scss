@@ -8,7 +8,7 @@
     border: 2px solid #000; /* خط دور */
     border-radius: 8px; /* گوشه‌های گرد */
     padding: 4px;
-    font-family: Arial, sans-serif;
+    
     font-weight: bold;
     color: #000; /* رنگ متن */
     width: 160px; /* عرض پلاک */
@@ -51,4 +51,5 @@
   input[readonly]:focus, textarea[readonly]:focus ,select[disabled]:focus{
     border-color: #ccc; 
   }
+
   

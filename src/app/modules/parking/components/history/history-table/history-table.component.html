@@ -1,8 +1,8 @@
 
-<div class="relative  bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg" dir="rtl">
+<div class="relative w-full md:flex bg-white px-4 py-4 shadow-md dark:bg-night-900 sm:rounded-lg" dir="rtl">
 
-  <div class=" md:flex  w-full md:gap-x-5 ">
-  <div class="mb-2 w-full md:mt-1 md:w-1/2 flex flex-col items-start">
+  <div class=" md:w-1/2 w-full md:ml-4 md:gap-x-5 ">
+  <div class="mb-2 w-full md:mt-1 md:w-full flex flex-col items-start">
     <label
       class="items-center mb-1 md:mb-2.5 block text-xs font-bold uppercase tracking-wide dark:text-primary-700mb-2"
       for="grid-first-name">
@@ -61,7 +61,7 @@
         name="plaqueS4" />
     </div>
     </div>
-    <div class=" w-full md:w-1/2   flex-col mb-6 md:mb-3 ">
+    <div class=" w-full md:w-full   flex-col mb-6 md:mb-3 ">
       <label for="message" class="my-1 mb-0 md:mb-0  block text-sm font-medium text-gray-900 dark:text-white md:my-0 "
         >اطلاعات</label
       >
@@ -73,17 +73,17 @@
         [readonly]="isReadOnly"
         readonly
         name="information"
-        class="md:w-full  rounded-lg border border-gray-300 mt-1 md:mt-2 md:max-h-full bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
+        class="md:w-full  rounded-lg border border-gray-300 mt-1 md:mt-2 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 dark:focus:border-blue-500 dark:focus:ring-blue-500"
         ></textarea>
     </div>
     </div>
   
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto md:w-full w-full">
   <table
     mat-table
     [dataSource]="dataSource"
-    class="w-full  text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400"
-  >
+    class="w-full text-left text-sm text-gray-500 rtl:text-right dark:text-gray-400"
+  > 
     
 
     <ng-container matColumnDef="fromDate">

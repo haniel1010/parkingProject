@@ -304,6 +304,36 @@
         </div>
       </div>
       
+      <div class="mb-6 flex space-x-30 md:mr-1 lg:mr-1 mr-3  flex items-start md:pt-0 lg:pt-0 pt-2 md:px-2 md:ml-0  ">
+        <div class="items-start  xs:w-1/2 md:w-full md:space-x-6  ">
+           <label class="text-grey-darker mb-2 block text-xs uppercase tracking-wide dark:text-primary-700" for="fromDate">از تاریخ</label>
+           <div class="relative">
+             <ng-persian-datepicker 
+          minaDate="moment().startOf('day')"
+            >
+            <input
+            type="text"
+            
+            [formControl]="dateFromValue"
+            formControlName="fromDate"
+            class="bg-grey-lighter border-grey-lighter  block w-full appearance-none rounded border  md:w-106" />
+          </ng-persian-datepicker>
+           </div>
+         </div>
+      
+         <div class="items-start md:px-3 xs:w-1/2 md:w-full lg:w-full lg:ml-7 lg:mr-10 px-3 lg:px-1">
+           <label class="text-grey-darker mb-2 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="toDate">تا تاریخ</label>
+           <div class="relative">
+             <ng-persian-datepicker>
+              <input
+              type="text"
+              [formControl]="dateToValue"
+              formControlName="toDate"
+              class="bg-grey-lighter border-grey-lighter text-grey-darker block w-full appearance-none rounded border  md:w-106" />
+             </ng-persian-datepicker>
+           </div>
+         </div>
+       </div>
       
       
       

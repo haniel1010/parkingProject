@@ -7,6 +7,10 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PersonType } from 'src/app/shared/enum/PersonType.enum';
 import { CustomDropdownComponent } from "../../../../../shared/components/custom-dropdown/custom-dropdown.component";
 import { forkJoin } from 'rxjs';
+import { FormControl } from '@angular/forms';
+import { NgPersianDatepickerModule } from 'ng-persian-datepicker';
+import moment from 'jalali-moment';
+import { toDate } from 'date-fns';
 
 // تعریف اینترفیس‌های داده‌ها
 interface ApiResponse<T> {
@@ -31,7 +35,7 @@ interface Room {
 
 @Component({
   selector: 'app-edit-car-form',
-  imports: [CommonModule, ReactiveFormsModule, CustomDropdownComponent],
+  imports: [CommonModule, ReactiveFormsModule, CustomDropdownComponent,NgPersianDatepickerModule],
   templateUrl: './edit-car-form.component.html',
   styleUrls: ['./edit-car-form.component.scss']
 })
@@ -52,6 +56,8 @@ export class EditCarFormComponent implements OnInit {
   selectedRoomNumber: number | null = null;
   inputValue: string='';
   editCarForm: FormGroup;
+  dateFromValue = new FormControl();
+  dateToValue = new FormControl();
   alphabetOptions = Object.values(Alphabet);
   personTypeOptions = Object.entries(PersonType).map(([key, value]) => ({ key, value }));
 
@@ -69,6 +75,8 @@ export class EditCarFormComponent implements OnInit {
       contractorName: [''],
       roomCode: [''],
       description: [''],
+      fromDate:[''],
+      toDate:[''],
       plaqueS1: [''],
       plaqueS2: [''],
       plaqueS3: [''],
@@ -133,6 +141,16 @@ export class EditCarFormComponent implements OnInit {
     const contractTypeId = this.contracts.find(contract => contract.text === carData.data.contractTypeId);
     const contractTitleRoom = this.rooms.find(room => room.text === Number(carData.data.contractTitle));
 
+
+    console.log('this',this.convertToPersianDate(carData.data.fromDate))
+    console.log('this',this.convertToPersianDate(carData.data.toDate))
+
+    console.log('thas',carData.data)
+  
+  
+    
+
+
     console.log("Room matched:", contractTitleRoom);
 
     this.editCarForm.patchValue({
@@ -143,10 +161,14 @@ export class EditCarFormComponent implements OnInit {
       roomCode: contractTitleRoom?.value || '',
       ownerName: carData.data.ownerName,
       description: carData.data.description,
+      fromDate:this.convertToPersianDate(carData.data.fromDate),
+      toDate:this.convertToPersianDate(carData.data.toDate),
       plaqueS1: carData.data.plaqueS1,
       plaqueS2: carData.data.plaqueS2,
       plaqueS3: carData.data.plaqueS3,
       plaqueS4: carData.data.plaqueS4
+
+      
     });
 
     this.selectedColorsText = colorTitle?.text || '';
@@ -220,6 +242,11 @@ export class EditCarFormComponent implements OnInit {
     input.value = value;
     this.inputValue = value;
   }
-
+  convertToPersianDate(dateTime: string): string {
+  if(!dateTime) return ''
+  const momentObj = moment(dateTime, 'YYYY/MM/DDTHH:mm:ss.SSS');
+  const persianDate = momentObj.locale('fa').format('YYYY/MM/DD');
+  return persianDate;
+  }
 
 }
