@@ -207,7 +207,7 @@ filterData(pageNumber: number = 0, pageSize: number = 10) {
   this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, booleanMapping['InParking'], booleanMapping['OutParking'], booleanMapping['Allow'], booleanMapping['DissAllow'], pageNumber + 1, pageSize).subscribe(
     (response: any) => {
       console.log('API Response:', response);
-      this.dataSource.data = response;
+      this.dataSource.data = response.data;
       this.totalRecords = response.totalRecords;
     },
     (error) => {
