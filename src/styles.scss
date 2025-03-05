@@ -3,7 +3,14 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 @import 'assets/fonts/iranyekan.css';
-
+* {
+	font-family: iranyekan, 'IRANYekanWeb', sans-serif !important;
+  }
+// :root {
+// 	--mat-sys-body-medium-font: iranyekan, 'IRANYekanWeb', sans-serif !important;
+// 	--mat-table-row-item-label-text-font: iranyekan, 'IRANYekanWeb', sans-serif !important;
+//   }
+  
 @layer base {
 	[type='text'],
 	[type='email'],
@@ -72,9 +79,14 @@ body {
 	}
   
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+body {
+	font-family: iranyekan, 'IRANYekanWeb',  sans-serif !important;
+ }
+// body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 
-.mat-table{
+.mat-mdc-table, .mat-mdc-row, .mat-mdc-cell{
 	font-family: iranyekan, 'IRANYekanWeb',  sans-serif !important; 
+	color: rgb(107 114 128 / var(--tw-text-opacity));
 }
