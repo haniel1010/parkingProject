@@ -62,13 +62,37 @@ export class AllowedListCarTableComponent   implements OnInit {
     
 
     this.data = response.data ;
-  setTimeout(()=>{   
-     $('#carlist').DataTable( {
-      pagingType: 'full_numbers',
-      pageLength: 5,
-      processing: true,
-      lengthMenu : [5, 10, 25],
-  } );
+    setTimeout(() => {
+      let table = $('#carlist').DataTable({
+        pagingType: 'full_numbers',
+        pageLength: 5,
+        processing: true,
+        lengthMenu: [5, 10, 25],
+        language: {
+          paginate: {
+            first: "ابتدا",
+            last: "انتها",
+            next: "بعدی",
+            previous: "قبلی"
+          }
+        }
+      });
+      table.on('order.dt search.dt', function () {
+        table
+          .column(0, { search: 'applied', order: 'applied' }) 
+          .nodes()
+          .each((cell: any, index?: number) => {
+            if (cell && index !== undefined) {
+              cell.innerHTML = (index + 1).toString();
+            }
+          });
+      });
+    
+      table.draw(); 
+  
+    
+     
+    
 const filterLabel = $('<label for="filterSelect" class="labelDropdown dark:text-gray-400 ">وضعیت: </label>')
 .appendTo('#carlist_wrapper .dataTables_length');
 
