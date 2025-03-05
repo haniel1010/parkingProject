@@ -13,7 +13,9 @@ import { ApiService } from 'src/app/api.service';
 @Component({
     selector: '[allowedListCar-table]',
     imports: [CommonModule, RouterOutlet, DataTablesModule, AngularSvgIconModule, RouterLink,],
-    templateUrl: './allowedListCar-table.component.html'
+    templateUrl: './allowedListCar-table.component.html',
+    styleUrls: ['./allowedListCar-table.component.scss'],
+
 })
 export class AllowedListCarTableComponent   implements OnInit {
   title = 'angular17';
