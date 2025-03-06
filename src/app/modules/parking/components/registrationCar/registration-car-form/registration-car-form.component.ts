@@ -52,6 +52,11 @@ export class RegistrationCarFormComponent implements OnInit {
     showTodayButton: true,
     enableTimePicker: false,
   };
+  //متغیر برای نمایش مودال ها
+  isSuccessModalVisible = false;
+  isErrorModalVisible = false;
+  errorMessage = '';
+
   
   constructor( private apiService: ApiService) { }
 
@@ -94,18 +99,36 @@ export class RegistrationCarFormComponent implements OnInit {
       });
     });
   }
+  
   onSubmit() {
+    // بررسی وجود پلاک قبل از ثبت
+    this.apiService.checkPlaqueExists(this.plaqueS1!, this.plaqueS2, this.plaqueS3!, this.plaqueS4!)
+      .subscribe(response => {
+        if (response) {
+          this.errorMessage = 'پلاک قبلاً ثبت شده است';
+          this.isErrorModalVisible = true;
+        } else {
+          // ادامه فرآیند ثبت خودرو
+          this.registerCar();
+        }
+      }, error => {
+        console.error("خطا در بررسی پلاک:", error);
+        // در صورت بروز خطا، ادامه ثبت خودرو
+        this.registerCar();
+      });
+  }
+  
+  // متد  برای ثبت خودرو
+  private registerCar() {
     const currentDate = new Date().toISOString(); // تاریخ فعلی سیستم
-    // تبدیل تاریخ‌های شمسی به میلادی
     const fromDate = this.dateFromValue.value
       ? moment(this.dateFromValue.value, 'jYYYY/jMM/jDD').locale('en').format('YYYY-MM-DD')
       : currentDate;
     const toDate = this.dateToValue.value
       ? moment(this.dateToValue.value, 'jYYYY/jMM/jDD').locale('en').format('YYYY-MM-DD')
       : currentDate;
-
+  
     const formData = {
-      // مثال از ارسال داده‌ها
       code: this.code,
       plaqueS1: this.plaqueS1,
       plaqueS2: this.plaqueS2,
@@ -120,42 +143,21 @@ export class RegistrationCarFormComponent implements OnInit {
       description: this.description,
       fromDate: fromDate,
       toDate: toDate
-      // fromDate: this.fromDate ? this.fromDate : currentDate // انتخاب تاریخ ورودی یا تاریخ سیستم
-
     };
-
+  
     this.apiService.submitCarRegistration(formData).subscribe(response => {
-       // اگر ثبت موفقیت‌آمیز بود
-       this.showModalSuccess();
-       this.resetForm(); // پاک کردن فرم
+      // نمایش مودال موفقیت
+      this.isSuccessModalVisible = true;
+            this.resetForm();
     }, error => {
-      this.showModaUnlSuccess();
-    });
+      console.error("خطا در ثبت خودرو:", error);
+      this.errorMessage = 'اطلاعات صحیح نمی‌باشد';
+      this.isErrorModalVisible = true;
+        });
   }
-  showModalSuccess() {
-    const modal = document.getElementById('popup-modal');
-    if (modal) {
-      modal.classList.remove('hidden');
-       // اضافه کردن رویداد برای بستن مودال
-    modal.querySelectorAll('[data-modal-hide="popup-modal"]').forEach(element => {
-      element.addEventListener('click', () => {
-        modal.classList.add('hidden');
-      });
-    });
-    }
-  }
-  showModaUnlSuccess() {
-    const modal = document.getElementById('error-modal');
-    if (modal) {
-      modal.classList.remove('hidden');
-       // اضافه کردن رویداد برای بستن مودال
-    modal.querySelectorAll('[data-modal-hide="error-modal"]').forEach(element => {
-      element.addEventListener('click', () => {
-        modal.classList.add('hidden');
-      });
-    });
-    }
-  }
+  
+  
+  
   // متد برای پاک کردن فرم
   resetForm() {
     this.code = null;
@@ -172,7 +174,7 @@ export class RegistrationCarFormComponent implements OnInit {
     this.description = '';
     this.dateFromValue.reset();
     this.dateToValue.reset();
-    // this.fromDate = null;
+  
     
   }
 
@@ -198,16 +200,7 @@ export class RegistrationCarFormComponent implements OnInit {
     this.inputValue = value;
   }
 
-  // validateInput1():void{
-  //   if (this.inputValue.length < 2){
-  //     alert('لطفا دو عدد وارد کنید')
-  //   }
-  // }
-  // validateInput2():void{
-  //   if (this.inputValue.length < 3){
-  //     alert('لطفا سه عدد وارد کنید')
-  //   }
-  // }
+ 
 
   onModelChange1(){
     this.data.plaqueS1=this.data.inputValue
@@ -234,29 +227,23 @@ export class RegistrationCarFormComponent implements OnInit {
     inputValue:''
   }
   
-  // @HostListener('document:click', ['$event'])
-  // closeDropdown(event: MouseEvent) {
-  //   const target = event.target as HTMLElement;
-  //   if (!target.closest('.relative')) {
-  //     this.dropdownOpen = null;
-  //   }
-  // }
+
   onCarTypeChange(selectedCarType: any) {
     this.selectedCarTypeText = selectedCarType.text;
-    this.typeId = selectedCarType.value; // افزودن این خط برای تنظیم مقدار typeId
+    this.typeId = selectedCarType.value; 
   }
   
   onColorChange(selectedColor: any) {
     this.selectedColorsText = selectedColor.text;
-    this.selectedColor = selectedColor.value; // افزودن این خط برای تنظیم مقدار selectedColor
+    this.selectedColor = selectedColor.value; 
   }
   onRoomChange(selectedRoom: any) {
     this.selectedColorsText = selectedRoom.text;
-    this.selectedRoomNumber = selectedRoom.value; // افزودن این خط برای تنظیم مقدار selectedColor
+    this.selectedRoomNumber = selectedRoom.value; 
   }
   onContactChange(contract: any) {
     this.selectedContactsText = contract.text;
-    this.selectedContractor = contract.value; // افزودن این خط برای تنظیم مقدار selectedColor
+    this.selectedContractor = contract.value; 
   }
 
 

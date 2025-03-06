@@ -64,6 +64,14 @@ export class ApiService {
     const url = `${this.baseUrl}/Parking`;
     return this.http.post(url, data);
   }
+//api check plaque
+
+  checkPlaqueExists(plaqueS1:Number, plaqueS2: string, plaqueS3: Number, plaqueS4: Number) {
+    const url = `${this.baseUrl}/Car/HasActivePlaque?PlaqueS1=${plaqueS1}&PlaqueS2=${plaqueS2}&PlaqueS3=${plaqueS3}&PlaqueS4=${plaqueS4}`;
+    return this.http.get<boolean>(url);
+  }
+
+  //api create care
   submitCarRegistration(data: any) {
     return this.http.post(`${this.baseUrl}/Car`, data);
   }
