@@ -176,7 +176,7 @@ export class RegistrationCarFormComponent implements OnInit {
     
   }
 
-  onInputChange(event:Event):void{
+  onInputChange(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement,event:Event):void{
     const input=event.target as HTMLInputElement;
 
     let value= input.value.replace(/[^0-9]/g,'')
@@ -185,9 +185,26 @@ export class RegistrationCarFormComponent implements OnInit {
     }
     input.value = value;
     this.inputValue = value;
+    
+    if (
+      (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+      (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+    ) {
+      nextElement.focus();
+    }
+  
   }
 
-  onInputChange2(event:Event):void{
+  moveFocus(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement) {
+    if (
+      (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+      (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+    ) {
+      nextElement.focus();
+    }
+  }
+
+  onInputChange2(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement,event:Event):void{
     const input=event.target as HTMLInputElement;
 
     let value= input.value.replace(/[^0-9]/g,'')
@@ -196,6 +213,31 @@ export class RegistrationCarFormComponent implements OnInit {
     }
     input.value = value;
     this.inputValue = value;
+
+    if (
+      (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+      (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+    ) {
+      nextElement.focus();
+    }
+  }
+
+  onInputChange3(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 2){
+      value = value.slice(0,2)
+    }
+    input.value = value;
+    this.inputValue = value;
+    
+  
+  
+  }
+
+  moveBack(currentElement: HTMLElement, previousElement: HTMLElement) {
+    previousElement.focus();
   }
 
   // validateInput1():void{

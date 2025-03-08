@@ -192,7 +192,19 @@ calculateDuration(fromDate: string, toDate: string): number {
   return to.diff(from, 'days'); 
 }
 
-onInputChange(event:Event):void{
+
+
+moveFocus(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement) {
+  if (
+    (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+    (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+  ) {
+    nextElement.focus();
+  }
+}
+
+
+onInputChange(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement,event:Event):void{
   const input=event.target as HTMLInputElement;
 
   let value= input.value.replace(/[^0-9]/g,'')
@@ -201,9 +213,16 @@ onInputChange(event:Event):void{
   }
   input.value = value;
   this.inputValue = value;
+
+  if (
+    (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+    (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+  ) {
+    nextElement.focus();
+  }
 }
 
-onInputChange2(event:Event):void{
+onInputChange2(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement,event:Event):void{
   const input=event.target as HTMLInputElement;
 
   let value= input.value.replace(/[^0-9]/g,'')
@@ -212,6 +231,26 @@ onInputChange2(event:Event):void{
   }
   input.value = value;
   this.inputValue = value;
+
+  
+  if (
+    (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+    (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+  ) {
+    nextElement.focus();
+  }
+}
+
+onInputChange3(event:Event):void{
+  const input=event.target as HTMLInputElement;
+
+  let value= input.value.replace(/[^0-9]/g,'')
+  if(value.length > 2){
+    value = value.slice(0,2)
+  }
+  input.value = value;
+  this.inputValue = value;
+
 }
 
 onModelChange1(){

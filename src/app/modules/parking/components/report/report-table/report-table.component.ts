@@ -204,9 +204,10 @@ filterData(pageNumber: number = 0, pageSize: number = 10) {
 
  
   // API call with converted Gregorian dates
-  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish, booleanMapping['InParking'], booleanMapping['OutParking'], booleanMapping['Allow'], booleanMapping['DissAllow'], pageNumber + 1, pageSize).subscribe(
+  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish,booleanMapping['Allow'],booleanMapping['DissAllow'],  booleanMapping['InParking'], booleanMapping['OutParking'],  pageNumber + 1, pageSize).subscribe(
     (response: any) => {
       console.log('API Response:', response);
+      console.log('Boolean Mapping:', booleanMapping);
       this.dataSource.data = response.data;
       this.totalRecords = response.totalRecords;
     },

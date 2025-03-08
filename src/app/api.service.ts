@@ -56,7 +56,7 @@ export class ApiService {
   }
   updateCar(id: string, data: any) {
     const url = `${this.baseUrl}/Car/Update?id=${id}`;
-    return this.http.post(url, data);
+    return this.http.put(url, data);
   }
 
   //api entry& exit form

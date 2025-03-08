@@ -51,7 +51,7 @@ export class EditCarFormComponent implements OnInit {
   selectedCarTypeText: string = '';
   selectedColorsText: string = '';
   selectedContactsText: string = '';
-  selectedContractType: string | null = 'Guest';
+  selectedContractType: string | null = null;
   selectedContractor: number | null = null;
   selectedRoomNumber: number | null = null;
   inputValue: string='';
@@ -67,12 +67,12 @@ export class EditCarFormComponent implements OnInit {
     private route: ActivatedRoute
   ) {
     this.editCarForm = this.fb.group({
+      id:[''],
       codeInput: [''],
       colorTitle: [''],
       typeTitle: [''],
       ownerName: [''],
       contractTypeInput: [''],
-      contractorName: [''],
       roomCode: [''],
       description: [''],
       fromDate:[''],
@@ -116,10 +116,7 @@ export class EditCarFormComponent implements OnInit {
         text: item.title
       }));
 
-      this.contracts = (contractors as ApiResponse<Contractor[]>).data.map((item: Contractor) => ({
-        value: item.id,
-        text: item.title
-      }));
+      this.contracts = contractors.data.map((item: Contractor) => ({ value: item.id, text: item.title }));
 
       this.rooms = (rooms as ApiResponse<Room[]>).data.map((item: Room) => ({
         value: item.roomTypeId,
@@ -135,10 +132,14 @@ export class EditCarFormComponent implements OnInit {
   // مقداردهی فرم با داده‌های دریافت‌شده
   private populateFormData(carData: any): void {
     console.log("Rooms list:", this.rooms);
+    console.log("Ro",this.contracts.find(contract => contract.text === carData.data.contractTypeId) );
+
 
     const colorTitle = this.colors.find(color => color.text === carData.data.colorTitle);
     const typeTitle = this.carTypes.find(carType => carType.text === carData.data.typeTitle);
-    const contractTypeId = this.contracts.find(contract => contract.text === carData.data.contractTypeId);
+    
+    const contractType = carData.data.contractTypeId;
+    
     const contractTitleRoom = this.rooms.find(room => room.text === Number(carData.data.contractTitle));
 
 
@@ -154,11 +155,13 @@ export class EditCarFormComponent implements OnInit {
     console.log("Room matched:", contractTitleRoom);
 
     this.editCarForm.patchValue({
+      id: carData.data.id,
       codeInput: carData.data.code,
       colorTitle: colorTitle?.value || '',
       typeTitle: typeTitle?.value || '',
-      contractorName: this.selectedContractType,
+      // contractorName: this.selectedContractType,
       roomCode: contractTitleRoom?.value || '',
+      contractorName: contractType === 'Contract' ? typeTitle?.value || '' : '',
       ownerName: carData.data.ownerName,
       description: carData.data.description,
       fromDate:this.convertToPersianDate(carData.data.fromDate),
@@ -167,22 +170,22 @@ export class EditCarFormComponent implements OnInit {
       plaqueS2: carData.data.plaqueS2,
       plaqueS3: carData.data.plaqueS3,
       plaqueS4: carData.data.plaqueS4
-
+      
       
     });
 
     this.selectedColorsText = colorTitle?.text || '';
     this.selectedCarTypeText = typeTitle?.text || '';
-    this.selectedContactsText = contractTypeId?.text || '';
+   this.selectedContractType = contractType;
     this.selectedRoomNumber = contractTitleRoom?.value || null;
 
     console.log("roomCode after form patch:", this.editCarForm.get('roomCode')?.value);
 
-    if (this.selectedContractType === 'Contract') {
-      this.selectedContractor = contractTypeId?.value || null;
-    } else if (this.selectedContractType === 'Guest') {
-      this.selectedRoomNumber = contractTitleRoom?.value || null;
-    }
+    // if (this.selectedContractType === 'Contract') {
+    //   this.selectedContractor = contractTypeId?.value || null;
+    // } else if (this.selectedContractType === 'Guest') {
+    //   this.selectedRoomNumber = contractTitleRoom?.value || null;
+    // }
   }
 
   // تغییر اتاق انتخاب شده
@@ -197,20 +200,27 @@ export class EditCarFormComponent implements OnInit {
 
   // تغییر طرف قرارداد
   onContactChange(contract: any): void {
-    this.selectedContactsText = contract.text;
-    this.selectedContractor = contract.value;
+     this.selectedContractor = contract.value;
+    this.editCarForm.patchValue({ contractorName: contract.value });
   }
 
   // تغییر نوع قرارداد
   onContractTypeChange(event: Event): void {
     const target = event.target as HTMLSelectElement;
     this.selectedContractType = target.value;
+    this.editCarForm.patchValue({
+      contractorName: target.value === 'Contract' ? this.selectedContractor || '' : '',
+      roomCode: target.value === 'Guest' ? this.selectedRoomNumber || '' : ''
+    });
+    // this.cdr.detectChanges();
   }
 
   // ارسال فرم
   onSubmit(): void {
     if (this.editCarForm.valid) {
-      const carId = '7';
+      const carId = this.editCarForm.value.id;
+      console.log("jj",this.editCarForm.value.id)
+      console.log("kk",this.editCarForm.value)
       this.apiService.updateCar(carId, this.editCarForm.value).subscribe({
         next: (response) => {
           console.log('Car updated successfully:', response);
@@ -249,4 +259,92 @@ export class EditCarFormComponent implements OnInit {
   return persianDate;
   }
 
+  //  onSubmit1() {
+  //     const currentDate = new Date().toISOString(); // تاریخ فعلی سیستم
+  //     // تبدیل تاریخ‌های شمسی به میلادی
+  //     const fromDate = this.dateFromValue.value
+  //       ? moment(this.dateFromValue.value, 'jYYYY/jMM/jDD').locale('en').format('YYYY-MM-DD')
+  //       : currentDate;
+  //     const toDate = this.dateToValue.value
+  //       ? moment(this.dateToValue.value, 'jYYYY/jMM/jDD').locale('en').format('YYYY-MM-DD')
+  //       : currentDate;
+  
+  //     const formData = {
+  //       // مثال از ارسال داده‌ها
+  //       code: this.code,
+  //       plaqueS1: this.plaqueS1,
+  //       plaqueS2: this.plaqueS2,
+  //       plaqueS3: this.plaqueS3,
+  //       plaqueS4: this.plaqueS4,
+  //       typeId: this.typeId,
+  //       colorId: this.selectedColor,
+  //       ownerName: this.selectedOwner,
+  //       contractTypeId: this.selectedContractType,
+  //       contractorId: this.selectedContractor,
+  //       roomId: this.selectedRoomNumber,
+  //       description: this.description,
+  //       fromDate: fromDate,
+  //       toDate: toDate
+  //       // fromDate: this.fromDate ? this.fromDate : currentDate // انتخاب تاریخ ورودی یا تاریخ سیستم
+  
+  //     };
+  
+  //     this.apiService.submitCarRegistration(formData).subscribe(response => {
+  //        // اگر ثبت موفقیت‌آمیز بود
+  //        this.showModalSuccess();
+  //        this.resetForm(); // پاک کردن فرم
+  //     }, error => {
+  //       this.showModaUnlSuccess();
+  //     });
+  //   }
+
+
+
+    // showModalSuccess() {
+    //   const modal = document.getElementById('popup-modal');
+    //   if (modal) {
+    //     modal.classList.remove('hidden');
+    //      // اضافه کردن رویداد برای بستن مودال
+    //   modal.querySelectorAll('[data-modal-hide="popup-modal"]').forEach(element => {
+    //     element.addEventListener('click', () => {
+    //       modal.classList.add('hidden');
+    //     });
+    //   });
+    //   }
+    // }
+    // showModaUnlSuccess() {
+    //   const modal = document.getElementById('error-modal');
+    //   if (modal) {
+    //     modal.classList.remove('hidden');
+    //      // اضافه کردن رویداد برای بستن مودال
+    //   modal.querySelectorAll('[data-modal-hide="error-modal"]').forEach(element => {
+    //     element.addEventListener('click', () => {
+    //       modal.classList.add('hidden');
+    //     });
+    //   });
+    //   }
+    // }
+    // // متد برای پاک کردن فرم
+    // resetForm() {
+    //   this.code = null;
+    //   this.plaqueS1 = null;
+    //   this.plaqueS2 = '';
+    //   this.plaqueS3 = null;
+    //   this.plaqueS4 = null;
+    //   this.typeId = null;
+    //   this.selectedColor = null;
+    //   this.selectedOwner = null;
+    //   this.selectedContractType = null;
+    //   this.selectedContractor = null;
+    //   this.selectedRoomNumber = null;
+    //   this.description = '';
+    //   this.dateFromValue.reset();
+    //   this.dateToValue.reset();
+    //   // this.fromDate = null;
+      
+    // }
+  
+
+
+    
 }

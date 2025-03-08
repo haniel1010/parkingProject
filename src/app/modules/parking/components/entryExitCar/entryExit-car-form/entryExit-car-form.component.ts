@@ -152,8 +152,18 @@ export class EntryExitCarFormComponent {
       });
     }
   }
+
+  moveFocus(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement) {
+    if (
+      (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+      (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+    ) {
+      nextElement.focus();
+    }
+  }
+
   
-  onInputChange(event:Event):void{
+  onInputChange(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement,event:Event):void{
     const input=event.target as HTMLInputElement;
 
     let value= input.value.replace(/[^0-9]/g,'')
@@ -162,9 +172,16 @@ export class EntryExitCarFormComponent {
     }
     input.value = value;
     this.inputValue = value;
+
+    if (
+      (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+      (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+    ) {
+      nextElement.focus();
+    }
   }
 
-  onInputChange2(event:Event):void{
+  onInputChange2(currentElement: HTMLInputElement | HTMLSelectElement, nextElement: HTMLElement,event:Event):void{
     const input=event.target as HTMLInputElement;
 
     let value= input.value.replace(/[^0-9]/g,'')
@@ -173,8 +190,27 @@ export class EntryExitCarFormComponent {
     }
     input.value = value;
     this.inputValue = value;
+
+    if (
+      (currentElement instanceof HTMLInputElement && currentElement.value.length === currentElement.maxLength) ||
+      (currentElement instanceof HTMLSelectElement && currentElement.value !== '') // Ensure a selection was made
+    ) {
+      nextElement.focus();
+    }
   }
 
+
+  onInputChange3(event:Event):void{
+    const input=event.target as HTMLInputElement;
+
+    let value= input.value.replace(/[^0-9]/g,'')
+    if(value.length > 2){
+      value = value.slice(0,2)
+    }
+    input.value = value;
+    this.inputValue = value;
+
+  }
   // validateInput1():void{
   //   if (this.inputValue.length < 2){
   //     alert('لطفا دو عدد وارد کنید')

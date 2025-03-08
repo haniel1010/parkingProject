@@ -17,7 +17,9 @@
         maxlength="3"
         placeholder=""
         [(ngModel)]="plaqueS1"
-        (input)="onInputChange($event)"
+        maxlength="2"
+        #input1
+        (input)="onInputChange(input1,select2,$event)"
         [readonly]="isReadOnly"
         (ngModelChange)="onModelChange1()" 
         name="plaqueS1" 
@@ -29,6 +31,7 @@
         style="margin-right: 0px !important"
         id="grid-dropdown"
         name="grid-dropdown"
+        #select2 (change)="moveFocus(select2, input3)" 
         [(ngModel)]="plaqueS2" 
         [disabled]="isReadOnly" 
         [ngClass]="{'bg-gray-300  cursor-not-allowed': isReadOnly}">
@@ -44,7 +47,9 @@
         type="text"
         placeholder="" 
         [(ngModel)]="plaqueS3"
-        (input)="onInputChange2($event)"
+        maxlength="3"
+        #input3
+        (input)="onInputChange2(input3,input4,$event)"
         [readonly]="isReadOnly"
         (ngModelChange)="onModelChange2()"  name="plaqueS3"/>
 
@@ -54,7 +59,9 @@
         type="text"
         placeholder=""
         [(ngModel)]="plaqueS4" 
-        (input)="onInputChange($event)"
+        maxlength="2"
+        #input4
+        (input)="onInputChange3($event)"
         [readonly]="isReadOnly"
         (ngModelChange)="checkAndFetchCarData()" 
         (blur)="checkAndFetchCarData()"
