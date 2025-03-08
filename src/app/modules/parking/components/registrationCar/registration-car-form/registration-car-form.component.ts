@@ -9,6 +9,7 @@ import  moment from 'jalali-moment';
 import { FormControl } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import{CustomDropdownComponent } from 'src/app/shared/components/custom-dropdown/custom-dropdown.component'
+import { CheckPlaqueResponse } from './check-plaque-response.model';
 
 @Component({
     selector: 'app-registration-car-form',
@@ -103,20 +104,18 @@ export class RegistrationCarFormComponent implements OnInit {
   onSubmit() {
     // بررسی وجود پلاک قبل از ثبت
     this.apiService.checkPlaqueExists(this.plaqueS1!, this.plaqueS2, this.plaqueS3!, this.plaqueS4!)
-      .subscribe(response => {
-        if (response) {
-          this.errorMessage = 'پلاک قبلاً ثبت شده است';
-          this.isErrorModalVisible = true;
-        } else {
-          // ادامه فرآیند ثبت خودرو
-          this.registerCar();
-        }
-      }, error => {
-        console.error("خطا در بررسی پلاک:", error);
-        // در صورت بروز خطا، ادامه ثبت خودرو
+    .subscribe((response: CheckPlaqueResponse) => {
+      if (response.data) { // بدون خطا
+        this.errorMessage = 'پلاک قبلاً ثبت شده است';
+        this.isErrorModalVisible = true;
+      } else {
         this.registerCar();
-      });
-  }
+      }
+    }, error => {
+      console.error("خطا در بررسی پلاک:", error);
+      this.registerCar();
+    });
+}
   
   // متد  برای ثبت خودرو
   private registerCar() {
