@@ -5,8 +5,8 @@
   
   dir="rtl">
   <div class="mb-3 flex 
-  md:gap-x-0 gap-x-1   items-start md:pt-0 lg:pt-0 pt-2 md:px-2 md:ml-0 ">
-    <div class="flex gap-x-1 items-center w-1/2 md:px-3 ">
+  md:gap-x-0 gap-x-1    items-start md:pt-0 lg:pt-0 pt-2 md:px-2 md:ml-0 ">
+    <div class="flex gap-x-1  items-center w-1/2 md:px-3 ">
       <label
         class="text-grey-darker  text-xs font-bold uppercase tracking-wide dark:text-primary-700"
         for="grid-first-name">
@@ -46,21 +46,21 @@
 
 
     <div class="mb-3 flex 
-    gap-x-1  md:gap-x-28 lg:gap-x-28 md:mr-3  items-start md:pt-0 lg:pt-0 pt-2 md:px-2 md:ml-0">
+    md:gap-x-0  xs:space-x-30 px-0 xs:px-2    items-center  md:pt-0 lg:pt-0 pt-2 md:px-2 md:ml-0 ">
   
   
 
 
-    <div class="flex items-center gap-x-1  md:gap-x-2 lg:mr-1 xs:mr-1 w-1/2 md:w-1/3 md:mr-2 ">
-      <mat-label class="font-size:4px   items-start text-grey-darker md:text-sm text-xs  uppercase tracking-wide dark:text-primary-700  ">جستجو</mat-label>
-      <input class=" bg-grey-lighter ml-1 w-full md:w-2/3  border-red mb-3 block h-8  mt-2 appearance-none  rounded border  text-center text-sm border-gray-400
+    <div class="flex gap-x-1 w-1/2 lg:w-1/4 items-center xs:w-1/2 md:px-5 lg:px-3 px-0 lg:px-4 lg:ml-1">
+      <mat-label class="font-size:4px   items-start text-grey-darker md:text-sm text-xs  uppercase tracking-wide dark:text-primary-700">جستجو</mat-label>
+      <input  class="h-8 w-2/3 xs:w-2/3 border md:w-3/4 border-gray-400 bg-gray-50 appearance-none  rounded border  text-center text-sm border-gray-400
       dark:text-blue-600 bg-gray-50" (keyup)="applyFilter($event)" placeholder="" >
 
     </div>
 
-    <div class="flex gap-x-1 lg:ml-8 md:gap-x-0 md:mr-1  mb-1 lg:gap-x-1 w-1/2 mr-2 lg:mr-12 md:w-1/3 items-center ">
-    <label class="md:text-sm ml-2 lg:ml-0 text-xs items-start">وضعیت</label>
-    <mat-select class="bg-grey-lighter border-red mb-3 md:ml-2.5 w-full block h-8 mt-2  appearance-none rounded border py-2  pt-1 text-center text-sm 
+    <div class="flex mb-1  w-1/2 xs:w-1/2 mr-5  gap-x-1 items-center md:px-5 lg:w-1/4 lg:px-8  px-0 md:px-6  items-center ">
+    <label class="lg:ml-0 text-xs items-start">وضعیت</label>
+    <mat-select class="bg-grey-lighter border-red h-8 w-3/4 xs:w-1/2 border  border-solid  md:w-3/4 appearance-none rounded border py-2  pt-1 text-center overflow-x-auto text-xs 
     dark:text-blue-600 bg-gray-50 border-gray-400  " (selectionChange)="filterData()" [formControl]="toppings" multiple>
     <mat-option class="text-xs" *ngFor="let topping of toppingList"  [value]="topping.value">{{topping.label}}</mat-option>
     

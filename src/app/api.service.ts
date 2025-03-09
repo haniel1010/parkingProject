@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../environments/environment'
+import { Observable } from 'rxjs';
+import { CheckPlaqueResponse } from './modules/parking/components/registrationCar/registration-car-form/check-plaque-response.model';
 
 
 @Injectable({
@@ -46,10 +48,7 @@ export class ApiService {
     return this.http.get(url);
   }
   
-  // getCarAllReport(){
-  //   const url = `${this.baseUrl}/Parking`;
-  //   return this.http.get(url);
-  // }
+  
   getCarHistoryById(carId: number){
     const url = `${this.baseUrl}/Parking/${carId}`;
     return this.http.get(url);
@@ -64,6 +63,14 @@ export class ApiService {
     const url = `${this.baseUrl}/Parking`;
     return this.http.post(url, data);
   }
+//api check plaque
+
+checkPlaqueExists(plaqueS1:Number , plaqueS2: string, plaqueS3: Number, plaqueS4: Number): Observable<CheckPlaqueResponse> {
+  return this.http.get<CheckPlaqueResponse>(`${this.baseUrl}/Car/HasActivePlaque?PlaqueS1=${plaqueS1}&PlaqueS2=${plaqueS2}&PlaqueS3=${plaqueS3}&PlaqueS4=${plaqueS4}`);
+}
+
+
+  //api create care
   submitCarRegistration(data: any) {
     return this.http.post(`${this.baseUrl}/Car`, data);
   }

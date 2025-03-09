@@ -24,11 +24,26 @@
       <tr
         *ngFor="let car of data; let i = index"
         class="border-b odd:bg-white even:bg-gray-50 dark:border-gray-700 odd:dark:bg-gray-900 even:dark:bg-gray-800">
-        <td class="rtl:text-center">{{ i + 1 }}</td>
+        <!-- <td class="rtl:text-center">{{ i + 1 }}</td> -->
+        <td class="rtl:text-center"></td>
         <td class="rtl:text-center">{{ car.code }}</td>
         <td class="hidden rtl:text-center">{{ car.status }}</td>
         <td class="hidden rtl:text-center">{{ car.description }}</td>
-        <td class="rtl:text-center">{{ concat(car.plaqueS1, car.plaqueS2,car.plaqueS3,car.plaqueS4) }}</td>
+        <!-- <td class="rtl:text-center">{{ concat(car.plaqueS1, car.plaqueS2,car.plaqueS3,car.plaqueS4) }}</td> -->
+        <td class="rtl:text-center">
+          <div class="plate">
+            <div class="plate-part">
+              <div class="plate-header">ایران</div>
+              <div class="plate-section">{{ car.plaqueS1 }}</div>
+            </div>
+            <div class="plate-divider"></div>
+            <div class="plate-section">{{ car.plaqueS3 }}</div>
+           
+            <div class="plate-section">{{ car.plaqueS2 }}</div>
+           
+            <div class="plate-section">{{ car.plaqueS4 }}</div>
+          </div>
+        </td>
 
         <td class="rtl:text-center">{{ car.ownerName }}</td>
         <td class="rtl:text-center">{{ car.typeTitle }}</td>
