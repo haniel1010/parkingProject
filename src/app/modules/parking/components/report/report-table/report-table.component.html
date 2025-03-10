@@ -211,13 +211,9 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
   </table>
   
-  <mat-paginator
-  [length]="totalRecords"
-  [pageSize]="10"
-  [pageSizeOptions]="[5, 10, 25]"
-  aria-label="صفحه"
-  (page)="onPageChange($event)">
-</mat-paginator>
+  <div dir="rtl">
+    <mat-paginator  [length]="totalItems" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)"></mat-paginator>
+  </div>
 
   </div>
   

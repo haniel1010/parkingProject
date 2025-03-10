@@ -1,4 +1,7 @@
 import { enableProdMode, importProvidersFrom } from '@angular/core'
+import { registerLocaleData } from '@angular/common';
+import localeFa from '@angular/common/locales/fa';
+
 
 
 
@@ -15,6 +18,8 @@ if (environment.production) {
         selfXSSWarning();
     }
 }
+
+registerLocaleData(localeFa);
 
 bootstrapApplication(AppComponent, {
     providers: [importProvidersFrom(BrowserModule, AppRoutingModule), provideAnimationsAsync()]
