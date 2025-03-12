@@ -1,5 +1,5 @@
 
-import { Component,AfterViewInit  ,OnInit, ViewChild,ElementRef} from '@angular/core';
+import { Component,AfterViewInit  ,OnInit, ViewChild,ElementRef,ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import {DataTablesModule} from 'angular-datatables';
@@ -43,7 +43,8 @@ import { map } from 'rxjs/operators';
         MatInputModule],
     templateUrl: '././report-table.component.html',
     styleUrls: ['./report-table.component.scss'],
-    providers: [{ provide: MatPaginatorIntl, useValue: getPersianPaginatorIntl() }]
+    providers: [{ provide: MatPaginatorIntl, useValue: getPersianPaginatorIntl() }],
+    encapsulation: ViewEncapsulation.None, 
   
 })
 

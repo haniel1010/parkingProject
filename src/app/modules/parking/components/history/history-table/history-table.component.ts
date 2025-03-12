@@ -12,9 +12,10 @@ import { Router } from '@angular/router';
 import { ApiService } from 'src/app/api.service';
 import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginatorIntl } from '@angular/material/paginator';
 
 
 @Component({
@@ -22,12 +23,13 @@ import { MatTableDataSource } from '@angular/material/table';
     standalone: true,
     templateUrl: './history-table.component.html',
     styleUrls: ['./history-table.component.scss'],
-    imports: [CommonModule, RouterOutlet, DataTablesModule, AngularSvgIconModule, RouterLink,  CommonModule,
+    imports: [CommonModule, RouterOutlet, DataTablesModule, AngularSvgIconModule, RouterLink,MatPaginator,  CommonModule,
       FormsModule,
       MatTableModule,
       MatProgressSpinnerModule,
       MatPaginatorModule,
-      MatSortModule]
+      MatSortModule],
+   
 })
 export class HistoryTableComponent implements OnInit {
 
@@ -43,6 +45,8 @@ export class HistoryTableComponent implements OnInit {
   isLoading: boolean=false ;
   displayedColumns: string[] = ['fromDate', 'toDate', 'duration', 'cost', 'description']
   dataSource = new MatTableDataSource<any>(); // اضافه کردن dataSource
+
+
 
   persianAlphabetArray: string[] = ['الف', 'ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'ژ', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ه', 'ی'];
 
@@ -95,6 +99,8 @@ export class HistoryTableComponent implements OnInit {
     
   });
 
+  
+
     
 
   }
@@ -116,6 +122,7 @@ export class HistoryTableComponent implements OnInit {
         this.information = response.data.info ? response.data.info.split(';').join('\n') : '';
         this.dataSource.data=response.data.history
         this.isReadOnly = true;
+         
       },
       (error) => {
         console.error('Error fetching history list:', error);
@@ -128,6 +135,9 @@ export class HistoryTableComponent implements OnInit {
 
     
   }
+
+
+  
 
   checkAndFetchCarData() {
     console.log('checkAndFetchCarData اجرا شد');
@@ -281,3 +291,6 @@ data3={
 
 
 }
+
+
+
