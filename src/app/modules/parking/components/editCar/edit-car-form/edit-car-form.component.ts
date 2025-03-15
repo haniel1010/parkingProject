@@ -166,27 +166,24 @@ export class EditCarFormComponent implements OnInit {
       this.selectedColorsText = data.colorTitle;
       this.selectedContractType = data.contractTypeId;
 
-      // تنظیم مقادیر وابسته به نوع قرارداد
-      switch (data.contractTypeId) {
-        case 'Guest':
-          this.selectedRoomNumber = data.roomId;
-          this.editCarForm.patchValue({
-            roomCode: data.roomCode || data.roomId
-          });
-          break;
+      // تنظیم مقادیر وابسته به نوع قرارداد با تاخیر کوتاه
+      setTimeout(() => {
+        switch (data.contractTypeId) {
+          case 'Guest':
+            this.editCarForm.patchValue({
+              roomCode: data.roomId?.toString()
+            });
+            this.selectedRoomNumber = data.roomId;
+            break;
 
-        case 'Contract':
-          this.selectedContractor = data.contractorId;
-          this.editCarForm.patchValue({
-            contractorName: data.contractorId
-          });
-          break;
-
-        case 'Personel':
-          this.selectedRoomNumber = null;
-          this.selectedContractor = null;
-          break;
-      }
+          case 'Contract':
+            this.editCarForm.patchValue({
+              contractorName: data.contractorId?.toString()
+            });
+            this.selectedContractor = data.contractorId;
+            break;
+        }
+      }, 0);
 
       // تنظیم مقادیر تاریخ به صورت جداگانه
       if (data.fromDate && data.fromDate !== '0001-01-01T00:00:00') {
@@ -220,19 +217,17 @@ export class EditCarFormComponent implements OnInit {
   }
 
   // تغییر اتاق انتخاب شده
-  onRoomChange(selectedRoom: any): void {
-    console.log("Selected Room:", selectedRoom);
-    this.selectedRoomNumber = selectedRoom.value;
-    this.editCarForm.patchValue({
-      roomCode: selectedRoom.value
-    });
-    console.log("roomCode after room change:", this.editCarForm.get('roomCode')?.value);
+  onRoomChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.selectedRoomNumber = Number(select.value);
+    console.log("Selected Room:", this.selectedRoomNumber);
   }
 
   // تغییر طرف قرارداد
-  onContactChange(contract: any): void {
-     this.selectedContractor = contract.value;
-    this.editCarForm.patchValue({ contractorName: contract.value });
+  onContactChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.selectedContractor = Number(select.value);
+    console.log("Selected Contractor:", this.selectedContractor);
   }
 
   // تغییر نوع قرارداد

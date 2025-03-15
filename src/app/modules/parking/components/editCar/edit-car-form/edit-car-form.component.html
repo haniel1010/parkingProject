@@ -270,15 +270,16 @@
           <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="contractType">نوع قرارداد</label>
           
           <div class="relative">
-            <select class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block md:w-full appearance-none rounded border py-3 px-4 " 
-            id="contractType"
-            formControlName="contractorName"
-            (change)="onContractTypeChange($event)"
+            <select 
+              class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block md:w-full appearance-none rounded border py-3 px-4" 
+              id="contractType"
+              formControlName="contractTypeInput"
+              (change)="onContractTypeChange($event)"
             >
-              <option value="" disabled selected>نوع قرارداد را انتخاب کنید</option>
+              <option value="">انتخاب کنید</option>
               <option value="Guest">مهمان</option>
-              <option value="Personel">پرسنل</option>
               <option value="Contract">قراردادی</option>
+              <option value="Personel">پرسنل</option>
             </select>
           </div>
         </div>
@@ -286,21 +287,34 @@
         <div class="items-start px-3 md:w-1/2 lg:w-1/2 mb-3 md:mr-2  " *ngIf="selectedContractType && selectedContractType === 'Contract'" >
           <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700 " for="grid-first-name">طرف قرارداد</label>
          
-          <app-custom-dropdown
-          [options]="contracts"
-          (selectionChange)="onContactChange($event)"
-          placeholder="انتخاب کنید">
-        </app-custom-dropdown>
+          <div class="relative">
+            <select 
+              class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block md:w-full appearance-none rounded border py-3 px-4" 
+              formControlName="contractorName"
+              (change)="onContactChange($event)"
+            >
+              <option value="">انتخاب طرف قرارداد</option>
+              <option *ngFor="let contract of contracts" [value]="contract.value">
+                {{contract.text}}
+              </option>
+            </select>
+          </div>
         </div>
         <div class="items-start px-3 md:w-1/2  lg:w-1/2  mb-3 md:mr-2"  *ngIf="selectedContractType && selectedContractType === 'Guest'">
           <label class="text-grey-darker mb-3 block text-xs font-bold uppercase tracking-wide dark:text-primary-700" for="grid-first-name">شماره اتاق</label>
          
-          <app-custom-dropdown
-        [options]="rooms"
-        (selectionChange)="onRoomChange($event)"
-        placeholder="انتخاب کنید"
-        formControlName="roomCode">
-      </app-custom-dropdown>
+          <div class="relative">
+            <select 
+              class="custom-select bg-grey-lighter border-grey-lighter text-grey-darker block md:w-full appearance-none rounded border py-3 px-4" 
+              formControlName="roomCode"
+              (change)="onRoomChange($event)"
+            >
+              <option value="">انتخاب اتاق</option>
+              <option *ngFor="let room of rooms" [value]="room.value">
+                {{room.text}}
+              </option>
+            </select>
+          </div>
         </div>
       </div>
       
