@@ -138,17 +138,20 @@ convertToPersianDate(dateTime: string): string {
 }
 //function redirect to page edit
 editCar(carId: string): void {
-  this.apiService.getCarById(carId).subscribe(
-      (response: any) => {
-        // this.router.navigate(['/parking/editCar'], { queryParams: { carData: JSON.stringify(response) } });
-        this.apiService.setCarData(response); // ذخیره داده‌ها در سرویس
-        this.router.navigate(['/parking/editCar']); // ریدایرکت به صفحه ویرایش
-      },
-      (error) => {
-        console.error('Error fetching car data:', error);
-        // Handle error and display a user-friendly message
+  this.apiService.getCarById(carId).subscribe({
+    next: (response: any) => {
+      console.log('Car data received:', response); // برای دیباگ
+      if (response && response.data) {
+        this.apiService.setCarData(response);
+        this.router.navigate(['/parking/editCar']);
+      } else {
+        console.error('Invalid response format:', response);
       }
-    );
+    },
+    error: (error) => {
+      console.error('Error fetching car data:', error);
+    }
+  });
 }
 
 

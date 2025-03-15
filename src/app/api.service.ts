@@ -10,7 +10,7 @@ import { CheckPlaqueResponse } from './modules/parking/components/registrationCa
 })
 export class ApiService {
   private baseUrl: string = environment.apiBaseUrl;
-  private carData: any; // متغیر برای ذخیره داده‌ها
+  private carData: any = null;
 
 
   constructor(private http: HttpClient) { }
@@ -39,7 +39,7 @@ export class ApiService {
     const url = `${this.baseUrl}/Car`;
     return this.http.get(url);
   }
-  getCarById(carId: string){
+  getCarById(carId: string): Observable<any> {
     const url = `${this.baseUrl}/Car/${carId}`;
     return this.http.get(url);
   }
@@ -89,11 +89,13 @@ getCarByHistory(fromDate: string, toDate: string, Allow: boolean, DissAllow: boo
 
  // متد برای ذخیره کردن داده‌ها
  setCarData(data: any): void {
+  console.log('Setting car data:', data);
   this.carData = data;
 }
 
 // متد برای گرفتن داده‌ها
 getCarData(): any {
+  console.log('Getting car data:', this.carData);
   return this.carData;
 }
 

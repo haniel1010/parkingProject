@@ -67,16 +67,17 @@ export class EditCarFormComponent implements OnInit {
     private route: ActivatedRoute
   ) {
     this.editCarForm = this.fb.group({
-      id:[''],
+      id: [''],
       codeInput: [''],
       colorTitle: [''],
       typeTitle: [''],
       ownerName: [''],
       contractTypeInput: [''],
+      contractorName: [''],
       roomCode: [''],
       description: [''],
-      fromDate:[''],
-      toDate:[''],
+      fromDate: [''],
+      toDate: [''],
       plaqueS1: [''],
       plaqueS2: [''],
       plaqueS3: [''],
@@ -88,8 +89,12 @@ export class EditCarFormComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     await this.loadInitialData();
     const carData = this.apiService.getCarData();
-    if (carData) {
+    console.log('Car data in form:', carData); // برای دیباگ
+    
+    if (carData && carData.data) {
       this.populateFormData(carData);
+    } else {
+      console.error('No car data available');
     }
   }
 
@@ -131,61 +136,87 @@ export class EditCarFormComponent implements OnInit {
 
   // مقداردهی فرم با داده‌های دریافت‌شده
   private populateFormData(carData: any): void {
-    console.log("Rooms list:", this.rooms);
-    console.log("Ro",this.contracts.find(contract => contract.text === carData.data.contractTypeId) );
+    try {
+      const data = carData.data;
+      console.log('Raw data received:', data);
 
+      // ریست کردن فرم و مقادیر انتخاب شده
+      this.editCarForm.reset();
 
-    const colorTitle = this.colors.find(color => color.text === carData.data.colorTitle);
-    const typeTitle = this.carTypes.find(carType => carType.text === carData.data.typeTitle);
-    
-    const contractType = carData.data.contractTypeId;
-    
-    const contractTitleRoom = this.rooms.find(room => room.text === Number(carData.data.contractTitle));
+      // تنظیم مقادیر پایه فرم
+      const formData = {
+        id: data.id,
+        codeInput: data.code,
+        plaqueS1: data.plaqueS1,
+        plaqueS2: data.plaqueS2,
+        plaqueS3: data.plaqueS3,
+        plaqueS4: data.plaqueS4,
+        typeTitle: data.typeId,
+        colorTitle: data.colorId,
+        ownerName: data.ownerName,
+        contractTypeInput: data.contractTypeId,
+        description: data.description || ''
+      };
 
+      // اعمال مقادیر پایه به فرم
+      this.editCarForm.patchValue(formData);
 
-    console.log('this',this.convertToPersianDate(carData.data.fromDate))
-    console.log('this',this.convertToPersianDate(carData.data.toDate))
+      // تنظیم مقادیر dropdown ها
+      this.selectedCarTypeText = data.typeTitle;
+      this.selectedColorsText = data.colorTitle;
+      this.selectedContractType = data.contractTypeId;
 
-    console.log('thas',carData.data)
-  
-  
-    
+      // تنظیم مقادیر وابسته به نوع قرارداد
+      switch (data.contractTypeId) {
+        case 'Guest':
+          this.selectedRoomNumber = data.roomId;
+          this.editCarForm.patchValue({
+            roomCode: data.roomCode || data.roomId
+          });
+          break;
 
+        case 'Contract':
+          this.selectedContractor = data.contractorId;
+          this.editCarForm.patchValue({
+            contractorName: data.contractorId
+          });
+          break;
 
-    console.log("Room matched:", contractTitleRoom);
+        case 'Personel':
+          this.selectedRoomNumber = null;
+          this.selectedContractor = null;
+          break;
+      }
 
-    this.editCarForm.patchValue({
-      id: carData.data.id,
-      codeInput: carData.data.code,
-      colorTitle: colorTitle?.value || '',
-      typeTitle: typeTitle?.value || '',
-      // contractorName: this.selectedContractType,
-      roomCode: contractTitleRoom?.value || '',
-      contractorName: contractType === 'Contract' ? typeTitle?.value || '' : '',
-      ownerName: carData.data.ownerName,
-      description: carData.data.description,
-      fromDate:this.convertToPersianDate(carData.data.fromDate),
-      toDate:this.convertToPersianDate(carData.data.toDate),
-      plaqueS1: carData.data.plaqueS1,
-      plaqueS2: carData.data.plaqueS2,
-      plaqueS3: carData.data.plaqueS3,
-      plaqueS4: carData.data.plaqueS4
-      
-      
-    });
+      // تنظیم مقادیر تاریخ به صورت جداگانه
+      if (data.fromDate && data.fromDate !== '0001-01-01T00:00:00') {
+        const fromDate = this.convertToPersianDate(data.fromDate);
+        this.dateFromValue.setValue(fromDate);
+        this.editCarForm.patchValue({ fromDate });
+      }
 
-    this.selectedColorsText = colorTitle?.text || '';
-    this.selectedCarTypeText = typeTitle?.text || '';
-   this.selectedContractType = contractType;
-    this.selectedRoomNumber = contractTitleRoom?.value || null;
+      if (data.toDate && data.toDate !== '0001-01-01T00:00:00') {
+        const toDate = this.convertToPersianDate(data.toDate);
+        this.dateToValue.setValue(toDate);
+        this.editCarForm.patchValue({ toDate });
+      }
 
-    console.log("roomCode after form patch:", this.editCarForm.get('roomCode')?.value);
+      // لاگ برای بررسی مقادیر نهایی
+      console.log('Form state after population:', {
+        formValues: this.editCarForm.value,
+        selectedContractType: this.selectedContractType,
+        selectedRoomNumber: this.selectedRoomNumber,
+        selectedContractor: this.selectedContractor,
+        dateFrom: this.dateFromValue.value,
+        dateTo: this.dateToValue.value
+      });
 
-    // if (this.selectedContractType === 'Contract') {
-    //   this.selectedContractor = contractTypeId?.value || null;
-    // } else if (this.selectedContractType === 'Guest') {
-    //   this.selectedRoomNumber = contractTitleRoom?.value || null;
-    // }
+    } catch (error) {
+      console.error('Error in populateFormData:', error);
+      if (error instanceof Error) {
+        console.error('Stack:', error.stack);
+      }
+    }
   }
 
   // تغییر اتاق انتخاب شده
@@ -208,11 +239,17 @@ export class EditCarFormComponent implements OnInit {
   onContractTypeChange(event: Event): void {
     const target = event.target as HTMLSelectElement;
     this.selectedContractType = target.value;
+    
+    // ریست کردن مقادیر قبلی
+    this.selectedRoomNumber = null;
+    this.selectedContractor = null;
+    
     this.editCarForm.patchValue({
-      contractorName: target.value === 'Contract' ? this.selectedContractor || '' : '',
-      roomCode: target.value === 'Guest' ? this.selectedRoomNumber || '' : ''
+      contractorName: null,
+      roomCode: null
     });
-    // this.cdr.detectChanges();
+
+    console.log('Contract type changed to:', this.selectedContractType);
   }
 
   // ارسال فرم
@@ -253,10 +290,18 @@ export class EditCarFormComponent implements OnInit {
     this.inputValue = value;
   }
   convertToPersianDate(dateTime: string): string {
-  if(!dateTime) return ''
-  const momentObj = moment(dateTime, 'YYYY/MM/DDTHH:mm:ss.SSS');
-  const persianDate = momentObj.locale('fa').format('YYYY/MM/DD');
-  return persianDate;
+    if (!dateTime || dateTime === '0001-01-01T00:00:00') return '';
+    
+    try {
+      const momentObj = moment(dateTime, 'YYYY-MM-DDTHH:mm:ss.SSS');
+      if (!momentObj.isValid()) return '';
+      
+      const persianDate = momentObj.locale('fa').format('YYYY/MM/DD');
+      return persianDate;
+    } catch (error) {
+      console.warn('Error converting date:', dateTime);
+      return '';
+    }
   }
 
   //  onSubmit1() {
