@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from 'src/app/api.service';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Alphabet } from 'src/app/shared/enum/Alghabet.enum';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PersonType } from 'src/app/shared/enum/PersonType.enum';
@@ -11,11 +11,9 @@ import { FormControl } from '@angular/forms';
 import { NgPersianDatepickerModule } from 'ng-persian-datepicker';
 import moment from 'jalali-moment';
 import { toDate } from 'date-fns';
+import { ApiResponse } from 'src/app/shared/interfaces/api-response.interface';
 
 // تعریف اینترفیس‌های داده‌ها
-interface ApiResponse<T> {
-  data: T;
-}
 interface LocalCarType {
   id: number;
   title: string;
@@ -61,10 +59,13 @@ export class EditCarFormComponent implements OnInit {
   alphabetOptions = Object.values(Alphabet);
   personTypeOptions = Object.entries(PersonType).map(([key, value]) => ({ key, value }));
 
+  errorMessage: string = 'عملیات با خطا مواجه شد.';
+
   constructor(
     private apiService: ApiService,
     private fb: FormBuilder,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {
     this.editCarForm = this.fb.group({
       id: [''],
@@ -217,7 +218,42 @@ export class EditCarFormComponent implements OnInit {
     console.log('Contract type changed to:', this.selectedContractType);
   }
 
-  // ارسال فرم
+  showModalSuccess() {
+    const modal = document.getElementById('popup-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      
+      // اضافه کردن رویداد برای بستن مودال و هدایت به صفحه لیست
+      modal.querySelectorAll('[data-modal-hide="popup-modal"]').forEach(element => {
+        element.addEventListener('click', () => {
+          modal.classList.add('hidden');
+          // هدایت به صفحه لیست خودروهای مجاز
+          this.router.navigate(['/parking/allowedListCar']);
+        });
+      });
+
+      // هدایت خودکار بعد از 2 ثانیه
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        this.router.navigate(['/parking/allowedListCar']);
+      }, 2000);
+    }
+  }
+
+  showModalError(message: string = 'عملیات با خطا مواجه شد.') {
+    this.errorMessage = message;
+    const modal = document.getElementById('error-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      // اضافه کردن رویداد برای بستن مودال
+      modal.querySelectorAll('[data-modal-hide="error-modal"]').forEach(element => {
+        element.addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+      });
+    }
+  }
+
   onSubmit(): void {
     if (this.editCarForm.valid) {
       const formValue = this.editCarForm.value;
@@ -252,25 +288,32 @@ export class EditCarFormComponent implements OnInit {
         fromDate: fromDate,
         toDate: toDate,
         description: formValue.description || '',
-        cost: 0 // مقدار پیش‌فرض
+        cost: 0
       };
 
-      console.log('Sending update data:', updateData);
-
       this.apiService.updateCar(formValue.id, updateData).subscribe({
-        next: (response) => {
-          console.log('Car updated successfully:', response);
-          // اینجا می‌توانید پیام موفقیت نمایش دهید
+        next: (response: ApiResponse) => {
+          if (response.isSuccess) {
+            this.showModalSuccess();
+          } else {
+            this.showModalError(response.message || 'خطا در ویرایش خودرو');
+          }
         },
         error: (error) => {
-          console.error('Error updating car:', error);
-          // اینجا می‌توانید پیام خطا نمایش دهید
+          let errorMessage = 'خطا در ویرایش خودرو';
+          
+          if (error.error?.message?.includes('duplicate')) {
+            errorMessage = 'این پلاک قبلاً ثبت شده است';
+          }
+          
+          this.showModalError(errorMessage);
         }
       });
     } else {
-      console.warn('Form is invalid');
+      this.showModalError('لطفاً تمامی فیلدهای ضروری را پر کنید');
     }
   }
+
   onInputChange(event:Event):void{
     const input=event.target as HTMLInputElement;
 
@@ -292,6 +335,7 @@ export class EditCarFormComponent implements OnInit {
     input.value = value;
     this.inputValue = value;
   }
+
   convertToPersianDate(dateTime: string): string {
     if (!dateTime || dateTime === '0001-01-01T00:00:00') return '';
     
@@ -306,93 +350,4 @@ export class EditCarFormComponent implements OnInit {
       return '';
     }
   }
-
-  //  onSubmit1() {
-  //     const currentDate = new Date().toISOString(); // تاریخ فعلی سیستم
-  //     // تبدیل تاریخ‌های شمسی به میلادی
-  //     const fromDate = this.dateFromValue.value
-  //       ? moment(this.dateFromValue.value, 'jYYYY/jMM/jDD').locale('en').format('YYYY-MM-DD')
-  //       : currentDate;
-  //     const toDate = this.dateToValue.value
-  //       ? moment(this.dateToValue.value, 'jYYYY/jMM/jDD').locale('en').format('YYYY-MM-DD')
-  //       : currentDate;
-  
-  //     const formData = {
-  //       // مثال از ارسال داده‌ها
-  //       code: this.code,
-  //       plaqueS1: this.plaqueS1,
-  //       plaqueS2: this.plaqueS2,
-  //       plaqueS3: this.plaqueS3,
-  //       plaqueS4: this.plaqueS4,
-  //       typeId: this.typeId,
-  //       colorId: this.selectedColor,
-  //       ownerName: this.selectedOwner,
-  //       contractTypeId: this.selectedContractType,
-  //       contractorId: this.selectedContractor,
-  //       roomId: this.selectedRoomNumber,
-  //       description: this.description,
-  //       fromDate: fromDate,
-  //       toDate: toDate
-  //       // fromDate: this.fromDate ? this.fromDate : currentDate // انتخاب تاریخ ورودی یا تاریخ سیستم
-  
-  //     };
-  
-  //     this.apiService.submitCarRegistration(formData).subscribe(response => {
-  //        // اگر ثبت موفقیت‌آمیز بود
-  //        this.showModalSuccess();
-  //        this.resetForm(); // پاک کردن فرم
-  //     }, error => {
-  //       this.showModaUnlSuccess();
-  //     });
-  //   }
-
-
-
-    // showModalSuccess() {
-    //   const modal = document.getElementById('popup-modal');
-    //   if (modal) {
-    //     modal.classList.remove('hidden');
-    //      // اضافه کردن رویداد برای بستن مودال
-    //   modal.querySelectorAll('[data-modal-hide="popup-modal"]').forEach(element => {
-    //     element.addEventListener('click', () => {
-    //       modal.classList.add('hidden');
-    //     });
-    //   });
-    //   }
-    // }
-    // showModaUnlSuccess() {
-    //   const modal = document.getElementById('error-modal');
-    //   if (modal) {
-    //     modal.classList.remove('hidden');
-    //      // اضافه کردن رویداد برای بستن مودال
-    //   modal.querySelectorAll('[data-modal-hide="error-modal"]').forEach(element => {
-    //     element.addEventListener('click', () => {
-    //       modal.classList.add('hidden');
-    //     });
-    //   });
-    //   }
-    // }
-    // // متد برای پاک کردن فرم
-    // resetForm() {
-    //   this.code = null;
-    //   this.plaqueS1 = null;
-    //   this.plaqueS2 = '';
-    //   this.plaqueS3 = null;
-    //   this.plaqueS4 = null;
-    //   this.typeId = null;
-    //   this.selectedColor = null;
-    //   this.selectedOwner = null;
-    //   this.selectedContractType = null;
-    //   this.selectedContractor = null;
-    //   this.selectedRoomNumber = null;
-    //   this.description = '';
-    //   this.dateFromValue.reset();
-    //   this.dateToValue.reset();
-    //   // this.fromDate = null;
-      
-    // }
-  
-
-
-    
 }

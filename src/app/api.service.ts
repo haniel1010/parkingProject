@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../environments/environment'
 import { Observable } from 'rxjs';
 import { CheckPlaqueResponse } from './modules/parking/components/registrationCar/registration-car-form/check-plaque-response.model';
+import { ApiResponse } from './shared/interfaces/api-response.interface';
 
 
 @Injectable({
@@ -53,9 +54,8 @@ export class ApiService {
     const url = `${this.baseUrl}/Parking/${carId}`;
     return this.http.get(url);
   }
-  updateCar(id: string, data: any) {
-    const url = `${this.baseUrl}/Car/Update?id=${id}`;
-    return this.http.put(url, data);
+  updateCar(id: number, data: any): Observable<ApiResponse> {
+    return this.http.put<ApiResponse>(`${this.baseUrl}/Car/Update?id=${id}`, data);
   }
 
   //api entry& exit form
