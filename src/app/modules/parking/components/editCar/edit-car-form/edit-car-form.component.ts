@@ -138,81 +138,51 @@ export class EditCarFormComponent implements OnInit {
   private populateFormData(carData: any): void {
     try {
       const data = carData.data;
-      console.log('Raw data received:', data);
-
-      // ریست کردن فرم و مقادیر انتخاب شده
-      this.editCarForm.reset();
-
+      
       // تنظیم مقادیر پایه فرم
       const formData = {
         id: data.id,
         codeInput: data.code,
+        colorTitle: data.colorId,    // استفاده از colorId
+        typeTitle: data.typeId,      // استفاده از typeId
+        ownerName: data.ownerName,
+        contractTypeInput: data.contractTypeId,
+        description: data.description || '',
         plaqueS1: data.plaqueS1,
         plaqueS2: data.plaqueS2,
         plaqueS3: data.plaqueS3,
         plaqueS4: data.plaqueS4,
-        typeTitle: data.typeId,
-        colorTitle: data.colorId,
-        ownerName: data.ownerName,
-        contractTypeInput: data.contractTypeId,
-        description: data.description || ''
+        fromDate: this.convertToPersianDate(data.fromDate),
+        toDate: this.convertToPersianDate(data.toDate)
       };
 
       // اعمال مقادیر پایه به فرم
       this.editCarForm.patchValue(formData);
+
+      // تنظیم مقادیر وابسته به نوع قرارداد
+      switch (data.contractTypeId) {
+        case 'Guest':
+          this.editCarForm.patchValue({
+            roomCode: data.roomId
+          });
+          this.selectedRoomNumber = data.roomId;
+          break;
+
+        case 'Contract':
+          this.editCarForm.patchValue({
+            contractorName: data.contractorId
+          });
+          this.selectedContractor = data.contractorId;
+          break;
+      }
 
       // تنظیم مقادیر dropdown ها
       this.selectedCarTypeText = data.typeTitle;
       this.selectedColorsText = data.colorTitle;
       this.selectedContractType = data.contractTypeId;
 
-      // تنظیم مقادیر وابسته به نوع قرارداد با تاخیر کوتاه
-      setTimeout(() => {
-        switch (data.contractTypeId) {
-          case 'Guest':
-            this.editCarForm.patchValue({
-              roomCode: data.roomId?.toString()
-            });
-            this.selectedRoomNumber = data.roomId;
-            break;
-
-          case 'Contract':
-            this.editCarForm.patchValue({
-              contractorName: data.contractorId?.toString()
-            });
-            this.selectedContractor = data.contractorId;
-            break;
-        }
-      }, 0);
-
-      // تنظیم مقادیر تاریخ به صورت جداگانه
-      if (data.fromDate && data.fromDate !== '0001-01-01T00:00:00') {
-        const fromDate = this.convertToPersianDate(data.fromDate);
-        this.dateFromValue.setValue(fromDate);
-        this.editCarForm.patchValue({ fromDate });
-      }
-
-      if (data.toDate && data.toDate !== '0001-01-01T00:00:00') {
-        const toDate = this.convertToPersianDate(data.toDate);
-        this.dateToValue.setValue(toDate);
-        this.editCarForm.patchValue({ toDate });
-      }
-
-      // لاگ برای بررسی مقادیر نهایی
-      console.log('Form state after population:', {
-        formValues: this.editCarForm.value,
-        selectedContractType: this.selectedContractType,
-        selectedRoomNumber: this.selectedRoomNumber,
-        selectedContractor: this.selectedContractor,
-        dateFrom: this.dateFromValue.value,
-        dateTo: this.dateToValue.value
-      });
-
     } catch (error) {
       console.error('Error in populateFormData:', error);
-      if (error instanceof Error) {
-        console.error('Stack:', error.stack);
-      }
     }
   }
 
@@ -250,17 +220,55 @@ export class EditCarFormComponent implements OnInit {
   // ارسال فرم
   onSubmit(): void {
     if (this.editCarForm.valid) {
-      const carId = this.editCarForm.value.id;
-      console.log("jj",this.editCarForm.value.id)
-      console.log("kk",this.editCarForm.value)
-      this.apiService.updateCar(carId, this.editCarForm.value).subscribe({
+      const formValue = this.editCarForm.value;
+      
+      // تبدیل تاریخ‌های شمسی به میلادی
+      const fromDate = formValue.fromDate ? 
+        moment(formValue.fromDate, 'jYYYY/jMM/jDD')
+          .locale('en')
+          .format('YYYY-MM-DDTHH:mm:ss.SSSZ') : null;
+      
+      const toDate = formValue.toDate ? 
+        moment(formValue.toDate, 'jYYYY/jMM/jDD')
+          .locale('en')
+          .format('YYYY-MM-DDTHH:mm:ss.SSSZ') : null;
+
+      // ساخت آبجکت با فرمت مورد نظر API
+      const updateData = {
+        id: formValue.id,
+        code: Number(formValue.codeInput),
+        plaqueS1: Number(formValue.plaqueS1),
+        plaqueS2: formValue.plaqueS2,
+        plaqueS3: Number(formValue.plaqueS3),
+        plaqueS4: Number(formValue.plaqueS4),
+        typeId: Number(formValue.typeTitle),
+        colorId: Number(formValue.colorTitle),
+        ownerName: formValue.ownerName,
+        contractTypeId: formValue.contractTypeInput,
+        roomId: formValue.contractTypeInput === 'Guest' ? 
+          Number(formValue.roomCode) : null,
+        contractorId: formValue.contractTypeInput === 'Contract' ? 
+          Number(formValue.contractorName) : null,
+        fromDate: fromDate,
+        toDate: toDate,
+        description: formValue.description || '',
+        cost: 0 // مقدار پیش‌فرض
+      };
+
+      console.log('Sending update data:', updateData);
+
+      this.apiService.updateCar(formValue.id, updateData).subscribe({
         next: (response) => {
           console.log('Car updated successfully:', response);
+          // اینجا می‌توانید پیام موفقیت نمایش دهید
         },
         error: (error) => {
           console.error('Error updating car:', error);
+          // اینجا می‌توانید پیام خطا نمایش دهید
         }
       });
+    } else {
+      console.warn('Form is invalid');
     }
   }
   onInputChange(event:Event):void{
