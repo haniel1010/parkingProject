@@ -1,5 +1,5 @@
 
-import { Component,AfterViewInit  ,OnInit, ViewChild,ElementRef} from '@angular/core';
+import { Component,AfterViewInit  ,OnInit, ViewChild,ElementRef,ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import {DataTablesModule} from 'angular-datatables';
@@ -23,6 +23,9 @@ import {MatSelectModule} from '@angular/material/select';
 import {MatInputModule} from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon'
 import { event } from 'jquery';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { PageEvent } from '@angular/material/paginator';
+import { map } from 'rxjs/operators';
 
 
 @Component({
@@ -40,7 +43,9 @@ import { event } from 'jquery';
         MatInputModule],
     templateUrl: '././report-table.component.html',
     styleUrls: ['./report-table.component.scss'],
-
+    providers: [{ provide: MatPaginatorIntl, useValue: getPersianPaginatorIntl() }],
+    encapsulation: ViewEncapsulation.None, 
+  
 })
 
 
@@ -61,6 +66,12 @@ export class reportTableComponent   implements OnInit {
   ];  
   topping1list:string[]=['InParking','OutParking','Allow','DissAllow']
 
+  totalRecords = 100; // Total records from API
+  pageSize = 10; // Default page size
+  pageIndex = 1; // Current page index
+  pageSizeOptions: number[] = [5, 10, 25, 50, 100 ]; // Page size options
+  totalItems = 100;
+
 
 
   car: any = {
@@ -71,8 +82,7 @@ export class reportTableComponent   implements OnInit {
   };
   displayedColumns: string[] = ['index', 'code', 'Plaque', 'fromDate', 'toDate', 'parkingUseTime', 'cost', 'typeTitle','ownerName', 'colorTitle','contractTypeId','roomCode','parkingUseCount','status','lastInputDate','lastExitDate','actions']
   dataSource = new MatTableDataSource<any>();
-  pageNumber: number = 1; // Default page number
-  totalRecords = 0;// Example total record count
+ 
  
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild('filterSelect') filterSelect!: ElementRef;
@@ -83,13 +93,13 @@ export class reportTableComponent   implements OnInit {
   ngOnInit(): void {
     const today = moment(); // Current date
     const lastMonth = moment().subtract(30, 'day'); // Last month
-    const pageNumber = this.pageNumber;
-   
+  
+   console.log('xx',this.dataSource.data)
   
     
     this.dateFromValue.valueChanges.subscribe(() => this.filterData());
     this.dateToValue.valueChanges.subscribe(() => this.filterData());
-    
+   
    
     // const fromDate = this.dateFromValue.value;
     // const toDate = this.dateToValue.value;
@@ -103,14 +113,15 @@ export class reportTableComponent   implements OnInit {
 
     // this.fetchData(); // Fetch data on init
   
-
+   
  
  
 
-    this.apiService.getCarByHistory( fromDateInEnglish, toDateInEnglish, true, true, true, true,pageNumber,10).subscribe((response: any) => {
+    this.apiService.getCarByHistory( fromDateInEnglish, toDateInEnglish, true, true, true, true,1,10).subscribe((response: any) => {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
     
-    this.dataSource.data = response;
+    this.dataSource.data = response.data;
+    console.log('oo',this.dataSource.data.length,response.total.length,response.total)
 
   setTimeout(()=>{   
      $('#carlist').DataTable( {
@@ -156,11 +167,26 @@ $('#carlist').DataTable().draw();
 }
 
 
+onPageChange(event: any): void {
+  const pageSize = event.pageSize;
+  const pageIndex = event.pageIndex; 
+  console.log('Selected page size:', pageSize);
+  console.log('Selected page size:', pageIndex);
+  const startIndex = pageIndex * pageSize;
+    let endIndex = startIndex + pageSize - 1;
+
+    // Ensure endIndex does not exceed totalItems - 1
+    if (endIndex >= this.totalItems) {
+      endIndex = this.totalItems - 1;}
+  this.filterData(pageSize,pageIndex)
+  // Use the pageSize for further logic, such as fetching data
+}
 
 
-filterData(pageNumber: number = 0, pageSize: number = 10) {
+
+filterData(pageSize:number=10,pageNumber:number=0) {
   console.log('filterData() function triggered!');
- 
+  
   const fromDate = this.dateFromValue.value;
   const toDate = this.dateToValue.value;
   
@@ -204,12 +230,13 @@ filterData(pageNumber: number = 0, pageSize: number = 10) {
 
  
   // API call with converted Gregorian dates
-  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish,booleanMapping['Allow'],booleanMapping['DissAllow'],  booleanMapping['InParking'], booleanMapping['OutParking'],  pageNumber + 1, pageSize).subscribe(
+  this.apiService.getCarByHistory(fromDateInEnglish, toDateInEnglish,booleanMapping['Allow'],booleanMapping['DissAllow'],  booleanMapping['InParking'], booleanMapping['OutParking'],  pageNumber+1 , pageSize ).subscribe(
     (response: any) => {
       console.log('API Response:', response);
       console.log('Boolean Mapping:', booleanMapping);
+      console.log("ff",response.data.total,response.data.length)
+      this.totalItems =(pageNumber+2)*pageSize;
       this.dataSource.data = response.data;
-      this.totalRecords = response.totalRecords;
     },
     (error) => {
       console.error('Error fetching data:', error);
@@ -217,11 +244,7 @@ filterData(pageNumber: number = 0, pageSize: number = 10) {
   );
 }
 
-onPageChange(event: any): void {
-  const pageNumber = event.pageIndex; // Zero-based index
-  const pageSize = event.pageSize;
-  this.filterData(pageNumber, pageSize);
-}
+
 
 
 
@@ -316,4 +339,25 @@ getStatusTypeTitle(statusType: string): string {
 }
 }
 
+
+function getPersianPaginatorIntl(): MatPaginatorIntl {
+  const paginatorIntl = new MatPaginatorIntl();
+  
+  paginatorIntl.itemsPerPageLabel = 'تعداد در صفحه:';
+  paginatorIntl.nextPageLabel = 'صفحه بعدی';
+  paginatorIntl.previousPageLabel = 'صفحه قبلی';
+  paginatorIntl.firstPageLabel = 'اولین صفحه';
+  paginatorIntl.lastPageLabel = 'آخرین صفحه';
+
+  paginatorIntl.getRangeLabel = (page: number, pageSize: number, length: number): string => {
+    if (length === 0 || pageSize === 0) {
+      return `0 از ${length}`;
+    }
+    const startIndex = page * pageSize;
+    const endIndex = startIndex < length ? Math.min(startIndex + pageSize, length) : startIndex + pageSize;
+    return `${startIndex + 1} - ${endIndex} از ${length}`;
+  };
+
+  return paginatorIntl;
+}
 
