@@ -90,7 +90,6 @@ export class EditCarFormComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     await this.loadInitialData();
     const carData = this.apiService.getCarData();
-    console.log('Car data in form:', carData); // برای دیباگ
     
     if (carData && carData.data) {
       this.populateFormData(carData);
@@ -109,7 +108,6 @@ export class EditCarFormComponent implements OnInit {
         rooms: this.apiService.getRooms()
       }).toPromise() as any;
 
-      console.log('Loaded data:', { carTypes, colors, contractors, rooms });
 
       // تبدیل داده‌ها به فرمت مناسب فرم
       this.carTypes = (carTypes as ApiResponse<LocalCarType[]>).data.map((item: LocalCarType) => ({
@@ -129,7 +127,6 @@ export class EditCarFormComponent implements OnInit {
         text: item.code
       }));
 
-      console.log("Rooms data after processing:", this.rooms);
     } catch (err) {
       console.error('Error loading data:', err);
     }
@@ -144,8 +141,8 @@ export class EditCarFormComponent implements OnInit {
       const formData = {
         id: data.id,
         codeInput: data.code,
-        colorTitle: data.colorId,    // استفاده از colorId
-        typeTitle: data.typeId,      // استفاده از typeId
+        colorTitle: data.colorId,   
+        typeTitle: data.typeId,      
         ownerName: data.ownerName,
         contractTypeInput: data.contractTypeId,
         description: data.description || '',
@@ -191,14 +188,12 @@ export class EditCarFormComponent implements OnInit {
   onRoomChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.selectedRoomNumber = Number(select.value);
-    console.log("Selected Room:", this.selectedRoomNumber);
   }
 
   // تغییر طرف قرارداد
   onContactChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.selectedContractor = Number(select.value);
-    console.log("Selected Contractor:", this.selectedContractor);
   }
 
   // تغییر نوع قرارداد
@@ -215,7 +210,6 @@ export class EditCarFormComponent implements OnInit {
       roomCode: null
     });
 
-    console.log('Contract type changed to:', this.selectedContractType);
   }
 
   showModalSuccess() {
