@@ -66,11 +66,11 @@ export class reportTableComponent   implements OnInit {
   ];  
   topping1list:string[]=['InParking','OutParking','Allow','DissAllow']
 
-  totalRecords = 100; // Total records from API
+ 
   pageSize = 10; // Default page size
   pageIndex = 1; // Current page index
   pageSizeOptions: number[] = [5, 10, 25, 50, 100 ]; // Page size options
-  totalItems = 100;
+  totalItems = 1000;
 
 
 
@@ -120,6 +120,7 @@ export class reportTableComponent   implements OnInit {
     this.apiService.getCarByHistory( fromDateInEnglish, toDateInEnglish, true, true, true, true,1,10).subscribe((response: any) => {
     // this.http.get('https://podschedule.ir/api/v1/calendar').subscribe(response  => {
     
+    this.totalItems = response.total;
     this.dataSource.data = response.data;
     console.log('oo',this.dataSource.data.length,response.total.length,response.total)
 
@@ -235,8 +236,9 @@ filterData(pageSize:number=10,pageNumber:number=0) {
       console.log('API Response:', response);
       console.log('Boolean Mapping:', booleanMapping);
       console.log("ff",response.data.total,response.data.length)
-      this.totalItems =(pageNumber+2)*pageSize;
+      this.totalItems = response.total || 1000;
       this.dataSource.data = response.data;
+
     },
     (error) => {
       console.error('Error fetching data:', error);
